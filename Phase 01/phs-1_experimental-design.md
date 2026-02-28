@@ -9,6 +9,9 @@
 ## Requirements Generation
 For each project, we will choose four closed GitHub issues. From those GitHub issues, we will generate a list of unambiguous requirements, as well as any needed context - during the experimental phase, we do not want the models to require additional context from the existing repository. The goal is to compare what the models generate against the existing repository.
 
+From those resulting 4 issues per project, the group will convene and agree upon a sample requirement set of one to two requirements per project. (This is only for the first phase, where we're trying to get a baseline before iterating in a second phase, which will include more issues/requirements).
+
+
 
 ## Prompts
 A prompt will be written for each experimental phase (i.e., system modeling and test generation), as well as a single system prompt. They will be written project agnostically, in such a way that we can just plug the relevant information in.
@@ -24,7 +27,7 @@ This will provide instructions on modeling the system using UML. Diagrams that w
 - ....that's all I've got. What else do we feel is useful?
 
 ### Test Generation Prompt
-Instructions for writing comprehensive test suites. Needs to include both positive and negative tests.
+Instructions for writing comprehensive test suites. Needs to include both positive and negative tests. Will asks for tests to be written in the language of the project's existing test suite.
 
 
 
