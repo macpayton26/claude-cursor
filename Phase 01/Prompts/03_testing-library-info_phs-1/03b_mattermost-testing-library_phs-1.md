@@ -1,19 +1,10 @@
-# Mattermost - Mac
-## For Frontend Requirements (Requirements involving React/TypeScript web components)
-
-### Testing Framework and Conventions
-
-**Framework**: Jest with Enzyme for React component testing
-
-**Test Libraries**:
-- `jest` (v24.x) - JavaScript testing framework with built-in assertion library and snapshot testing
-- `enzyme` (v3.x) - React component testing utility 
-- `enzyme-adapter-react-16` - Adapter for React 16
+## Testing Library Information
+### Frontend Requirements (React/TypeScript)
+**Framework**: Jest (v24.x) with Enzyme (v3.x) for React testing
 
 **File Conventions**: 
-- Test files named with `.test.js` or `.test.jsx` suffix (e.g., `email_notification.test.jsx`)
-- Test files located in the same directory as the component being tested
-- Snapshots automatically stored in adjacent `__snapshots__/` directory
+- Test files: `*.test.jsx` in same directory as component.
+- Snapshots: Auto-stored in `__snapshots__/`.
 
 **Test Structure**:
 ```javascript
@@ -25,125 +16,56 @@ describe('ComponentName', () => {
         expect(wrapper).toMatchSnapshot();
     });
     
-    test('should have required aria-label attribute', () => {
+    test('should have aria-label', () => {
         const wrapper = mount(<ComponentName />);
-        const textarea = wrapper.find('textarea').first();
-        
-        expect(textarea).toHaveLength(1);
-        expect(textarea.prop('aria-label')).toBeDefined();
-        expect(textarea.prop('aria-label')).toBe('Expected label text');
-    });
-    
-    test('should call handler on user interaction', () => {
-        const mockHandler = jest.fn();
-        const wrapper = shallow(<ComponentName onEvent={mockHandler}/>);
-        
-        wrapper.find('button').simulate('click');
-        
-        expect(mockHandler).toHaveBeenCalled();
-        expect(mockHandler).toHaveBeenCalledTimes(1);
+        const element = wrapper.find('textarea').first();
+        expect(element.prop('aria-label')).toBe('Expected text');
     });
 });
 ```
 
-**Rendering Methods**:
-- **`shallow(component)`** - Shallow render (component only, not children) - preferred for unit tests
-- **`mount(component)`** - Full DOM mount (includes all children) - use when testing interactions or lifecycle
-- **`render(component)`** - Static HTML render
-
-**Enzyme Selectors**:
-- `wrapper.find('textarea')` - Find by HTML tag
-- `wrapper.find('.className')` - Find by CSS class  
-- `wrapper.find('#elementId')` - Find by ID
-- `wrapper.find(ChildComponent)` - Find by React component type
-- Chain with `.first()`, `.at(index)` to select specific matches
+**Key Methods**:
+- `shallow()`: Render component only (preferred for unit tests).
+- `mount()`: Full DOM mount with children (for interactions/lifecycle).
+- `wrapper.find('tag')`: Select by tag, class (`.class`), ID (`#id`), or component.
+- `wrapper.simulate('click')`: Simulate events.
 
 **Assertions**:
-- **Snapshot testing**: `expect(wrapper).toMatchSnapshot()`
-- **Equality**: `expect(value).toBe(expected)`, `expect(obj).toEqual(expected)`
-- **Existence**: `expect(element).toBeDefined()`, `expect(element).toBeNull()`
-- **Collections**: `expect(array).toHaveLength(3)`, `expect(array).toContain(item)`
-- **Function calls**: `expect(fn).toHaveBeenCalled()`, `expect(fn).toHaveBeenCalledWith(args)`
+- `expect(wrapper).toMatchSnapshot()`
+- `expect(value).toBe(expected)`, `expect(obj).toEqual(expected)`
+- `expect(fn).toHaveBeenCalled()`, `expect(fn).toHaveBeenCalledWith(args)`
+- `expect(element).toBeDefined()`, `expect(array).toHaveLength(3)`
 
-**Simulating Events**:
-```javascript
-wrapper.find('button').simulate('click');
-wrapper.find('input').simulate('change', {target: {value: 'new value'}});
-wrapper.find('form').simulate('submit');
-```
+**i18n**: Use `mountWithIntl()` and `shallowWithIntl()` for localized components.
 
-**Internationalization Support**:
-- For components with localized strings, use wrapper utilities that inject i18n props
-- Function names typically: `mountWithIntl()`, `shallowWithIntl()`
-- These ensure React Intl components render properly in tests
+**Running**: `npm test` (all), `npm run test:watch` (watch mode), `npm test -- -u` (update snapshots).
 
-**Common Patterns**:
-- **Snapshot testing** is the primary verification method for component rendering
-- **Test component props** by passing different values and asserting on rendered output
-- **Mock functions** using `jest.fn()` to verify callbacks are invoked
-- **Test both positive and negative cases** (element exists vs doesn't exist)
+-------------------------
 
-**Running Tests**:
-- Run all tests: `npm test`
-- Watch mode: `npm run test:watch` (auto-runs tests on file changes)
-- Update snapshots: Press `u` in watch mode, or `npm test -- -u`
-- Filter tests: Press `p` (file pattern) or `t` (test name pattern) in watch mode
+### Backend Requirements (Go)
+**Framework**: Go `testing` package with `testify` assertions.
 
------
+**File Conventions**: `*_test.go` in same directory, same package name.
 
-## For Backend Requirements (Requirements involving Go server code, APIs, or CLI commands)
-### Testing Framework and Conventions
-
-**Framework**: Go's built-in testing package with testify assertion library
-
-**Test Libraries**:
-- `testing` - Go standard library (no installation needed)
-- `github.com/stretchr/testify/require` - Assertions that stop test execution on failure
-- `github.com/stretchr/testify/assert` - Assertions that allow test to continue on failure
-- `github.com/stretchr/testify/mock` - Mocking framework for interfaces
-- `github.com/golang/mock/gomock` - Alternative mocking library (used for CLI command testing)
-
-**File Conventions**: 
-- Test files named with `_test.go` suffix (e.g., `webhook_test.go` for `webhook.go`)
-- Test files located in the same directory as the code being tested
-- Use same package name as source (or `package_test` for black-box testing)
-
-**Test Structure** (Table-Driven Pattern - Preferred):
+**Table-Driven Pattern** (preferred):
 ```go
-func TestFeatureName(t *testing.T) {
+func TestFeature(t *testing.T) {
     tests := []struct {
         name        string
         input       string
         expected    string
         expectError bool
     }{
-        {
-            name:        "valid single character",
-            input:       "A",
-            expected:    "success",
-            expectError: false,
-        },
-        {
-            name:        "empty string should fail",
-            input:       "",
-            expected:    "",
-            expectError: true,
-        },
-        {
-            name:        "65 characters exceeds maximum",
-            input:       strings.Repeat("a", 65),
-            expected:    "",
-            expectError: true,
-        },
+        {"valid single char", "A", "success", false},
+        {"empty fails", "", "", true},
+        {"exceeds max", strings.Repeat("a", 65), "", true},
     }
     
     for _, tt := range tests {
         t.Run(tt.name, func(t *testing.T) {
             result, err := ValidateInput(tt.input)
-            
             if tt.expectError {
                 require.Error(t, err)
-                require.Empty(t, result)
             } else {
                 require.NoError(t, err)
                 require.Equal(t, tt.expected, result)
@@ -153,58 +75,21 @@ func TestFeatureName(t *testing.T) {
 }
 ```
 
-**Assertions - Use `require` for Critical Checks**:
-```go
-require.NoError(t, err)           // Test stops if error exists
-require.Error(t, err)             // Test stops if no error
-require.Nil(t, value)             // Test stops if not nil
-require.NotNil(t, value)          // Test stops if nil
-require.Equal(t, expected, actual) // Test stops if not equal
-require.True(t, condition)        // Test stops if false
-require.Contains(t, slice, item)  // Test stops if not contained
-```
+**Assertions**:
+- `require.*`: Stops test on failure (use for critical checks like errors).
+- `assert.*`: Continues test on failure (use to see all failures).
+- Common: `NoError`, `Error`, `Equal`, `Nil`, `NotNil`, `True`, `Contains`
 
-**Assertions - Use `assert` for Non-Critical Checks**:
-```go
-assert.Equal(t, expected, actual) // Test continues if not equal
-assert.Nil(t, value)              // Test continues if not nil
-assert.True(t, condition)         // Test continues if false
-assert.Contains(t, slice, item)   // Test continues if not contained
-```
+**Patterns**:
+- Table-driven tests with `t.Run()` for subtests.
+- Test helpers call `t.Helper()`.
+- Cleanup with `defer` or `t.Cleanup()`.
+- Always test boundaries: min, max, just inside, just outside.
 
-**When to Use require vs assert**:
-- **Use `require`**: When failure means subsequent assertions are meaningless (e.g., checking error before using result)
-- **Use `assert`**: When you want to see all failures in a test (e.g., checking multiple fields of a struct)
+**CLI Testing**: Use `gomock` to mock client, verify outputs and calls.
 
-**Error Handling Patterns**:
-- Standard errors: `require.NoError(t, err)` or `require.Error(t, err)`
-- Custom error types: `require.NotNil(t, appErr)` or `require.Nil(t, appErr)`
-- Error messages: `require.EqualError(t, err, "expected message")`
-- Use variable name `err` for standard errors, `appErr` for application-specific error types
-
-**CLI Command Testing**:
-- Use `gomock` to create mock client that simulates server responses
-- Structure: Setup mock → Execute command → Assert outputs and calls
-- Verify both command return values and printed output
-
-**Common Patterns**:
-- **Table-driven tests**: Use slice of test cases with `t.Run()` for each
-- **Subtests**: Group related tests using `t.Run(name, func(t *testing.T) {...})`
-- **Setup/Teardown**: Use `defer` for cleanup, or `t.Cleanup(func() {...})`
-- **Test helpers**: Create helper functions that call `t.Helper()` to improve error reporting
-- **Boundary testing**: Always test min, max, just-inside, and just-outside boundary values
-
-**Running Tests**:
-- All tests in module: `go test ./...`
-- Specific package: `go test ./app` or `go test ./cmd/commands`
-- Specific test function: `go test -run TestWebhookMove`
-- Specific subtest: `go test -run TestValidation/empty_string`
-- Verbose output: `go test -v`
-- With coverage: `go test -cover`
-
-**Project-Specific Conventions**:
-- Prefer table-driven tests for testing multiple scenarios
-- Test file should be in same package as code being tested
-- Each public function should have corresponding test function named `TestFunctionName`
-- Use descriptive test case names in table-driven tests
-- Test both success and failure paths
+**Running**: 
+- `go test ./...` (all)
+- `go test -run TestName` (specific test)
+- `go test -run TestName/subtest` (specific subtest)
+- `go test -v` (verbose), `go test -cover` (coverage)
