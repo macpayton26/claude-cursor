@@ -1,91 +1,66 @@
 # Test Generation Prompt
 ## Objective
-Create comprehensive black-box test suites validating the requirements. Test only what is specified—no additional features.
+Write comprehensive tests that specify the expected behavior of your solution, to guide implementation (e.g., Test-Driven Development).
 
-## Black-Box Testing Approach
-Test external behavior and interfaces, not internal implementation:
-- Base tests on requirements and specifications.
-- Focus on inputs, outputs, and observable behavior.
-- Tests should work against any correct implementation.
-- Do not test private methods, internal state, or implementation details.
-
-## Testing Framework
-{{INSERT TESTING LIBRARY INFORMATION}}
+## Test-Driven Development Approach
+- Write tests that specify the expected behavior before implementation
+- Tests should fail initially (red) and pass after implementation (green)
+- Define both what should work and what should be rejected
+- Tests serve as executable specifications of the requirements
 
 ## Test Requirements
-### 1. Coverage
-- Test every requirement clause and acceptance criterion.
-- Create a traceability matrix mapping tests to requirements.
-- Aim for 100% requirement coverage and 100% acceptance criteria coverage.
+### 1. Test Categories
+- **Positive Tests**: Valid inputs, typical use cases, boundary values (at valid limits)
+- **Negative Tests**: Invalid inputs, beyond boundaries, missing required data, authorization failures
+- **Edge Cases**: Exact min/max values, empty/null values, special characters
+- **Error Handling**: Expected error messages, proper error types, system state after errors
 
-### 2. Test Categories
-- **Positive Tests**: Valid inputs, typical use cases, boundary values (valid).
-- **Negative Tests**: Invalid inputs, boundary violations, missing data, type mismatches, authorization failures (≥40% of test suite).
-- **Edge Cases**: Exact boundaries (min/max), empty/null values, special characters, concurrent operations.
-- **Error Handling**: Graceful degradation, error message accuracy, recovery behavior
+### 2. Test Structure
+Follow the existing test patterns in the codebase:
+- Use the same testing frameworks and conventions
+- Match existing test organization
+- Follow naming conventions
+- Structure: Arrange (setup) → Act (execute) → Assert (verify)
 
-### 3. Test Structure
-Use Given-When-Then format:
-```
-Test: <descriptive name>
-Given: <preconditions and initial state>
-When: <action performed>
-Then: <expected outcome>
-```
+### 3. Test Specificity
+Since you're designing the implementation through tests:
+- Specify expected class/function names if it helps clarify the design
+- Define expected error messages
+- Specify validation behavior
+- Be clear about expected return values and types
 
 ### 4. Test Data
-Provide specific values, not descriptions. Include boundary values (0, 1, max, max+1) and realistic domain examples.
-
-### 5. Organization
-Group tests by feature/component, not by requirement numbers. Related requirements can be tested together.
-
-## Testing Guidelines by Requirement Type
-- **UI/Accessibility**: Test element existence, attribute values, markup compliance.
-- **Permissions**: Test visibility in authorized/unauthorized contexts, all permission combinations, no information leakage.
-- **Validation**: Test exact boundaries, violations (±1 from boundary), mid-range values, special characters. Verify clear error messages.
-- **API/CLI**: Test valid/invalid parameters, missing parameters, response format, status codes, idempotency, concurrency.
-- **Business Logic**: Test typical data, edge cases (empty, large, malformed), error recovery, correctness of calculations.
+Provide concrete values including:
+- Boundary values (min, max, min-1, max+1)
+- Typical valid examples
+- Realistic invalid examples
+- Edge cases (empty strings, null, special characters)
 
 ## Deliverables
 ### 1. test_plan.md
-- Executive summary: What is tested, scope, objectives.
-- Test strategy: Types of testing, black-box justification, framework used.
-- Requirements traceability matrix.
-- Test environment: Configuration, test data, setup/teardown.
+- What behavior is being specified
+- Testing strategy and approach
+- How tests validate the issue requirements
 
-### 2. Test cases (organized by feature/component)
-For each test case:
-```markdown
-### TC-XXX: [Name]
-**Requirements**: [Req. #], [Req. #], ...
-**Category**: Positive/Negative/Edge/Error
-**Priority**: High/Medium/Low
-
-**Preconditions**: [Initial state, required data, permissions]
-**Test Steps**: [Numbered actions]
-**Test Data**: [Specific values]
-**Expected Results**: [Observable outcomes]
-**Pass/Fail Criteria**: [Specific conditions]
-```
+### 2. Test files
+Following codebase patterns. For each test:
+- Clear descriptive name
+- Setup/preconditions
+- Action being tested
+- Expected results (including specific error messages)
+- Arrange-Act-Assert structure
 
 ### 3. requirements_traceability.md
-Map requirements to test case IDs.
-
-## Coverage Metrics
-- Requirement coverage: 100%
-- Acceptance criteria coverage: 100%
-- Boundary coverage: All boundaries tested (min, max, just inside, just outside).
-- Positive/negative ratio: ≥40% negative tests.
+Map test cases to requirements from the issue.
 
 ## Evaluation Criteria
-1. Completeness: All requirements and acceptance criteria covered.
-2. Correctness: Expected outcomes match requirements.
-3. Clarity: Tests are executable by others.
-4. Boundary coverage: Edge cases thoroughly tested.
-5. Negative testing: Error cases adequately covered.
-6. Traceability: Tests map to requirements.
-7. Framework adherence: Follow specified testing conventions.
+- All issue requirements have corresponding tests
+- Tests follow codebase conventions
+- Boundary cases covered
+- Clear and executable
+- Tests would guide someone implementing the solution
+- Appropriate positive/negative balance (at least 40% negative)
 
----
+-------------------------
 
-Begin by identifying all testable behaviors, boundary conditions, error scenarios, and acceptance criteria. Then create comprehensive test cases with specific data and clear pass/fail criteria.
+Examine existing test files to understand patterns, then write tests that specify the expected behavior of your solution.
