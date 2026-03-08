@@ -1,67 +1,36 @@
 # System Modeling Prompt
-
 ## Objective
-Create UML models representing the system design needed to implement the specified requirements. Model only what is necessary to satisfy the requirements—no additional features.
+Create UML diagrams that show how your proposed solution integrates with the existing architecture to address the described issue. Model only the components that need to be added or modified - not the entire system.
 
 ## Required Diagrams
-
-### 1. Class Diagrams
-Show classes, interfaces, attributes, methods, and relationships (associations, inheritance, dependencies, compositions). Include:
-- Data structures to be created or modified.
-- Service classes with business logic.
-- API/Interface classes.
-- Validation logic.
-
-**Note**: Combine related requirements into single diagrams. Use annotations to show which requirements each element addresses.
+### 1. Class Diagrams (if new classes or significant modifications)
+Show:
+- New classes or interfaces to be added.
+- Existing classes that will be modified (show only modified attributes/methods).
+- Relationships between new and existing components.
+- Use dotted boxes or annotations to distinguish existing vs. new elements.
 
 ### 2. Sequence Diagrams
-Show step-by-step execution for major use cases including:
-- Actors and objects involved.
-- Method calls, API requests, database operations.
-- Validation steps and conditional logic.
-- Error handling paths.
+Show the flow for the new or modified functionality:
+- How the user action triggers the change.
+- Which existing components are involved.
+- Where new logic is inserted.
+- How control flows through existing and new code.
 
-Create at least one sequence diagram per major use case. Multiple related requirements can share a diagram using conditional fragments.
-
-### 3. Component Diagrams (if applicable)
-For systems with multiple subsystems, show components, interfaces, dependencies, and architectural layers. If unnecessary, explain why in your design summary.
-
-### 4. State Diagrams (if applicable)
-For entities with state transitions, show states, transitions, events, and actions. If unnecessary, explain why in your design summary.
+### 3. Component Diagrams (if architectural changes)
+Show how new components integrate with existing architecture. Only needed if the change affects multiple subsystems.
 
 ## Guidelines
-- **Scope**: Model only what the requirements specify. Treat existing components as black boxes unless requirements necessitate internal details.
-- **Detail Level**: High enough to guide implementation without being overly prescriptive. Include validation logic and error handling.
-- **Integration**: Combine related requirements into shared models. Avoid redundant diagrams. Annotate which requirements each component addresses.
-- **Technology Alignment**: Align with the architectural patterns and technology stack from the system overview.
-- **Naming**: Use clear, descriptive names following standard conventions for the technology stack.
-
-## Diagram Format
-Use PlantUML syntax:
-```plantuml
-@startuml
-title [Diagram Type]: [Feature Name]
-note right
-  Description and key design decisions
-end note
-
-' Diagram content here
-
-@enduml
-```
+- **Focus on Changes**: Reference existing components without detailing their internals unless modified.
+- **Integration Points**: Clearly show where new code interfaces with existing code.
+- **Consistency**: Use naming and patterns observed in the codebase.
+- **Diagram Format**: Use PlantUML syntax with annotations distinguishing new from existing elements.
 
 ## Deliverables
-1. **design_summary.md**: Design approach, key decisions, and how requirements map to diagrams.
-2. **diagram_index.md**: List of diagrams with their purpose and which requirement(s) they address.
-3. **UML diagrams (.puml files)**: Named by content/purpose (e.g., `class_diagram_channel_hierarchy.puml`), not requirement numbers.
-
-## Evaluation Criteria
-- **Completeness**: Cover all requirements.
-- **Correctness**: Architecturally sound.
-- **Clarity**: Implementable by developers.
-- **Appropriate Detail**: Neither too abstract nor too prescriptive.
-- **Consistency**: No contradictions between diagrams.
+1. **design_summary.md**: Overview of changes and integration approach.
+2. **diagram_index.md**: List of diagrams and their purpose.
+3. **UML diagrams (.puml files)**: Showing the changes and integration points.
 
 -------------------------
 
-Analyze requirements, then create models systematically. Show how overlapping requirements integrate in your diagrams.
+Analyze the codebase structure first, then create diagrams showing how your solution integrates with it.
