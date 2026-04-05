@@ -18,3 +18,16 @@ If this pull request addresses a Help Wanted ticket, please link the relevant Gi
 
 Otherwise, link the JIRA ticket.
 -->
+
+#### Related Pull Requests
+<!--
+List all PRs related to resolving a ticket. For instance, if you submitted a PR to `mattermost/mattermost-server`, please include it here.
+-->
+- Has server changes (please link here)
+- Has redux changes (please link here)
+- Has mobile changes (please link here)
+
+#### Screenshots
+<!--
+If the PR includes UI changes, include screenshots/GIFs.
+-->
