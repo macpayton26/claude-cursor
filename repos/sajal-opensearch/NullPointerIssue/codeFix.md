@@ -47,3 +47,14 @@ long totalRestoredRemoteIndexesSize = shardsIterator.getShardRoutings()
                             .sum();
 ```
 
+**CLAUDE FIX**
+```angular2html
+long totalRestoredRemoteIndexesSize = shardsIterator.getShardRoutings()
+                            .stream()
+                            .mapToLong(shard -> {
+                                Long shardSize = clusterInfo.getShardSize(shard);
+                                return shardSize != null ? shardSize : 0L;
+                            })
+                            .sum();
+```
+

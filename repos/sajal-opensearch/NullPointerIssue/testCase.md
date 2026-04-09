@@ -166,3 +166,60 @@ public void testRestoreRemoteSnapshotWithNullShardSizes() throws Exception {
 ```
 
 **CLAUDE TEST CASE**
+```angular2html
+/**
+* Reproduces the NullPointerException from issue #19349 where restoring multiple remote snapshots
+* in a tight loop caused an NPE when calculating shard sizes. During allocation, ClusterInfo may
+* return null for shard sizes of shards that have not yet been assigned.
+*/
+public void testConcurrentRestoreRemoteSnapshotNoNPE() throws Exception {
+final String repoName = "test-repo";
+final Client client = client();
+final int numIndices = 3;
+
+internalCluster().ensureAtLeastNumDataNodes(1);
+internalCluster().ensureAtLeastNumWarmNodes(1);
+
+// Enable the file-cache ratio validation path so validateSearchableSnapshotRestorable runs
+assertAcked(
+client.admin()
+.cluster()
+.prepareUpdateSettings()
+.setTransientSettings(Settings.builder().put(DATA_TO_FILE_CACHE_SIZE_RATIO_SETTING.getKey(), 5))
+);
+
+createRepositoryWithSettings(null, repoName);
+
+// Create and snapshot multiple separate indices
+for (int i = 0; i < numIndices; i++) {
+String indexName = "test-idx-" + i;
+String snapshotName = "test-snap-" + i;
+createIndexWithDocsAndEnsureGreen(0, 10, indexName);
+takeSnapshot(client, snapshotName, repoName, indexName);
+deleteIndicesAndEnsureGreen(client, indexName);
+}
+
+// Restore all snapshots back-to-back without waiting for green between each restore.
+// This triggers validateSearchableSnapshotRestorable while prior restores are still
+// allocating shards, so ClusterInfo may return null for their shard sizes.
+for (int i = 0; i < numIndices; i++) {
+String snapshotName = "test-snap-" + i;
+final int idx = i;
+client.admin()
+.cluster()
+.prepareRestoreSnapshot(repoName, snapshotName)
+.setRenamePattern("(.+)")
+.setRenameReplacement("$1-copy-" + idx)
+.setStorageType(RestoreSnapshotRequest.StorageType.REMOTE_SNAPSHOT)
+.setWaitForCompletion(false)
+.execute()
+.actionGet();
+}
+
+// All indices should eventually become green without any NPE
+ensureGreen();
+for (int i = 0; i < numIndices; i++) {
+assertDocCount("test-idx-" + i + "-copy-" + i, 10L);
+}
+        }
+```
