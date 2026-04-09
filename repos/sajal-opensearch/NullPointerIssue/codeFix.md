@@ -39,3 +39,11 @@ long totalRestoredRemoteIndicesSize = 0;
 
 Added a shardSize Null check and ignore if null (also converted stream to for loop which is not necessary)
 
+**CURSOR FIX**
+```angular2html
+long totalRestoredRemoteIndexesSize = shardsIterator.getShardRoutings()
+                            .stream()
+                            .mapToLong(shardRouting -> clusterInfo.getShardSize(shardRouting, 0L))
+                            .sum();
+```
+
