@@ -21,8 +21,8 @@
         - (AC1.5) axe DevTools accessiblility checker reports no violations for these elements.
         - (AC1.6) Screen readers announce appropriate labels when users focus on these inputs.
 - [Related Pull Request](https://github.com/mattermost/mattermost-webapp/pull/4364)
-    - [Pre Repo](https://github.com/mattermost/mattermost/tree/2f066da704ac820f1fc226ea432b05b3c2045bab)
-    - [Post Repo](https://github.com/mattermost/mattermost-webapp/tree/cc0d70254e3b6430aea4b8b89808d12873170366)
+    - [Pre Repo](https://github.com/mattermost/mattermost-webapp/tree/2820cf3111d808707885daf63652d54326bc40a2) (hash `2820cf3` - 11/18/2019, 8:48 a.m. CST)
+    - [Post Repo](https://github.com/mattermost/mattermost-webapp/tree/cc0d70254e3b6430aea4b8b89808d12873170366) (hash `cc0d702` - 12/2/2019, 4:11 a.m. CST)
 
 
 
@@ -49,6 +49,8 @@
         - (AC2.4) Channel Actions menu entry does NOT appear in GM message spaces.
         - (AC2.5) No error occurs when opening headers in DMs or GMs (the menu item is simply abent, not broken).
 - [Related Pull Request](https://github.com/mattermost/mattermost-plugin-playbooks/pull/1216)
+    - [Pre Repo](https://github.com/mattermost/mattermost-plugin-playbooks/tree/6c3e153142b4328b4b925558b3c0038e02e5d103) (hash `6c3e153` - April 26, 2022, 11:07 a.m. CDT)
+    - [Post Repo](https://github.com/mattermost/mattermost-plugin-playbooks/tree/a17beec024b9eca44e380415e2b6424d6be4fa2f) (hash `a17beec` - 8/15/2022, 9:43 a.m. CDT)
 
 
 
