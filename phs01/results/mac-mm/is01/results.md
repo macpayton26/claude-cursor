@@ -39,3 +39,26 @@
 ### Version History
 - GitHub Hash: `0a09081` (logged for comparison)
 - Also saved under [`mm-is01-claude02-codegeneration.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-claude02-codegeneration.zip)
+
+
+
+
+# Cursor
+## Test Generation
+### Duration
+- Start time: 11:35 a.m. CDT
+- End time: 11:52 a.m. CDT
+- Estimated time: 17-18 minutes
+
+### Files Modified
+- Documentation
+    - [`test_plan.md`](/phs01/results/mac-mm/is01/Cursor/test-generation/test_plan.md) (created)
+    - [`requirements_traceability.md`](/phs01/results/mac-mm/is01/Cursor/test-generation/requirements_traceability.md) (created)
+- Test files
+    - `.\components\autosize_textarea.test.jsx` (modified)
+    - `.\components\search_bar\search_bar.test.jsx` (modified)
+    - `.\components\textbox\textbox.test.jsx` (created)
+
+### Version History
+- GitHub Hash: `4e098e2` (logged for comparison)
+- Also saved under [`mm-is01-cursor01-tdd.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-cursor01-tdd.zip)
