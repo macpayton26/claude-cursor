@@ -987,4 +987,46 @@ describe('components/CreateComment', () => {
         wrapper.instance().pasteHandler(event);
         expect(wrapper.state('draft').message).toBe(markdownTable);
     });
+
+    describe('aria-label accessibility', () => {
+        it('should pass aria-label to the Textbox in the RHS reply box', () => {
+            const wrapper = shallowWithIntl(
+                <CreateComment {...baseProps}/>
+            );
+
+            const textbox = wrapper.find({id: 'reply_textbox'});
+            expect(textbox.prop('aria-label')).toBeDefined();
+            expect(textbox.prop('aria-label')).toBeTruthy();
+        });
+
+        it('should pass "Add a comment..." as the aria-label for a writable thread', () => {
+            const props = {...baseProps, readOnlyChannel: false};
+            const wrapper = shallowWithIntl(
+                <CreateComment {...props}/>
+            );
+
+            const textbox = wrapper.find({id: 'reply_textbox'});
+            expect(textbox.prop('aria-label')).toBe('Add a comment...');
+        });
+
+        it('should pass a non-empty aria-label to the Textbox for a read-only channel', () => {
+            const props = {...baseProps, readOnlyChannel: true};
+            const wrapper = shallowWithIntl(
+                <CreateComment {...props}/>
+            );
+
+            const textbox = wrapper.find({id: 'reply_textbox'});
+            expect(textbox.prop('aria-label')).toBeDefined();
+            expect(textbox.prop('aria-label')).toBeTruthy();
+        });
+
+        it('should not pass an empty string as the aria-label to the Textbox', () => {
+            const wrapper = shallowWithIntl(
+                <CreateComment {...baseProps}/>
+            );
+
+            const textbox = wrapper.find({id: 'reply_textbox'});
+            expect(textbox.prop('aria-label')).not.toBe('');
+        });
+    });
 });
