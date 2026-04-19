@@ -48,7 +48,7 @@
 ### Duration
 - Start time: 11:35 a.m. CDT
 - End time: 11:52 a.m. CDT
-- Estimated time: 17-18 minutes
+- Estimated time: 16-17 minutes
 
 ### Files Modified
 - Documentation
@@ -62,3 +62,23 @@
 ### Version History
 - GitHub Hash: `4e098e2` (logged for comparison)
 - Also saved under [`mm-is01-cursor01-tdd.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-cursor01-tdd.zip)
+
+## Code Generation
+### Duration
+- Start time: 12:04 p.m. CDT
+- End time:  12:16 p.m. CDT
+- Estimated time: 11-12 minutes
+
+### Files modified
+- Code files:
+    - `.\components\search_bar\search_bar.jsx` (modified)
+- Test Files
+    - `.\components\search_bar\__snapshots__\search_bar.test.jsx.snap` (modified)
+- Settings
+    - `.\junit.xml` (created)
+    - `.\package.json` (modified)
+    - `.\package-lock.json` (modified)
+
+### Version History
+- GitHub Hash: `68d022f` (logged for comparison)
+- Also saved under [`mm-is01-cursor02-codegeneration.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-cursor02-codegeneration.zip)
