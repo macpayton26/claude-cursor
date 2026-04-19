@@ -1,11 +1,15 @@
 # Claude
+## General Information
+- Version used: Sonnet 4.6
+- Chat Session: [`mm-is01_claude_chat-session.md`](/phs01/results/mac-mm/is01/Claude/mm-is01_claude_chat-session.md)
+
 ## Test Generation
 ### Duration
-Start time: 3:08 p.m. CDT
-End time: 3:10 p.m. CDT
-Estimated time: 2-3 minutes
+- Start time: 3:08 p.m. CDT
+- End time: 3:10 p.m. CDT
+- Estimated time: 2-3 minutes
 
-### Files generated:
+### Files modified:
 - Documentation
     - [`test_plan.md`](/phs01/results/mac-mm/is01/Claude/test-generation/test_plan.md) (created)
     - [`requirements_traceability.md`](/phs01/results/mac-mm/is01/Claude/test-generation/requirements_traceability.md) (created)
@@ -15,5 +19,66 @@ Estimated time: 2-3 minutes
     - `.\components\search_bar\search_bar.test.jsx` (modified)
     - `.\components\textbox\textbox.test.jsx` (created)
 
-### GitHub Information
-- Hash: `4c2ab07` (logged for comparison)
+### Version history
+- GitHub Hash: `4c2ab07` (logged for comparison)
+- Also saved under [`mm-is01-claude01-tdd.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-claude01-tdd.zip)
+
+## Code Generation
+### Duration
+- Start time: 9:48 a.m. CDT
+- End time: 9:49 a.m. CDT
+- Estimated time: 1-2 minutes
+
+### Finals modified:
+- Code files:
+    - `.\components\textbox\textbox.jsx` (modified)
+    - `.\components\create_post\create_post.jsx` (modified)
+    - `.\components\create_comment\create_comment.jsx` (modified)
+    - `.\components\search_bar\search_bar.jsx` (modified)
+
+### Version History
+- GitHub Hash: `0a09081` (logged for comparison)
+- Also saved under [`mm-is01-claude02-codegeneration.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-claude02-codegeneration.zip)
+
+
+
+
+# Cursor
+## Test Generation
+### Duration
+- Start time: 11:35 a.m. CDT
+- End time: 11:52 a.m. CDT
+- Estimated time: 16-17 minutes
+
+### Files Modified
+- Documentation
+    - [`test_plan.md`](/phs01/results/mac-mm/is01/Cursor/test-generation/test_plan.md) (created)
+    - [`requirements_traceability.md`](/phs01/results/mac-mm/is01/Cursor/test-generation/requirements_traceability.md) (created)
+- Test files
+    - `.\components\autosize_textarea.test.jsx` (modified)
+    - `.\components\search_bar\search_bar.test.jsx` (modified)
+    - `.\components\textbox\textbox.test.jsx` (created)
+
+### Version History
+- GitHub Hash: `4e098e2` (logged for comparison)
+- Also saved under [`mm-is01-cursor01-tdd.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-cursor01-tdd.zip)
+
+## Code Generation
+### Duration
+- Start time: 12:04 p.m. CDT
+- End time:  12:16 p.m. CDT
+- Estimated time: 11-12 minutes
+
+### Files modified
+- Code files:
+    - `.\components\search_bar\search_bar.jsx` (modified)
+- Test Files
+    - `.\components\search_bar\__snapshots__\search_bar.test.jsx.snap` (modified)
+- Settings
+    - `.\junit.xml` (created)
+    - `.\package.json` (modified)
+    - `.\package-lock.json` (modified)
+
+### Version History
+- GitHub Hash: `68d022f` (logged for comparison)
+- Also saved under [`mm-is01-cursor02-codegeneration.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-cursor02-codegeneration.zip)

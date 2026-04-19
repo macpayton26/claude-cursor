@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="88" failures="0" time="4.003">
+  <testsuite name="components/create_post" errors="0" failures="0" skipped="0" timestamp="2026-04-19T17:16:36" time="3.38" tests="42">
+    <testcase classname="components/create_post should match snapshot, init" name="components/create_post should match snapshot, init" time="0.013">
+    </testcase>
+    <testcase classname="components/create_post should match snapshot for center textbox" name="components/create_post should match snapshot for center textbox" time="0.007">
+    </testcase>
+    <testcase classname="components/create_post should call clearDraftUploads on mount" name="components/create_post should call clearDraftUploads on mount" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post Check for state change on channelId change" name="components/create_post Check for state change on channelId change" time="0.004">
+    </testcase>
+    <testcase classname="components/create_post click toggleEmojiPicker" name="components/create_post click toggleEmojiPicker" time="0.006">
+    </testcase>
+    <testcase classname="components/create_post Check for emoji click message states" name="components/create_post Check for emoji click message states" time="0.008">
+    </testcase>
+    <testcase classname="components/create_post onChange textbox should call setDraft and change message state" name="components/create_post onChange textbox should call setDraft and change message state" time="0.003">
+    </testcase>
+    <testcase classname="components/create_post onKeyPress textbox should call emitLocalUserTypingEvent" name="components/create_post onKeyPress textbox should call emitLocalUserTypingEvent" time="0.003">
+    </testcase>
+    <testcase classname="components/create_post onSubmit test for @all" name="components/create_post onSubmit test for @all" time="0.008">
+    </testcase>
+    <testcase classname="components/create_post onSubmit test for @all with timezones" name="components/create_post onSubmit test for @all with timezones" time="0.007">
+    </testcase>
+    <testcase classname="components/create_post onSubmit test for @all with timezones disabled" name="components/create_post onSubmit test for @all with timezones disabled" time="0.006">
+    </testcase>
+    <testcase classname="components/create_post onSubmit test for &quot;/header&quot; message" name="components/create_post onSubmit test for &quot;/header&quot; message" time="0.004">
+    </testcase>
+    <testcase classname="components/create_post onSubmit test for &quot;/purpose&quot; message" name="components/create_post onSubmit test for &quot;/purpose&quot; message" time="0.002">
+    </testcase>
+    <testcase classname="components/create_post onSubmit test for &quot;/rename&quot; message" name="components/create_post onSubmit test for &quot;/rename&quot; message" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post onSubmit test for &quot;/unknown&quot; message " name="components/create_post onSubmit test for &quot;/unknown&quot; message " time="0.003">
+    </testcase>
+    <testcase classname="components/create_post onSubmit test for addReaction message" name="components/create_post onSubmit test for addReaction message" time="0.003">
+    </testcase>
+    <testcase classname="components/create_post onSubmit test for removeReaction message" name="components/create_post onSubmit test for removeReaction message" time="0.002">
+    </testcase>
+    <testcase classname="components/create_post check for handleFileUploadChange callback for focus" name="components/create_post check for handleFileUploadChange callback for focus" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post check for handleFileUploadStart callback" name="components/create_post check for handleFileUploadStart callback" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post check for handleFileUploadComplete callback" name="components/create_post check for handleFileUploadComplete callback" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post check for handleUploadError callback" name="components/create_post check for handleUploadError callback" time="0.002">
+    </testcase>
+    <testcase classname="components/create_post check for uploadsProgressPercent state on handleUploadProgress callback" name="components/create_post check for uploadsProgressPercent state on handleUploadProgress callback" time="0.006">
+    </testcase>
+    <testcase classname="components/create_post Remove preview from fileInfos" name="components/create_post Remove preview from fileInfos" time="0.002">
+    </testcase>
+    <testcase classname="components/create_post Should call Shortcut modal on FORWARD_SLASH+cntrl/meta" name="components/create_post Should call Shortcut modal on FORWARD_SLASH+cntrl/meta" time="0.002">
+    </testcase>
+    <testcase classname="components/create_post Should just return as ctrlSend is enabled and its ctrl+enter" name="components/create_post Should just return as ctrlSend is enabled and its ctrl+enter" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post Should call edit action as comment for arrow up" name="components/create_post Should call edit action as comment for arrow up" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post Should call edit action as post for arrow up" name="components/create_post Should call edit action as post for arrow up" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post Should call moveHistoryIndexForward as ctrlKey and down arrow" name="components/create_post Should call moveHistoryIndexForward as ctrlKey and down arrow" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post Should call moveHistoryIndexBack as ctrlKey and up arrow" name="components/create_post Should call moveHistoryIndexBack as ctrlKey and up arrow" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post Show tutorial" name="components/create_post Show tutorial" time="0.002">
+    </testcase>
+    <testcase classname="components/create_post Toggle showPostDeletedModal state" name="components/create_post Toggle showPostDeletedModal state" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post Should have called actions.onSubmitPost on sendMessage" name="components/create_post Should have called actions.onSubmitPost on sendMessage" time="0.002">
+    </testcase>
+    <testcase classname="components/create_post Should have called actions.selectPostFromRightHandSideSearchByPostId on replyToLastPost" name="components/create_post Should have called actions.selectPostFromRightHandSideSearchByPostId on replyToLastPost" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post should match snapshot for read only channel" name="components/create_post should match snapshot for read only channel" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post should match snapshot when file upload disabled" name="components/create_post should match snapshot when file upload disabled" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post should allow to force send invalid slash command as a message" name="components/create_post should allow to force send invalid slash command as a message" time="0.008">
+    </testcase>
+    <testcase classname="components/create_post should throw away invalid command error if user resumes typing" name="components/create_post should throw away invalid command error if user resumes typing" time="0.006">
+    </testcase>
+    <testcase classname="components/create_post should be able to format a pasted markdown table" name="components/create_post should be able to format a pasted markdown table" time="0.007">
+    </testcase>
+    <testcase classname="components/create_post should be preserve message when pasting a markdown table" name="components/create_post should be preserve message when pasting a markdown table" time="0.004">
+    </testcase>
+    <testcase classname="components/create_post should not enable the save button when message empty" name="components/create_post should not enable the save button when message empty" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post should enable the save button when message not empty" name="components/create_post should enable the save button when message not empty" time="0.001">
+    </testcase>
+    <testcase classname="components/create_post should enable the save button when a file is available for upload" name="components/create_post should enable the save button when a file is available for upload" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="components/CreateComment" errors="0" failures="0" skipped="0" timestamp="2026-04-19T17:16:36" time="3.466" tests="46">
+    <testcase classname="components/CreateComment should match snapshot, empty comment" name="components/CreateComment should match snapshot, empty comment" time="0.012">
+    </testcase>
+    <testcase classname="components/CreateComment should match snapshot, comment with message" name="components/CreateComment should match snapshot, comment with message" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment should match snapshot, non-empty message and uploadsInProgress + fileInfos" name="components/CreateComment should match snapshot, non-empty message and uploadsInProgress + fileInfos" time="0.005">
+    </testcase>
+    <testcase classname="components/CreateComment should correctly change state when toggleEmojiPicker is called" name="components/CreateComment should correctly change state when toggleEmojiPicker is called" time="0.003">
+    </testcase>
+    <testcase classname="components/CreateComment should correctly change state when hideEmojiPicker is called" name="components/CreateComment should correctly change state when hideEmojiPicker is called" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment should correctly update draft when handleEmojiClick is called" name="components/CreateComment should correctly update draft when handleEmojiClick is called" time="0.006">
+    </testcase>
+    <testcase classname="components/CreateComment handlePostError should update state with the correct error" name="components/CreateComment handlePostError should update state with the correct error" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment handleUploadError should update state with the correct error" name="components/CreateComment handleUploadError should update state with the correct error" time="0.004">
+    </testcase>
+    <testcase classname="components/CreateComment getFileCount should return the correct count" name="components/CreateComment getFileCount should return the correct count" time="0.003">
+    </testcase>
+    <testcase classname="components/CreateComment should correctly change state when showPostDeletedModal is called" name="components/CreateComment should correctly change state when showPostDeletedModal is called" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment should correctly change state when hidePostDeletedModal is called" name="components/CreateComment should correctly change state when hidePostDeletedModal is called" time="0.004">
+    </testcase>
+    <testcase classname="components/CreateComment handleUploadStart should update comment draft correctly" name="components/CreateComment handleUploadStart should update comment draft correctly" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment handleFileUploadComplete should update comment draft correctly" name="components/CreateComment handleFileUploadComplete should update comment draft correctly" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment check for uploadsProgressPercent state on handleUploadProgress callback" name="components/CreateComment check for uploadsProgressPercent state on handleUploadProgress callback" time="0.007">
+    </testcase>
+    <testcase classname="components/CreateComment set showPostDeletedModal true when createPostErrorId === api.post.create_post.root_id.app_error" name="components/CreateComment set showPostDeletedModal true when createPostErrorId === api.post.create_post.root_id.app_error" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment focusTextbox is called when rootId changes" name="components/CreateComment focusTextbox is called when rootId changes" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment focusTextbox is called when selectPostFocussedAt changes" name="components/CreateComment focusTextbox is called when selectPostFocussedAt changes" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment focusTextbox is not called when rootId and selectPostFocussedAt have not changed" name="components/CreateComment focusTextbox is not called when rootId and selectPostFocussedAt have not changed" time="0">
+    </testcase>
+    <testcase classname="components/CreateComment handleChange should update comment draft correctly" name="components/CreateComment handleChange should update comment draft correctly" time="0">
+    </testcase>
+    <testcase classname="components/CreateComment handleChange should throw away invalid command error if user resumes typing" name="components/CreateComment handleChange should throw away invalid command error if user resumes typing" time="0.004">
+    </testcase>
+    <testcase classname="components/CreateComment should scroll to bottom when uploadsInProgress increase" name="components/CreateComment should scroll to bottom when uploadsInProgress increase" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should call onSubmit prop" name="components/CreateComment handleSubmit should call onSubmit prop" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should not show Confirm Modal for @channel mentions when channel member count too low" name="components/CreateComment handleSubmit should not show Confirm Modal for @channel mentions when channel member count too low" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should not show Confirm Modal for @channel mentions when feature disabled" name="components/CreateComment handleSubmit should not show Confirm Modal for @channel mentions when feature disabled" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should not show Confirm Modal for @channel mentions when no mention" name="components/CreateComment handleSubmit should not show Confirm Modal for @channel mentions when no mention" time="0.004">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should show Confirm Modal for @channel mentions when needed" name="components/CreateComment handleSubmit should show Confirm Modal for @channel mentions when needed" time="0.003">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should show Confirm Modal for @channel mentions when needed and timezone notification" name="components/CreateComment handleSubmit should show Confirm Modal for @channel mentions when needed and timezone notification" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should show Confirm Modal for @channel mentions when needed and no timezone notification" name="components/CreateComment handleSubmit should show Confirm Modal for @channel mentions when needed and no timezone notification" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should not show Confirm Modal for @all mentions when channel member count too low" name="components/CreateComment handleSubmit should not show Confirm Modal for @all mentions when channel member count too low" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should not show Confirm Modal for @all mentions when feature disabled" name="components/CreateComment handleSubmit should not show Confirm Modal for @all mentions when feature disabled" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should not show Confirm Modal for @all mentions when no mention" name="components/CreateComment handleSubmit should not show Confirm Modal for @all mentions when no mention" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should show Confirm Modal for @all mentions when needed" name="components/CreateComment handleSubmit should show Confirm Modal for @all mentions when needed" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should show Confirm Modal for @all mentions when needed and timezone notification" name="components/CreateComment handleSubmit should show Confirm Modal for @all mentions when needed and timezone notification" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should show Confirm Modal for @all mentions when needed and no timezone notification" name="components/CreateComment handleSubmit should show Confirm Modal for @all mentions when needed and no timezone notification" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should allow to force send invalid slash command as a message" name="components/CreateComment handleSubmit should allow to force send invalid slash command as a message" time="0.003">
+    </testcase>
+    <testcase classname="components/CreateComment handleSubmit should update global draft state if invalid slash command error occurs" name="components/CreateComment handleSubmit should update global draft state if invalid slash command error occurs" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment removePreview should remove file info and upload in progress with corresponding id" name="components/CreateComment removePreview should remove file info and upload in progress with corresponding id" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment should match draft state on componentWillReceiveProps with change in messageInHistory" name="components/CreateComment should match draft state on componentWillReceiveProps with change in messageInHistory" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment should match draft state on componentWillReceiveProps with new rootId" name="components/CreateComment should match draft state on componentWillReceiveProps with new rootId" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment should match snapshot read only channel" name="components/CreateComment should match snapshot read only channel" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment should match snapshot, emoji picker disabled" name="components/CreateComment should match snapshot, emoji picker disabled" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment check for handleFileUploadChange callback for focus" name="components/CreateComment check for handleFileUploadChange callback for focus" time="0">
+    </testcase>
+    <testcase classname="components/CreateComment should call functions on handleKeyDown" name="components/CreateComment should call functions on handleKeyDown" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment should the RHS thread scroll to bottom one time after mount when props.draft.message is not empty" name="components/CreateComment should the RHS thread scroll to bottom one time after mount when props.draft.message is not empty" time="0.002">
+    </testcase>
+    <testcase classname="components/CreateComment should the RHS thread scroll to bottom when state.draft.uploadsInProgress increases but not when it decreases" name="components/CreateComment should the RHS thread scroll to bottom when state.draft.uploadsInProgress increases but not when it decreases" time="0.001">
+    </testcase>
+    <testcase classname="components/CreateComment should be able to format a pasted markdown table" name="components/CreateComment should be able to format a pasted markdown table" time="0.005">
+    </testcase>
+  </testsuite>
+</testsuites>
