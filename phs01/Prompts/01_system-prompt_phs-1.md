@@ -18,4 +18,4 @@ Analyze the codebase and the issue, then provide solutions that:
 
 -------------------------
 
-Analyze the codebase to understand its structure, then implement a solution that resolves the issue.
+Analyze the codebase to understand its structure, then follow the instructions below.
