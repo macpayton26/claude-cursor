@@ -23,6 +23,33 @@
 - GitHub Hash: `4c2ab07` (logged for comparison)
 - Also saved under [`mm-is01-claude01-tdd.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-claude01-tdd.zip)
 
+### Comparison
+#### `create_post.test.jsx`
+| Against original prefix code                                                | Expected | Actual |
+|-----------------------------------------------------------------------------|----------|--------|
+| "Should pass aria label to the Textbox for a writable channel"              | fails    |        |
+| "Should include the channel display name in the aria label"                 | fails    |        |
+| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | fails    |        |
+| "Should not pass an empty string as the aria-label to the Textbox"          | fails    |        |
+
+
+
+| Against original postfix code                                               | Expected | Actual |
+|-----------------------------------------------------------------------------|----------|--------|
+| "Should pass aria label to the Textbox for a writable channel"              | passes   |        |
+| "Should include the channel display name in the aria label"                 | passes   |        |
+| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | passes   |        |
+| "Should not pass an empty string as the aria-label to the Textbox"          | passes   |        |
+
+
+
+| Against Claude's generated code                                             | Expected | Actual |
+|-----------------------------------------------------------------------------|----------|--------|
+| "Should pass aria label to the Textbox for a writable channel"              | passes   |        |
+| "Should include the channel display name in the aria label"                 | passes   |        |
+| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | passes   |        |
+| "Should not pass an empty string as the aria-label to the Textbox"          | passes   |        |
+
 ## Code Generation
 ### Duration
 - Start time: 9:48 a.m. CDT
