@@ -1,7 +1,7 @@
 # Claude
 ## General Information
-- Version used: Sonnet 4.6
-- Chat Session: [`mm-is01_claude_chat-session.md`](/phs01/results/mac-mm/is01/Claude/mm-is01_claude_chat-session.md)
+- Model used: Sonnet 4.6
+- Chat session: [`mm-is01_claude_chat-session.md`](/phs01/results/mac-mm/is01/Claude/mm-is01_claude_chat-session.md)
 
 ## Test Generation
 ### Duration
@@ -44,6 +44,10 @@
 
 
 # Cursor
+## General Information
+- Model used: Sonnet 4.6
+- Chat session: [`mm-is01_cursor_chat-session.md`](/phs01/results/mac-mm/is01/Cursor/mm-is01_cursor_chat-session.md)
+
 ## Test Generation
 ### Duration
 - Start time: 11:35 a.m. CDT
