@@ -42,7 +42,7 @@
 # Cursor
 ## General Information
 - Model used: Sonnet 4.6
-- Chat session: 
+- Chat session: [`mm-is02_cursor_chat-session.md`](/phs01/results/mac-mm/is02/mm-is02_cursor_chat-session.md)
 
 ## Test Generation
 ### Duration
@@ -64,13 +64,14 @@
 
 ## Code Generation
 ### Duration
-- Start time: 
-- End time:  
-- Estimated time: 
+- Start time: 8:52 a.m. CDT
+- End time: 8:54 a.m.
+- Estimated time: 1-3 minutes
 
 ### Files modified
-- Code files:
+- Code files
+    - `webhook.go` (updated)
 
 ### Version History
-- GitHub Hash: `x` (logged for comparison)
-- Also saved under [`x`](#)
+- GitHub Hash: `5700f18` (logged for comparison)
+- Also saved under [`mm-is02-cursor02-codegeneration.zip`](/repos/mac-mm/is02-cli-command-webhook/mm-is02-cursor02-codegeneration.zip)
