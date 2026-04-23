@@ -40,7 +40,6 @@ export default class Textbox extends React.Component {
         listenForMentionKeyClick: PropTypes.bool,
         currentUserId: PropTypes.string.isRequired,
         preview: PropTypes.bool,
-        'aria-label': PropTypes.string,
         profilesInChannel: PropTypes.arrayOf(PropTypes.object).isRequired,
         profilesNotInChannel: PropTypes.arrayOf(PropTypes.object).isRequired,
         actions: PropTypes.shape({
@@ -226,7 +225,6 @@ export default class Textbox extends React.Component {
                     className={textboxClassName}
                     spellCheck='true'
                     placeholder={this.props.createMessage}
-                    aria-label={this.props['aria-label']}
                     onChange={this.handleChange}
                     onKeyPress={this.props.onKeyPress}
                     onKeyDown={this.handleKeyDown}

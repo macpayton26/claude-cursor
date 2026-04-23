@@ -1283,7 +1283,6 @@ class CreatePost extends React.Component {
                                 preview={this.state.showPreview}
                                 badConnection={this.props.badConnection}
                                 listenForMentionKeyClick={true}
-                                aria-label={createMessage}
                             />
                             <span
                                 ref='createPostControls'

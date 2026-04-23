@@ -978,7 +978,6 @@ class CreateComment extends React.PureComponent {
                                 preview={this.state.showPreview}
                                 badConnection={this.props.badConnection}
                                 listenForMentionKeyClick={true}
-                                aria-label={createMessage}
                             />
                             <span
                                 ref='createCommentControls'
