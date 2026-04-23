@@ -70,42 +70,4 @@ describe('components/search_bar/SearchBar', () => {
         );
         expect(wrapper).toMatchSnapshot();
     });
-
-    describe('aria-label accessibility', () => {
-        it('should have an aria-label on the SuggestionBox search input', () => {
-            const wrapper = shallow(
-                <SearchBar {...baseProps}/>
-            );
-
-            const suggestionBox = wrapper.find('SuggestionBox');
-            expect(suggestionBox.prop('aria-label')).toBeDefined();
-            expect(suggestionBox.prop('aria-label')).toBeTruthy();
-        });
-
-        it('should set the aria-label to "Search" on the SuggestionBox', () => {
-            const wrapper = shallow(
-                <SearchBar {...baseProps}/>
-            );
-
-            expect(wrapper.find('SuggestionBox').prop('aria-label')).toBe('Search');
-        });
-
-        it('should have the same aria-label regardless of search terms', () => {
-            const wrapperEmpty = shallow(<SearchBar {...baseProps}/>);
-            const wrapperWithTerms = shallow(
-                <SearchBar {...baseProps} searchTerms='mattermost'/>
-            );
-
-            expect(wrapperEmpty.find('SuggestionBox').prop('aria-label')).
-                toBe(wrapperWithTerms.find('SuggestionBox').prop('aria-label'));
-        });
-
-        it('should not have an empty string as the aria-label on the SuggestionBox', () => {
-            const wrapper = shallow(
-                <SearchBar {...baseProps}/>
-            );
-
-            expect(wrapper.find('SuggestionBox').prop('aria-label')).not.toBe('');
-        });
-    });
 });

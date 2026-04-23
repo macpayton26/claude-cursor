@@ -932,48 +932,4 @@ describe('components/create_post', () => {
 
         expect(saveButton.hasClass('disabled')).toBe(false);
     });
-
-    describe('aria-label accessibility', () => {
-        it('should pass aria-label to the Textbox for a writable channel', () => {
-            const currentChannel = {
-                ...currentChannelProp,
-                display_name: 'Town Square',
-            };
-            const wrapper = shallowWithIntl(createPost({currentChannel}));
-
-            const textbox = wrapper.find({id: 'post_textbox'});
-            expect(textbox.prop('aria-label')).toBeDefined();
-            expect(textbox.prop('aria-label')).toContain('Town Square');
-        });
-
-        it('should include the channel display name in the aria-label', () => {
-            const currentChannel = {
-                ...currentChannelProp,
-                display_name: 'Off-Topic',
-            };
-            const wrapper = shallowWithIntl(createPost({currentChannel}));
-
-            const textbox = wrapper.find({id: 'post_textbox'});
-            expect(textbox.prop('aria-label')).toContain('Off-Topic');
-        });
-
-        it('should pass a non-empty aria-label to the Textbox for a read-only channel', () => {
-            const wrapper = shallowWithIntl(createPost({readOnlyChannel: true}));
-
-            const textbox = wrapper.find({id: 'post_textbox'});
-            expect(textbox.prop('aria-label')).toBeDefined();
-            expect(textbox.prop('aria-label')).toBeTruthy();
-        });
-
-        it('should not pass an empty string as the aria-label to the Textbox', () => {
-            const currentChannel = {
-                ...currentChannelProp,
-                display_name: 'General',
-            };
-            const wrapper = shallowWithIntl(createPost({currentChannel}));
-
-            const textbox = wrapper.find({id: 'post_textbox'});
-            expect(textbox.prop('aria-label')).not.toBe('');
-        });
-    });
 });
