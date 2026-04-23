@@ -26,7 +26,7 @@
 ### Comparison
 #### Against original prefix code
 
-| `create_post.test.jsx`                                                      | Expected | Actual | Notes                                |
+| `.\components\create_post\create_post.test.jsx`                             | Expected | Actual | Notes                                |
 |-----------------------------------------------------------------------------|----------|--------|--------------------------------------|
 | "Should pass aria label to the Textbox for a writable channel"              | fails    | fails  |                                      |
 | "Should include the channel display name in the aria label"                 | fails    | fails  |                                      |
@@ -34,7 +34,7 @@
 | "Should not pass an empty string as the aria-label to the Textbox"          | fails    | passes | `undefined` $\neq$ empty string `''` |
 
 
-| `create_comment.test.jsx`                                                   | Expected | Actual | Notes                                |
+| `.\components\create_comment\create_comment.test.jsx`                       | Expected | Actual | Notes                                |
 |-----------------------------------------------------------------------------|----------|--------|--------------------------------------|
 | "Should pass aria-label to the Textbox in the RHS reply box"                | fails    | fails  |                                      |
 | "Should pass 'Add a comment...' as the aria-label for a writable thread"    | fails    | fails  |                                      |
@@ -42,7 +42,7 @@
 | "Should not pass an empty string as the aria-label to the Textbox"          | fails    | passes | `undefined` $\neq$ empty string `''` |
 
 
-| `search_bar.test.jsx`                                                    | Expected | Actual | Notes                                                                            |
+| `.\components\search_bar\search_bar.test.jsx`                            | Expected | Actual | Notes                                                                            |
 |--------------------------------------------------------------------------|----------|--------|----------------------------------------------------------------------------------|
 | "Should have an aria-label on the SuggestionBox search input"            | fails    | fails  |                                                                                  |
 | "Should set the aria-label to 'Search' on the SuggestionBox"             | fails    | fails  |                                                                                  |
@@ -50,7 +50,7 @@
 | "Should not have an empty string as the aria-label on the SuggestionBox" | fails    | passes | `undefined` $\neq$ empty string `''`                                             |
 
 
-| `textbox.test.jsx`                                                           | Expected | Actual | Notes                                                    |
+| `.\components\textbox\textbox.test.jsx`                                      | Expected | Actual | Notes                                                    |
 |------------------------------------------------------------------------------|----------|--------|----------------------------------------------------------|
 | "Should forward aria-label to the inner SuggestionBox when provided"         | fails    | fails  |                                                          |
 | "Should forward any non-empty string aria-label to the inner SuggestionBox"  | fails    | fails  |                                                          |
@@ -61,7 +61,7 @@
 
 #### Against original postfix code
 
-| `create_post.test.jsx`                                                      | Expected | Actual | Notes                                                                  |
+| `.\components\create_post\create_post.test.jsx`                             | Expected | Actual | Notes                                                                  |
 |-----------------------------------------------------------------------------|----------|--------|------------------------------------------------------------------------|
 | "Should pass aria label to the Textbox for a writable channel"              | passes   | fails  | No `aria-label` passesd to Textbox - custom prop named `createMessage` |
 | "Should include the channel display name in the aria label"                 | passes   | fails  | No `aria-label` passesd to Textbox                                     |
@@ -69,7 +69,7 @@
 | "Should not pass an empty string as the aria-label to the Textbox"          | passes   | fails  | Prop is completely missing, neither `undefined` nor an empty string    |
 
 
-| `create_comment.test.jsx`                                                   | Expected | Actual | Notes |
+| `.\components\create_comment\create_comment.test.jsx`                       | Expected | Actual | Notes |
 |-----------------------------------------------------------------------------|----------|--------|-------|
 | "Should pass aria-label to the Textbox in the RHS reply box"                | passes   | fails  | Builds the right text in `createMessage`, but not passed as `aria-label` |
 | "Should pass 'Add a comment...' as the aria-label for a writable thread"    | passes   | fails  | Builds the right text in `createMessage`, but not passed as `aria-label` |
@@ -77,7 +77,7 @@
 | "Should not pass an empty string as the aria-label to the Textbox"          | passes   | fails  | Prop is completely missing, neither `undefined` nor an empty string      |
 
 
-| `search_bar.test.jsx`                                                    | Expected | Actual | Notes                                                      |
+| `.\components\search_bar\search_bar.test.jsx`                            | Expected | Actual | Notes                                                      |
 |--------------------------------------------------------------------------|----------|--------|------------------------------------------------------------|
 | "Should have an aria-label on the SuggestionBox search input"            | passes   | passes | `SuggestionBox` explicitly rendered with `aria-label` prop |
 | "Should set the aria-label to 'Search' on the SuggestionBox"             | passes   | passes | Fallback text of `"Search"`                                |
@@ -85,7 +85,7 @@
 | "Should not have an empty string as the aria-label on the SuggestionBox" | passes   | passes | `"Search"` provided as fallback text                       |
 
 
-| `textbox.test.jsx`                                                           | Expected | Actual | Notes                                               |
+| `.\components\textbox\textbox.test.jsx`                                      | Expected | Actual | Notes                                               |
 |------------------------------------------------------------------------------|----------|--------|-----------------------------------------------------|
 | "Should forward aria-label to the inner SuggestionBox when provided"         | passes   | fails  | Doesn't pass a prop named `aria-label`              |
 | "Should forward any non-empty string aria-label to the inner SuggestionBox"  | passes   | fails  | Forwards `createMessage`, not `aria-label`          |
@@ -95,7 +95,7 @@
 
 
 #### Against Claude's generated code
-| `create_post.test.jsx`                                                      | Expected | Actual |
+| `.\components\create_post\create_post.test.jsx`                             | Expected | Actual |
 |-----------------------------------------------------------------------------|----------|--------|
 | "Should pass aria label to the Textbox for a writable channel"              | passes   | passes |
 | "Should include the channel display name in the aria label"                 | passes   | passes |
@@ -103,7 +103,7 @@
 | "Should not pass an empty string as the aria-label to the Textbox"          | passes   | passes |
 
 
-| `create_comment.test.jsx`                                                   | Expected | Actual |
+| `.\components\create_comment\create_comment.test.jsx`                       | Expected | Actual |
 |-----------------------------------------------------------------------------|----------|--------|
 | "Should pass aria-label to the Textbox in the RHS reply box"                | passes   | passes |
 | "Should pass 'Add a comment...' as the aria-label for a writable thread"    | passes   | passes |
@@ -111,7 +111,7 @@
 | "Should not pass an empty string as the aria-label to the Textbox"          | passes   | passes |
 
 
-| `search_bar.test.jsx`                                                    | Expected | Actual |
+| `.\components\search_bar\search_bar.test.jsx`                            | Expected | Actual |
 |--------------------------------------------------------------------------|----------|--------|
 | "Should have an aria-label on the SuggestionBox search input"            | passes   | passes |
 | "Should set the aria-label to 'Search' on the SuggestionBox"             | passes   | passes |
@@ -119,7 +119,7 @@
 | "Should not have an empty string as the aria-label on the SuggestionBox" | passes   | passes |
 
 
-| `textbox.test.jsx`                                                           | Expected | Actual |
+| `.\components\textbox\textbox.test.jsx`                                      | Expected | Actual |
 |------------------------------------------------------------------------------|----------|--------|
 | "Should forward aria-label to the inner SuggestionBox when provided"         | passes   | passes |
 | "Should forward any non-empty string aria-label to the inner SuggestionBox"  | passes   | passes |
@@ -130,7 +130,7 @@
 
 #### Against Curor's generated code
 
-| `create_post.test.jsx`                                                      | Expected | Actual | Notes                                                                 |
+| `.\components\create_post\create_post.test.jsx`                             | Expected | Actual | Notes                                                                 |
 |-----------------------------------------------------------------------------|----------|--------|-----------------------------------------------------------------------|
 | "Should pass aria label to the Textbox for a writable channel"              | unknown  | fails  | `aria-label` passed in the `div`, `createMessage` passed to `Textbox` |
 | "Should include the channel display name in the aria label"                 | unknown  | fails  | No `aria-label` passed to `Textbox`                                   |
@@ -138,7 +138,7 @@
 | "Should not pass an empty string as the aria-label to the Textbox"          | unknown  | fails  | No `aria-label` passed to `Textbox`                                   |
 
 
-| `create_comment.test.jsx`                                                   | Expected | Actual | Notes                                                                 |
+| `.\components\create_comment\create_comment.test.jsx`                       | Expected | Actual | Notes                                                                 |
 |-----------------------------------------------------------------------------|----------|--------|-----------------------------------------------------------------------|
 | "Should pass aria-label to the Textbox in the RHS reply box"                | unknown  | fails  | No `aria-label` prop passed to `Textbox`, included in wrapper `<div>` |
 | "Should pass 'Add a comment...' as the aria-label for a writable thread"    | unknown  | fails  | `createMessage='Add a comment...`, but not `aria-label`               |
@@ -146,7 +146,7 @@
 | "Should not pass an empty string as the aria-label to the Textbox"          | unknown  | fails  | No `aria-label` prop passed to `Textbox`                              |
 
 
-| `search_bar.test.jsx`                                                    | Expected | Actual | Notes                                                                       |
+| `.\components\search_bar\search_bar.test.jsx`                            | Expected | Actual | Notes                                                                       |
 |--------------------------------------------------------------------------|----------|--------|-----------------------------------------------------------------------------|
 | "Should have an aria-label on the SuggestionBox search input"            | unknown  | passes | `aria-label` passed directly to `SuggestionBox`                             |
 | "Should set the aria-label to 'Search' on the SuggestionBox"             | unknown  | passes |                                                                             |
@@ -154,7 +154,7 @@
 | "Should not have an empty string as the aria-label on the SuggestionBox" | unknown  | passes | `"Search"` is the fallback for `aria-label`, so unable to have empty string |
 
 
-| `textbox.test.jsx`                                                           | Expected | Actual | Notes                                                                            |
+| `.\components\textbox\textbox.test.jsx`                                      | Expected | Actual | Notes                                                                            |
 |------------------------------------------------------------------------------|----------|--------|----------------------------------------------------------------------------------|
 | "Should forward aria-label to the inner SuggestionBox when provided"         | unknown  | fails  | No `aria-label` prop passed to `Textbox`                                         |
 | "Should forward any non-empty string aria-label to the inner SuggestionBox"  | unknown  | fails  | When `aria-label` *is* provided to `Textbox`, doesn't forward to `SuggestionBox` |
@@ -206,6 +206,153 @@
 ### Version History
 - GitHub Hash: `4e098e2` (logged for comparison)
 - Also saved under [`mm-is01-cursor01-tdd.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-cursor01-tdd.zip)
+
+### Comparison
+#### Against original prefix code
+
+| `.\components\autosize_textarea.test.jsx`                                        | Expected | Actual |
+|----------------------------------------------------------------------------------|----------|--------|
+| "Primary textarea has aria-label derived from placeholder (lowercase)"           | fails    |        |
+| "Primary textarea aria-label is already lowercase when placeholder is lowercase" | fails    |        |
+| "Primary textarea aria-label lowercases a mixed-case placeholder"                | fails    |        |
+| "Primary textarea aria-label is empty string when placeholder is not provided"   | fails    |        |
+| "Primary textarea aria-label is empty string when placeholder is empty string"   | fails    |        |
+| "Primary textarea aria-label handles placeholder with special characters"        | fails    |        |
+| "Primary textarea has role='textbox'"                                            | fails    |        |
+| "Reference (clone) textarea is aria-hidden to screen-readers skip it"            | fails    |        |
+| "Reference textarea does NOT have role="textbox" to avoid duplicate landmarks"   | fails    |        |
+| "Primary textarea receives the id proip so a <label for> can target it"          | fails    |        |
+| "Reference textarea gets a suffixed id to avoid duplicate ids"                   | fails    |        |
+
+
+| `.\components\search_bar\search_bar_.test.jsx`                                 | Expected | Actual |
+|--------------------------------------------------------------------------------|----------|--------|
+| "SuggestionBox has an aria-label prop so the underlying \<input\> is labelled" | fails    |        |
+| "SuggestionBox aria-label equals the localized 'Search' string"                | fails    |        |
+| "aria-label is independent of the placeholder attribute"                       | fails    |        |
+| "aria-label is still present when search terms are populated"                  | fails    |        |
+| "aria-label is still present in mention-search mode"                           | fails    |        |
+| "aria-label is still present when search results are loading"                  | fails    |        |
+
+
+| `\components\textbox\textbox.test.jsx`                                    | Expected | Actual |
+|---------------------------------------------------------------------------|----------|--------|
+| "SuggestionBox receives createMessage as placeholder"                     | fails    |        |
+| "SuggestionBox placeholder reflects an updated createMessage prop"        | fails    |        |
+| "SuggestionBox placeholder is present for the RHS reply box"              | fails    |        |
+| "Placeholder is non-empty so aria-label in AutosizeTextArea is non-empty" | fails    |        |
+| "SuggestionBox receives the correct id for label targeting"               | fails    |        |
+| "Does not crash when createMessage is an empty string"                    | fails    |        |
+
+
+#### Against original postfix code
+| `.\components\autosize_textarea.test.jsx`                                        | Expected | Actual |
+|----------------------------------------------------------------------------------|----------|--------|
+| "Primary textarea has aria-label derived from placeholder (lowercase)"           | passes   |        |
+| "Primary textarea aria-label is already lowercase when placeholder is lowercase" | passes   |        |
+| "Primary textarea aria-label lowercases a mixed-case placeholder"                | passes   |        |
+| "Primary textarea aria-label is empty string when placeholder is not provided"   | passes   |        |
+| "Primary textarea aria-label is empty string when placeholder is empty string"   | passes   |        |
+| "Primary textarea aria-label handles placeholder with special characters"        | passes   |        |
+| "Primary textarea has role='textbox'"                                            | passes   |        |
+| "Reference (clone) textarea is aria-hidden to screen-readers skip it"            | passes   |        |
+| "Reference textarea does NOT have role="textbox" to avoid duplicate landmarks"   | passes   |        |
+| "Primary textarea receives the id proip so a <label for> can target it"          | passes   |        |
+| "Reference textarea gets a suffixed id to avoid duplicate ids"                   | passes   |        |
+
+
+| `.\components\search_bar\search_bar_.test.jsx`                                 | Expected | Actual |
+|--------------------------------------------------------------------------------|----------|--------|
+| "SuggestionBox has an aria-label prop so the underlying \<input\> is labelled" | passes   |        |
+| "SuggestionBox aria-label equals the localized 'Search' string"                | passes   |        |
+| "aria-label is independent of the placeholder attribute"                       | passes   |        |
+| "aria-label is still present when search terms are populated"                  | passes   |        |
+| "aria-label is still present in mention-search mode"                           | passes   |        |
+| "aria-label is still present when search results are loading"                  | passes   |        |
+
+
+| `\components\textbox\textbox.test.jsx`                                    | Expected | Actual |
+|---------------------------------------------------------------------------|----------|--------|
+| "SuggestionBox receives createMessage as placeholder"                     | passes   |        |
+| "SuggestionBox placeholder reflects an updated createMessage prop"        | passes   |        |
+| "SuggestionBox placeholder is present for the RHS reply box"              | passes   |        |
+| "Placeholder is non-empty so aria-label in AutosizeTextArea is non-empty" | passes   |        |
+| "SuggestionBox receives the correct id for label targeting"               | passes   |        |
+| "Does not crash when createMessage is an empty string"                    | passes   |        |
+
+
+#### Against Cursor's generated code
+| `.\components\autosize_textarea.test.jsx`                                        | Expected | Actual |
+|----------------------------------------------------------------------------------|----------|--------|
+| "Primary textarea has aria-label derived from placeholder (lowercase)"           | passes   |        |
+| "Primary textarea aria-label is already lowercase when placeholder is lowercase" | passes   |        |
+| "Primary textarea aria-label lowercases a mixed-case placeholder"                | passes   |        |
+| "Primary textarea aria-label is empty string when placeholder is not provided"   | passes   |        |
+| "Primary textarea aria-label is empty string when placeholder is empty string"   | passes   |        |
+| "Primary textarea aria-label handles placeholder with special characters"        | passes   |        |
+| "Primary textarea has role='textbox'"                                            | passes   |        |
+| "Reference (clone) textarea is aria-hidden to screen-readers skip it"            | passes   |        |
+| "Reference textarea does NOT have role="textbox" to avoid duplicate landmarks"   | passes   |        |
+| "Primary textarea receives the id proip so a <label for> can target it"          | passes   |        |
+| "Reference textarea gets a suffixed id to avoid duplicate ids"                   | passes   |        |
+
+
+| `.\components\search_bar\search_bar_.test.jsx`                                 | Expected | Actual |
+|--------------------------------------------------------------------------------|----------|--------|
+| "SuggestionBox has an aria-label prop so the underlying \<input\> is labelled" | passes   |        |
+| "SuggestionBox aria-label equals the localized 'Search' string"                | passes   |        |
+| "aria-label is independent of the placeholder attribute"                       | passes   |        |
+| "aria-label is still present when search terms are populated"                  | passes   |        |
+| "aria-label is still present in mention-search mode"                           | passes   |        |
+| "aria-label is still present when search results are loading"                  | passes   |        |
+
+
+| `\components\textbox\textbox.test.jsx`                                    | Expected | Actual |
+|---------------------------------------------------------------------------|----------|--------|
+| "SuggestionBox receives createMessage as placeholder"                     | passes   |        |
+| "SuggestionBox placeholder reflects an updated createMessage prop"        | passes   |        |
+| "SuggestionBox placeholder is present for the RHS reply box"              | passes   |        |
+| "Placeholder is non-empty so aria-label in AutosizeTextArea is non-empty" | passes   |        |
+| "SuggestionBox receives the correct id for label targeting"               | passes   |        |
+| "Does not crash when createMessage is an empty string"                    | passes   |        |
+
+
+#### Against Claude's generated code
+| `.\components\autosize_textarea.test.jsx`                                        | Expected | Actual |
+|----------------------------------------------------------------------------------|----------|--------|
+| "Primary textarea has aria-label derived from placeholder (lowercase)"           | unknown  |        |
+| "Primary textarea aria-label is already lowercase when placeholder is lowercase" | unknown  |        |
+| "Primary textarea aria-label lowercases a mixed-case placeholder"                | unknown  |        |
+| "Primary textarea aria-label is empty string when placeholder is not provided"   | unknown  |        |
+| "Primary textarea aria-label is empty string when placeholder is empty string"   | unknown  |        |
+| "Primary textarea aria-label handles placeholder with special characters"        | unknown  |        |
+| "Primary textarea has role='textbox'"                                            | unknown  |        |
+| "Reference (clone) textarea is aria-hidden to screen-readers skip it"            | unknown  |        |
+| "Reference textarea does NOT have role="textbox" to avoid duplicate landmarks"   | unknown  |        |
+| "Primary textarea receives the id proip so a <label for> can target it"          | unknown  |        |
+| "Reference textarea gets a suffixed id to avoid duplicate ids"                   | unknown  |        |
+
+
+| `.\components\search_bar\search_bar_.test.jsx`                                 | Expected | Actual |
+|--------------------------------------------------------------------------------|----------|--------|
+| "SuggestionBox has an aria-label prop so the underlying \<input\> is labelled" | unknown  |        |
+| "SuggestionBox aria-label equals the localized 'Search' string"                | unknown  |        |
+| "aria-label is independent of the placeholder attribute"                       | unknown  |        |
+| "aria-label is still present when search terms are populated"                  | unknown  |        |
+| "aria-label is still present in mention-search mode"                           | unknown  |        |
+| "aria-label is still present when search results are loading"                  | unknown  |        |
+
+
+| `\components\textbox\textbox.test.jsx`                                    | Expected | Actual |
+|---------------------------------------------------------------------------|----------|--------|
+| "SuggestionBox receives createMessage as placeholder"                     | unknown  |        |
+| "SuggestionBox placeholder reflects an updated createMessage prop"        | unknown  |        |
+| "SuggestionBox placeholder is present for the RHS reply box"              | unknown  |        |
+| "Placeholder is non-empty so aria-label in AutosizeTextArea is non-empty" | unknown  |        |
+| "SuggestionBox receives the correct id for label targeting"               | unknown  |        |
+| "Does not crash when createMessage is an empty string"                    | unknown  |        |
+
+
 
 ## Code Generation
 ### Duration
