@@ -26,36 +26,36 @@
 ### Comparison
 #### Against original prefix code
 
-| `create_post.test.jsx`                                                      | Expected | Actual |
-|-----------------------------------------------------------------------------|----------|--------|
-| "Should pass aria label to the Textbox for a writable channel"              | fails    |        |
-| "Should include the channel display name in the aria label"                 | fails    |        |
-| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | fails    |        |
-| "Should not pass an empty string as the aria-label to the Textbox"          | fails    |        |
+| `create_post.test.jsx`                                                      | Expected | Actual | Notes                                |
+|-----------------------------------------------------------------------------|----------|--------|--------------------------------------|
+| "Should pass aria label to the Textbox for a writable channel"              | fails    | fails  |                                      |
+| "Should include the channel display name in the aria label"                 | fails    | fails  |                                      |
+| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | fails    | fails  |                                      |
+| "Should not pass an empty string as the aria-label to the Textbox"          | fails    | passes | `undefined` $\neq$ empty string `''` |
 
 
-| `create_comment.test.jsx`                                                   | Expected | Actual |
-|-----------------------------------------------------------------------------|----------|--------|
-| "Should pass aria-label to the Textbox in the RHS reply box"                | fails    |        |
-| "Should pass 'Add a comment...' as the aria-label for a writable thread"    | fails    |        |
-| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | fails    |        |
-| "Should not pass an empty string as the aria-label to the Textbox"          | fails    |        |
+| `create_comment.test.jsx`                                                   | Expected | Actual | Notes                                |
+|-----------------------------------------------------------------------------|----------|--------|--------------------------------------|
+| "Should pass aria-label to the Textbox in the RHS reply box"                | fails    | fails  |                                      |
+| "Should pass 'Add a comment...' as the aria-label for a writable thread"    | fails    | fails  |                                      |
+| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | fails    | fails  |                                      |
+| "Should not pass an empty string as the aria-label to the Textbox"          | fails    | passes | `undefined` $\neq$ empty string `''` |
 
 
-| `search_bar.test.jsx`                                                    | Expected | Actual |
-|--------------------------------------------------------------------------|----------|--------|
-| "Should have an aria-label on the SuggestionBox search input"            | fails    |        |
-| "Should set the aria-label to 'Search' on the SuggestionBox"             | fails    |        |
-| "Should have the same aria-label regardless of search terms"             | fails    |        |
-| "Should not have an empty string as the aria-label on the SuggestionBox" | fails    |        |
+| `search_bar.test.jsx`                                                    | Expected | Actual | Notes                                                                            |
+|--------------------------------------------------------------------------|----------|--------|----------------------------------------------------------------------------------|
+| "Should have an aria-label on the SuggestionBox search input"            | fails    | fails  |                                                                                  |
+| "Should set the aria-label to 'Search' on the SuggestionBox"             | fails    | fails  |                                                                                  |
+| "Should have the same aria-label regardless of search terms"             | fails    | passes | For both generated `SuggestionBox`es, `aria-label` prop is `undefined`, so equal |
+| "Should not have an empty string as the aria-label on the SuggestionBox" | fails    | passes | `undefined` $\neq$ empty string `''`                                             |
 
 
-| `textbox.test.jsx`                                                           | Expected | Actual |
-|------------------------------------------------------------------------------|----------|--------|
-| "Should forward aria-label to the inner SuggestionBox when provided"         | fails    |        |
-| "Should forward any non-empty string aria-label to the inner SuggestionBox"  | fails    |        |
-| "Should not have aria-label on the SuggestionBox when none is provided"      | fails    |        |
-| "should forward a different aria-label than the placeholder (createMessage)" | fails    |        |
+| `textbox.test.jsx`                                                           | Expected | Actual | Notes                                                    |
+|------------------------------------------------------------------------------|----------|--------|----------------------------------------------------------|
+| "Should forward aria-label to the inner SuggestionBox when provided"         | fails    | fails  |                                                          |
+| "Should forward any non-empty string aria-label to the inner SuggestionBox"  | fails    | fails  |                                                          |
+| "Should not have aria-label on the SuggestionBox when none is provided"      | fails    | passes | `aria-label` is not yet implemented; returns `undefined` |
+| "should forward a different aria-label than the placeholder (createMessage)" | fails    | fails  |                                                          |
 
 
 
