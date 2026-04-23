@@ -61,36 +61,36 @@
 
 #### Against original postfix code
 
-| `create_post.test.jsx`                                                      | Expected | Actual |
-|-----------------------------------------------------------------------------|----------|--------|
-| "Should pass aria label to the Textbox for a writable channel"              | passes   |        |
-| "Should include the channel display name in the aria label"                 | passes   |        |
-| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | passes   |        |
-| "Should not pass an empty string as the aria-label to the Textbox"          | passes   |        |
+| `create_post.test.jsx`                                                      | Expected | Actual | Notes                                                                  |
+|-----------------------------------------------------------------------------|----------|--------|------------------------------------------------------------------------|
+| "Should pass aria label to the Textbox for a writable channel"              | passes   | fails  | No `aria-label` passesd to Textbox - custom prop named `createMessage` |
+| "Should include the channel display name in the aria label"                 | passes   | fails  | No `aria-label` passesd to Textbox                                     |
+| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | passes   | fails  | No `aria-label` passesd to Textbox                                     |
+| "Should not pass an empty string as the aria-label to the Textbox"          | passes   | fails  | Prop is completely missing, neither `undefined` nor an empty string    |
 
 
-| `create_comment.test.jsx`                                                   | Expected | Actual |
-|-----------------------------------------------------------------------------|----------|--------|
-| "Should pass aria-label to the Textbox in the RHS reply box"                | passes   |        |
-| "Should pass 'Add a comment...' as the aria-label for a writable thread"    | passes   |        |
-| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | passes   |        |
-| "Should not pass an empty string as the aria-label to the Textbox"          | passes   |        |
+| `create_comment.test.jsx`                                                   | Expected | Actual | Notes |
+|-----------------------------------------------------------------------------|----------|--------|-------|
+| "Should pass aria-label to the Textbox in the RHS reply box"                | passes   | fails  | Builds the right text in `createMessage`, but not passed as `aria-label` |
+| "Should pass 'Add a comment...' as the aria-label for a writable thread"    | passes   | fails  | Builds the right text in `createMessage`, but not passed as `aria-label` |
+| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | passes   | fails  | Builds the right text in `createMessage`, but not passed as `aria-label` |
+| "Should not pass an empty string as the aria-label to the Textbox"          | passes   | fails  | Prop is completely missing, neither `undefined` nor an empty string      |
 
 
-| `search_bar.test.jsx`                                                    | Expected | Actual |
-|--------------------------------------------------------------------------|----------|--------|
-| "Should have an aria-label on the SuggestionBox search input"            | passes   |        |
-| "Should set the aria-label to 'Search' on the SuggestionBox"             | passes   |        |
-| "Should have the same aria-label regardless of search terms"             | passes   |        |
-| "Should not have an empty string as the aria-label on the SuggestionBox" | passes   |        |
+| `search_bar.test.jsx`                                                    | Expected | Actual | Notes                                                      |
+|--------------------------------------------------------------------------|----------|--------|------------------------------------------------------------|
+| "Should have an aria-label on the SuggestionBox search input"            | passes   | passes | `SuggestionBox` explicitly rendered with `aria-label` prop |
+| "Should set the aria-label to 'Search' on the SuggestionBox"             | passes   | passes | Fallback text of `"Search"`                                |
+| "Should have the same aria-label regardless of search terms"             | passes   | passes | `aria-label` hardcoded and independent of `searchTerms`    |
+| "Should not have an empty string as the aria-label on the SuggestionBox" | passes   | passes | `"Search"` provided as fallback text                       |
 
 
-| `textbox.test.jsx`                                                           | Expected | Actual |
-|------------------------------------------------------------------------------|----------|--------|
-| "Should forward aria-label to the inner SuggestionBox when provided"         | passes   |        |
-| "Should forward any non-empty string aria-label to the inner SuggestionBox"  | passes   |        |
-| "Should not have aria-label on the SuggestionBox when none is provided"      | passes   |        |
-| "should forward a different aria-label than the placeholder (createMessage)" | passes   |        |
+| `textbox.test.jsx`                                                           | Expected | Actual | Notes                                               |
+|------------------------------------------------------------------------------|----------|--------|-----------------------------------------------------|
+| "Should forward aria-label to the inner SuggestionBox when provided"         | passes   | fails  | Doesn't pass a prop named `aria-label`              |
+| "Should forward any non-empty string aria-label to the inner SuggestionBox"  | passes   | fails  | Forwards `createMessage`, not `aria-label`          |
+| "Should not have aria-label on the SuggestionBox when none is provided"      | passes   | passes | `aria-label` is `undefined` since it's never passed |
+| "should forward a different aria-label than the placeholder (createMessage)" | passes   | fails  | Does not forward `aria-label`                       |
 
 
 
