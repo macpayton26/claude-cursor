@@ -210,7 +210,19 @@ The aria-label tests for `search_bar.jsx` all pass against the provided implemen
 ####################################################################################################
 ```
 
+I have a test file and the component it tests, attached. I need you to analyze whether each test case would pass or fail against the provided implementation without executing any code — reason through the logic only.
 
+The issue being worked on: Add aria-labels to post boxes and search bars.
+
+1. Component under test: `textbox.jsx`
+2. Test file: `textbox.test.jsx`
+
+For each test case, tell me:
+- Test name
+- Pass or Fail
+- One sentence explaining why
+
+Do not make assumptions about code not provided. If a test depends on something outside these two files, flag it rather than guessing.
 
 ```
 ####################################################################################################
@@ -218,4 +230,14 @@ The aria-label tests for `search_bar.jsx` all pass against the provided implemen
 ####################################################################################################
 ```
 
+Based only on the two files you provided, all four tests would **pass**.
+
+| Test name                                                                  | Pass or Fail | Why                                                                                                                                                                                   |
+| -------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| should forward aria-label to the inner SuggestionBox when provided         | Pass         | `Textbox` renders `SuggestionBox` with `aria-label={this.props['aria-label']}`, so `'Write to Town Square'` is passed through unchanged.                                              |
+| should forward any non-empty string aria-label to the inner SuggestionBox  | Pass         | The component directly forwards the `aria-label` prop to `SuggestionBox`, so `'Add a comment...'` appears on that child prop.                                                         |
+| should not have aria-label on the SuggestionBox when none is provided      | Pass         | When no `aria-label` prop is given to `Textbox`, `this.props['aria-label']` is `undefined`, so `SuggestionBox` receives no defined `aria-label`.                                      |
+| should forward a different aria-label than the placeholder (createMessage) | Pass         | `Textbox` passes `aria-label` from `this.props['aria-label']` and `placeholder` from `this.props.createMessage`, so the two props remain independent and match the test expectations. |
+
+No test here requires guessing about behavior outside these files, because each assertion only inspects the props that `Textbox` passes to `SuggestionBox` during shallow render.
 
