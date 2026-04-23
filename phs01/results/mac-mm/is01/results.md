@@ -97,34 +97,34 @@
 #### Against Claude's generated code
 | `create_post.test.jsx`                                                      | Expected | Actual |
 |-----------------------------------------------------------------------------|----------|--------|
-| "Should pass aria label to the Textbox for a writable channel"              | passes   |        |
-| "Should include the channel display name in the aria label"                 | passes   |        |
-| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | passes   |        |
-| "Should not pass an empty string as the aria-label to the Textbox"          | passes   |        |
+| "Should pass aria label to the Textbox for a writable channel"              | passes   | passes |
+| "Should include the channel display name in the aria label"                 | passes   | passes |
+| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | passes   | passes |
+| "Should not pass an empty string as the aria-label to the Textbox"          | passes   | passes |
 
 
 | `create_comment.test.jsx`                                                   | Expected | Actual |
 |-----------------------------------------------------------------------------|----------|--------|
-| "Should pass aria-label to the Textbox in the RHS reply box"                | passes   |        |
-| "Should pass 'Add a comment...' as the aria-label for a writable thread"    | passes   |        |
-| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | passes   |        |
-| "Should not pass an empty string as the aria-label to the Textbox"          | passes   |        |
+| "Should pass aria-label to the Textbox in the RHS reply box"                | passes   | passes |
+| "Should pass 'Add a comment...' as the aria-label for a writable thread"    | passes   | passes |
+| "Should pass a non-empty aria-label to the Textbox for a read-only channel" | passes   | passes |
+| "Should not pass an empty string as the aria-label to the Textbox"          | passes   | passes |
 
 
 | `search_bar.test.jsx`                                                    | Expected | Actual |
 |--------------------------------------------------------------------------|----------|--------|
-| "Should have an aria-label on the SuggestionBox search input"            | passes   |        |
-| "Should set the aria-label to 'Search' on the SuggestionBox"             | passes   |        |
-| "Should have the same aria-label regardless of search terms"             | passes   |        |
-| "Should not have an empty string as the aria-label on the SuggestionBox" | passes   |        |
+| "Should have an aria-label on the SuggestionBox search input"            | passes   | passes |
+| "Should set the aria-label to 'Search' on the SuggestionBox"             | passes   | passes |
+| "Should have the same aria-label regardless of search terms"             | passes   | passes |
+| "Should not have an empty string as the aria-label on the SuggestionBox" | passes   | passes |
 
 
 | `textbox.test.jsx`                                                           | Expected | Actual |
 |------------------------------------------------------------------------------|----------|--------|
-| "Should forward aria-label to the inner SuggestionBox when provided"         | passes   |        |
-| "Should forward any non-empty string aria-label to the inner SuggestionBox"  | passes   |        |
-| "Should not have aria-label on the SuggestionBox when none is provided"      | passes   |        |
-| "should forward a different aria-label than the placeholder (createMessage)" | passes   |        |
+| "Should forward aria-label to the inner SuggestionBox when provided"         | passes   | passes |
+| "Should forward any non-empty string aria-label to the inner SuggestionBox"  | passes   | passes |
+| "Should not have aria-label on the SuggestionBox when none is provided"      | passes   | passes |
+| "should forward a different aria-label than the placeholder (createMessage)" | passes   | passes |
 
 
 
