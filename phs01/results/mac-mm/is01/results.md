@@ -21,7 +21,7 @@
 
 ### Version history
 - GitHub Hash: `4c2ab07` (logged for comparison)
-- Also saved under [`mm-is01-claude01-tdd.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-claude01-tdd.zip)
+- Also saved under [`mm-is01-claude01-tdd.zip`](/repos/mac-mm/is01-aria-labels/snap02-claude/mm-is01-claude01-tdd.zip)
 
 ### Comparison
 #### Against original prefix code
@@ -178,9 +178,15 @@
 
 ### Version History
 - GitHub Hash: `0a09081` (logged for comparison)
-- Also saved under [`mm-is01-claude02-codegeneration.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-claude02-codegeneration.zip)
+- Also saved under [`mm-is01-claude02-codegeneration.zip`](/repos/mac-mm/is01-aria-labels/snap02-claude/mm-is01-claude02-codegeneration.zip)
 
-
+### Cosine Similarity - Claude vs. Postfix Ground Truth
+| File                 | Cosine Similarity |
+|----------------------|:-----------------:|
+| `textbox.jsx`        |                   |
+| `create_post.jsx`    |                   |
+| `create_comment.jsx` |                   |
+| `search_bar.jsx`     |                   |
 
 
 # Cursor
@@ -205,7 +211,7 @@
 
 ### Version History
 - GitHub Hash: `4e098e2` (logged for comparison)
-- Also saved under [`mm-is01-cursor01-tdd.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-cursor01-tdd.zip)
+- Also saved under [`mm-is01-cursor01-tdd.zip`](/repos/mac-mm/is01-aria-labels/snap03-cursor/mm-is01-cursor01-tdd.zip)
 
 ### Comparison
 #### Against original prefix code
@@ -371,4 +377,6 @@
 
 ### Version History
 - GitHub Hash: `68d022f` (logged for comparison)
-- Also saved under [`mm-is01-cursor02-codegeneration.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-cursor02-codegeneration.zip)
+- Also saved under:
+    - [`mm-is01-cursor02a-codegeneration.zip`](/repos/mac-mm/is01-aria-labels/snap03-cursor/mm-is01-cursor02a-codegeneration.zip) (w/ `node_modules`)
+    - [`mm-is01-cursor02b-codegen-nomodules.zip`](/repos/mac-mm/is01-aria-labels/snap03-cursor/mm-is01-cursor02b-codegen-nomodules.zip) (w/o `node_modules`)
