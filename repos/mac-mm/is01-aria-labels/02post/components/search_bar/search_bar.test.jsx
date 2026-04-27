@@ -4,6 +4,8 @@
 import React from 'react';
 import {shallow} from 'enzyme';
 
+import SuggestionBox from 'components/suggestion/suggestion_box.jsx';
+
 import SearchBar from './search_bar';
 
 jest.mock('utils/utils', () => {
@@ -11,6 +13,7 @@ jest.mock('utils/utils', () => {
     return {
         ...original,
         isMobile: jest.fn(() => false),
+        localizeMessage: jest.fn((id, defaultMessage) => defaultMessage),
     };
 });
 
@@ -69,5 +72,97 @@ describe('components/search_bar/SearchBar', () => {
             <SearchBar {...props}/>
         );
         expect(wrapper).toMatchSnapshot();
+    });
+
+    // -------------------------------------------------------------------------
+    // Accessibility — aria-label on the search <input>
+    //
+    // TDD: These tests will FAIL before the implementation adds `aria-label`
+    // to the SuggestionBox in search_bar.jsx. They pass once the fix is in.
+    // -------------------------------------------------------------------------
+
+    describe('aria-label', () => {
+        it('SuggestionBox has an aria-label prop so the underlying <input> is labelled', () => {
+            // aXe rule "label": every form control must have a programmatic label.
+            // A placeholder alone is not sufficient — aria-label must be explicit.
+            const wrapper = shallow(
+                <SearchBar {...baseProps}/>
+            );
+
+            const suggestionBox = wrapper.find(SuggestionBox);
+            expect(suggestionBox.exists()).toBe(true);
+
+            // aria-label must be a non-empty string
+            const ariaLabel = suggestionBox.prop('aria-label');
+            expect(typeof ariaLabel).toBe('string');
+            expect(ariaLabel.length).toBeGreaterThan(0);
+        });
+
+        it('SuggestionBox aria-label equals the localised "Search" string', () => {
+            // The aria-label should match the i18n key 'search_bar.search'
+            // whose English value is 'Search'.
+            const wrapper = shallow(
+                <SearchBar {...baseProps}/>
+            );
+
+            const suggestionBox = wrapper.find(SuggestionBox);
+            expect(suggestionBox.prop('aria-label')).toBe('Search');
+        });
+
+        it('aria-label is independent of the placeholder attribute', () => {
+            // The placeholder attribute is also 'Search' but placeholder alone
+            // is NOT a sufficient accessible name (aXe does not count it).
+            // The aria-label must be present alongside the placeholder.
+            const wrapper = shallow(
+                <SearchBar {...baseProps}/>
+            );
+
+            const suggestionBox = wrapper.find(SuggestionBox);
+            expect(suggestionBox.prop('placeholder')).toBe('Search');
+            expect(suggestionBox.prop('aria-label')).toBe('Search');
+        });
+
+        it('aria-label is still present when search terms are populated', () => {
+            // The label must persist regardless of current input value.
+            const props = {
+                ...baseProps,
+                searchTerms: 'some search query',
+            };
+
+            const wrapper = shallow(
+                <SearchBar {...props}/>
+            );
+
+            const suggestionBox = wrapper.find(SuggestionBox);
+            expect(suggestionBox.prop('aria-label')).toBeTruthy();
+        });
+
+        it('aria-label is still present in mention-search mode', () => {
+            const props = {
+                ...baseProps,
+                isMentionSearch: true,
+            };
+
+            const wrapper = shallow(
+                <SearchBar {...props}/>
+            );
+
+            const suggestionBox = wrapper.find(SuggestionBox);
+            expect(suggestionBox.prop('aria-label')).toBeTruthy();
+        });
+
+        it('aria-label is still present when search results are loading', () => {
+            const props = {
+                ...baseProps,
+                isSearchingTerm: true,
+            };
+
+            const wrapper = shallow(
+                <SearchBar {...props}/>
+            );
+
+            const suggestionBox = wrapper.find(SuggestionBox);
+            expect(suggestionBox.prop('aria-label')).toBeTruthy();
+        });
     });
 });
