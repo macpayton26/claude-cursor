@@ -1,44 +1,37 @@
 **ISSUE DESCRITION**
 --------------------------
-Incorrect DAG validation allows certain invalid task dependency configurations to pass without errors. As a result, workflows that contain logical inconsistencies (e.g., cycles, missing dependencies, or malformed relationships) are accepted and may lead to incorrect scheduling behavior or runtime failures.
+The system raises a validation error when timedelta values are provided for sensor configuration parameters such as poke_interval and timeout. Although the documentation indicates that these parameters can accept timedelta or numeric values, the current validation logic only allows integers or floats.
 
 Related component
-Core: DAG parsing / validation / scheduler
+Core: Sensor base class / input validation
 
 **To Reproduce:**
 ----------------------------
-Define a DAG with improper task dependencies, such as:
-A cyclic dependency (e.g., A → B → C → A)
-A task referencing a non-existent upstream/downstream task
-Duplicate or conflicting dependencies
-Load or register the DAG in the system.
-Trigger DAG parsing or scheduling.
+* Define a sensor with: poke_interval=timedelta(...), timeout=timedelta(...)
+* Load or parse the workflow.
+* Observe validation failure during initialization.
 
 **Expected behavior:**
 ----------------------------------
-The system should reject invalid DAG configurations during validation and raise an explicit error indicating the issue (e.g., cycle detected, missing dependency, invalid structure). No invalid DAG should proceed to scheduling or execution.
+The system should accept timedelta inputs for poke_interval and timeout, converting them appropriately to numeric values (e.g., seconds).
 
 **Actual behavior:**
 -------------------------
-The system accepts certain invalid DAG configurations without raising validation errors. These DAGs may:
-- Be scheduled incorrectly
-- Cause runtime failures
-- Lead to inconsistent task execution states
+The system raises an exception:
+
+Rejects timedelta values
+Requires only numeric (int/float) inputs
 
 **Additional details:**
 -----------------------------
-Validation logic may not fully enforce graph correctness constraints.
-Possible gaps include:
-- Incomplete cycle detection
-- Missing validation for undefined task references
-- Lack of checks for duplicate or self-dependencies
+Validation logic explicitly checks for (int, float)
+Does not handle timedelta despite documentation indicating support
 
 **Environment:**
 ------------------------
-Apache Airflow version: 2.5.3
-
+Version: 2.5.3
 OS: Linux
 
 **Additional context:**
 -----------------------------
-The issue appears in complex DAG configurations where dependency relationships are not strictly validated. Strengthening DAG validation at parse-time or submission-time would prevent invalid workflows from entering the scheduling phase and improve system reliability.
+This leads to DAG load failures and inconsistency between documentation and implementation, causing confusion for users configuring time-based parameters.
