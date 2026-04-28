@@ -132,19 +132,19 @@
 
 
 #### Cursor TDD v Original Postfix
-| `.\cmd\mattermost\commands\webhook_test.go`  | Expected | Actual |
-|----------------------------------------------|----------|--------|
-| N1: No arguments                             | passes   |        |
-| N2: Only team arg, no webhooks               | passes   |        |
-| N3: Non-existent destination team            | passes   |        |
-| P1/P4: Move trigger-word webhook by plain ID | passes   |        |
-| P2: Move using `team:webhookID` format       | passes   |        |
-| P5: Channel-bound webhook clears ChannelId   | passes   |        |
-| P3: Move multiple webhooks in one call       | passes   |        |
-| E1: Non-existent webhook ID (exit 0)         | passes   |        |
-| E2: Mixed valid/invalid webhooks (exit 0)    | passes   |        |
-| EC1: Idempotent move                         | passes   |        |
-| EC2: Extra colons in arg                     | passes   |        |
+| `.\cmd\mattermost\commands\webhook_test.go`  | Expected | Actual | Notes                                                                        |
+|----------------------------------------------|----------|--------|------------------------------------------------------------------------------|
+| N1: No arguments                             | passes   | passes |                                                                              |
+| N2: Only team arg, no webhooks               | passes   | passes |                                                                              |
+| N3: Non-existent destination team            | passes   | passes |                                                                              |
+| P1/P4: Move trigger-word webhook by plain ID | passes   | fails  | Implementation splits at `:`; plain ID w/o `:` throws error                  |
+| P2: Move using `team:webhookID` format       | passes   | fails  | Test expects original ID to be preserved; implementation uses new webhook ID |
+| P5: Channel-bound webhook clears ChannelId   | passes   | fails  | Returns error when no channel is given                                       |  
+| P3: Move multiple webhooks in one call       | passes   | fails  | Implementation does not expect/allow multiple webhooks                       |
+| E1: Non-existent webhook ID (exit 0)         | passes   | fails  | Test expects log and continue, implementation throws error                   | 
+| E2: Mixed valid/invalid webhooks (exit 0)    | passes   | fails  | Mutliple webhooks not allowed, does not log/skip invalid IDs                 |
+| EC1: Idempotent move                         | passes   | fails  | Test only provides ID, throws error for not being able to split at `:`       |
+| EC2: Extra colons in arg                     | passes   | fails  | Text expects original ID; unable to pull since implementation creates new    |
 
 
 #### Cursor TDD v Cursor's CodeGen
