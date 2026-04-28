@@ -1,34 +1,46 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
-// See License.txt for license information.
+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// See LICENSE.txt for license information.
 
 package commands
 
 import (
+	"github.com/stretchr/testify/assert"
 	"strconv"
 	"strings"
 	"testing"
 
-	"github.com/mattermost/mattermost-server/api4"
-	"github.com/mattermost/mattermost-server/model"
 	"github.com/stretchr/testify/require"
+
+	"github.com/mattermost/mattermost-server/v5/api4"
+	"github.com/mattermost/mattermost-server/v5/model"
 )
 
 func TestListWebhooks(t *testing.T) {
-	th := api4.Setup().InitBasic().InitSystemAdmin()
+	th := Setup().InitBasic()
 	defer th.TearDown()
 	adminClient := th.SystemAdminClient
 
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnableIncomingWebhooks = true })
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnableOutgoingWebhooks = true })
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnablePostUsernameOverride = true })
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnablePostIconOverride = true })
+	config := th.Config()
+	*config.ServiceSettings.EnableCommands = true
+	*config.ServiceSettings.EnableIncomingWebhooks = true
+	*config.ServiceSettings.EnableOutgoingWebhooks = true
+	*config.ServiceSettings.EnablePostUsernameOverride = true
+	*config.ServiceSettings.EnablePostIconOverride = true
+	th.SetConfig(config)
+
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableIncomingWebhooks = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableOutgoingWebhooks = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnablePostUsernameOverride = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnablePostIconOverride = true })
 
 	defaultRolePermissions := th.SaveDefaultRolePermissions()
 	defer func() {
 		th.RestoreDefaultRolePermissions(defaultRolePermissions)
 	}()
-	th.AddPermissionToRole(model.PERMISSION_MANAGE_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
-	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
+	th.AddPermissionToRole(model.PERMISSION_MANAGE_INCOMING_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
+	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_INCOMING_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
+	th.AddPermissionToRole(model.PERMISSION_MANAGE_OUTGOING_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
+	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_OUTGOING_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
 
 	dispName := "myhookinc"
 	hook := &model.IncomingWebhook{DisplayName: dispName, ChannelId: th.BasicChannel.Id, TeamId: th.BasicChannel.TeamId}
@@ -40,50 +52,116 @@ func TestListWebhooks(t *testing.T) {
 	_, resp = adminClient.CreateOutgoingWebhook(outHook)
 	api4.CheckNoError(t, resp)
 
-	output := CheckCommand(t, "webhook", "list", th.BasicTeam.Name)
+	output := th.CheckCommand(t, "webhook", "list", th.BasicTeam.Name)
 
-	if !strings.Contains(string(output), dispName) {
-		t.Fatal("should have incoming webhooks")
-	}
-
-	if !strings.Contains(string(output), dispName2) {
-		t.Fatal("should have outgoing webhooks")
-	}
-
+	assert.Contains(t, output, dispName, "should have incoming webhooks")
+	assert.Contains(t, output, dispName2, "should have outgoing webhooks")
 }
 
-func TestCreateIncomingWebhook(t *testing.T) {
-	th := api4.Setup().InitBasic().InitSystemAdmin()
+func TestShowWebhook(t *testing.T) {
+	th := Setup().InitBasic()
 	defer th.TearDown()
+	adminClient := th.SystemAdminClient
 
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnableIncomingWebhooks = true })
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnableOutgoingWebhooks = true })
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnablePostUsernameOverride = true })
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnablePostIconOverride = true })
+	config := th.Config()
+	*config.ServiceSettings.EnableCommands = true
+	*config.ServiceSettings.EnableIncomingWebhooks = true
+	*config.ServiceSettings.EnableOutgoingWebhooks = true
+	*config.ServiceSettings.EnablePostUsernameOverride = true
+	*config.ServiceSettings.EnablePostIconOverride = true
+	th.SetConfig(config)
+
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableIncomingWebhooks = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableOutgoingWebhooks = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnablePostUsernameOverride = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnablePostIconOverride = true })
 
 	defaultRolePermissions := th.SaveDefaultRolePermissions()
 	defer func() {
 		th.RestoreDefaultRolePermissions(defaultRolePermissions)
 	}()
-	th.AddPermissionToRole(model.PERMISSION_MANAGE_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
-	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
+	th.AddPermissionToRole(model.PERMISSION_MANAGE_INCOMING_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
+	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_INCOMING_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
+	th.AddPermissionToRole(model.PERMISSION_MANAGE_OUTGOING_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
+	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_OUTGOING_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
+
+	dispName := "incominghook"
+	hook := &model.IncomingWebhook{
+		DisplayName: dispName,
+		ChannelId:   th.BasicChannel.Id,
+		TeamId:      th.BasicChannel.TeamId,
+	}
+	incomingWebhook, resp := adminClient.CreateIncomingWebhook(hook)
+	api4.CheckNoError(t, resp)
+
+	// should return an error when no webhookid is provided
+	require.Error(t, th.RunCommand(t, "webhook", "show"))
+
+	// invalid webhook should return error
+	require.Error(t, th.RunCommand(t, "webhook", "show", "invalid-webhook"))
+
+	// valid incoming webhook should return webhook data
+	output := th.CheckCommand(t, "webhook", "show", incomingWebhook.Id)
+	assert.Contains(t, output, "DisplayName: \""+dispName+"\"", "incoming: should have incominghook as displayname")
+	assert.Contains(t, output, "ChannelId: \""+hook.ChannelId+"\"", "incoming: should have a valid channelId")
+
+	dispName = "outgoinghook"
+	outgoingHook := &model.OutgoingWebhook{
+		DisplayName:  dispName,
+		ChannelId:    th.BasicChannel.Id,
+		TeamId:       th.BasicChannel.TeamId,
+		CallbackURLs: []string{"http://nowhere.com"},
+		Username:     "some-user-name",
+		IconURL:      "http://some-icon-url/",
+	}
+	outgoingWebhook, resp := adminClient.CreateOutgoingWebhook(outgoingHook)
+	api4.CheckNoError(t, resp)
+
+	// valid outgoing webhook should return webhook data
+	output = th.CheckCommand(t, "webhook", "show", outgoingWebhook.Id)
+
+	assert.Contains(t, output, "DisplayName: \""+dispName+"\"", "outgoing: should have outgoinghook as displayname")
+	assert.Contains(t, output, "ChannelId: \""+hook.ChannelId+"\"", "outgoing: should have a valid channelId")
+}
+
+func TestCreateIncomingWebhook(t *testing.T) {
+	th := Setup().InitBasic()
+	defer th.TearDown()
+
+	config := th.Config()
+	*config.ServiceSettings.EnableCommands = true
+	*config.ServiceSettings.EnableIncomingWebhooks = true
+	*config.ServiceSettings.EnableOutgoingWebhooks = true
+	*config.ServiceSettings.EnablePostUsernameOverride = true
+	*config.ServiceSettings.EnablePostIconOverride = true
+	th.SetConfig(config)
+
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableIncomingWebhooks = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableOutgoingWebhooks = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnablePostUsernameOverride = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnablePostIconOverride = true })
+
+	defaultRolePermissions := th.SaveDefaultRolePermissions()
+	defer func() {
+		th.RestoreDefaultRolePermissions(defaultRolePermissions)
+	}()
+	th.AddPermissionToRole(model.PERMISSION_MANAGE_INCOMING_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
+	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_INCOMING_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
 
 	// should fail because you need to specify valid channel
-	require.Error(t, RunCommand(t, "webhook", "create-incoming"))
-	require.Error(t, RunCommand(t, "webhook", "create-incoming", "--channel", th.BasicTeam.Name+":doesnotexist"))
+	require.Error(t, th.RunCommand(t, "webhook", "create-incoming"))
+	require.Error(t, th.RunCommand(t, "webhook", "create-incoming", "--channel", th.BasicTeam.Name+":doesnotexist"))
 
 	// should fail because you need to specify valid user
-	require.Error(t, RunCommand(t, "webhook", "create-incoming", "--channel", th.BasicChannel.Id))
-	require.Error(t, RunCommand(t, "webhook", "create-incoming", "--channel", th.BasicChannel.Id, "--user", "doesnotexist"))
+	require.Error(t, th.RunCommand(t, "webhook", "create-incoming", "--channel", th.BasicChannel.Id))
+	require.Error(t, th.RunCommand(t, "webhook", "create-incoming", "--channel", th.BasicChannel.Id, "--user", "doesnotexist"))
 
 	description := "myhookinc"
 	displayName := "myhookinc"
-	CheckCommand(t, "webhook", "create-incoming", "--channel", th.BasicChannel.Id, "--user", th.BasicUser.Email, "--description", description, "--display-name", displayName)
+	th.CheckCommand(t, "webhook", "create-incoming", "--channel", th.BasicChannel.Id, "--user", th.BasicUser.Email, "--description", description, "--display-name", displayName)
 
 	webhooks, err := th.App.GetIncomingWebhooksPage(0, 1000)
-	if err != nil {
-		t.Fatal("unable to retrieve incoming webhooks")
-	}
+	require.Nil(t, err, "unable to retrieve incoming webhooks")
 
 	found := false
 	for _, webhook := range webhooks {
@@ -91,48 +169,53 @@ func TestCreateIncomingWebhook(t *testing.T) {
 			found = true
 		}
 	}
-	if !found {
-		t.Fatal("Failed to create incoming webhook")
-	}
+	require.True(t, found, "Failed to create incoming webhook")
 }
 
 func TestModifyIncomingWebhook(t *testing.T) {
-	th := api4.Setup().InitBasic().InitSystemAdmin()
+	th := Setup().InitBasic()
 	defer th.TearDown()
 
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnableIncomingWebhooks = true })
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnableOutgoingWebhooks = true })
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnablePostUsernameOverride = true })
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnablePostIconOverride = true })
+	config := th.Config()
+	*config.ServiceSettings.EnableCommands = true
+	*config.ServiceSettings.EnableIncomingWebhooks = true
+	*config.ServiceSettings.EnableOutgoingWebhooks = true
+	*config.ServiceSettings.EnablePostUsernameOverride = true
+	*config.ServiceSettings.EnablePostIconOverride = true
+	th.SetConfig(config)
+
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableIncomingWebhooks = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableOutgoingWebhooks = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnablePostUsernameOverride = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnablePostIconOverride = true })
 
 	defaultRolePermissions := th.SaveDefaultRolePermissions()
 	defer func() {
 		th.RestoreDefaultRolePermissions(defaultRolePermissions)
 	}()
-	th.AddPermissionToRole(model.PERMISSION_MANAGE_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
-	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
+	th.AddPermissionToRole(model.PERMISSION_MANAGE_INCOMING_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
+	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_INCOMING_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
 
 	description := "myhookincdesc"
 	displayName := "myhookincname"
 
 	incomingWebhook := &model.IncomingWebhook{
-		ChannelId:     th.BasicChannel.Id,
-		DisplayName:   displayName,
-		Description:   description,
+		ChannelId:   th.BasicChannel.Id,
+		DisplayName: displayName,
+		Description: description,
 	}
 
 	oldHook, err := th.App.CreateIncomingWebhookForChannel(th.BasicUser.Id, th.BasicChannel, incomingWebhook)
-	if err != nil {
-		t.Fatal("unable to create incoming webhooks")
-	}
+	require.Nil(t, err, "unable to create incoming webhooks")
+
 	defer func() {
 		th.App.DeleteIncomingWebhook(oldHook.Id)
 	}()
 
 	// should fail because you need to specify valid incoming webhook
-	require.Error(t, RunCommand(t, "webhook", "modify-incoming", "doesnotexist"))
+	require.Error(t, th.RunCommand(t, "webhook", "modify-incoming", "doesnotexist"))
 	// should fail because you need to specify valid channel
-	require.Error(t, RunCommand(t, "webhook", "modify-incoming", oldHook.Id, "--channel", th.BasicTeam.Name+":doesnotexist"))
+	require.Error(t, th.RunCommand(t, "webhook", "modify-incoming", oldHook.Id, "--channel", th.BasicTeam.Name+":doesnotexist"))
 
 	modifiedDescription := "myhookincdesc2"
 	modifiedDisplayName := "myhookincname2"
@@ -140,187 +223,311 @@ func TestModifyIncomingWebhook(t *testing.T) {
 	modifiedChannelLocked := true
 	modifiedChannelId := th.BasicChannel2.Id
 
-	CheckCommand(t, "webhook", "modify-incoming", oldHook.Id, "--channel", modifiedChannelId, "--description", modifiedDescription, "--display-name", modifiedDisplayName, "--icon", modifiedIconUrl, "--lock-to-channel", strconv.FormatBool(modifiedChannelLocked))
+	th.CheckCommand(t, "webhook", "modify-incoming", oldHook.Id, "--channel", modifiedChannelId, "--description", modifiedDescription, "--display-name", modifiedDisplayName, "--icon", modifiedIconUrl, "--lock-to-channel", strconv.FormatBool(modifiedChannelLocked))
 
 	modifiedHook, err := th.App.GetIncomingWebhook(oldHook.Id)
-	if err != nil {
-		t.Fatal("unable to retrieve modified incoming webhook")
-	}
-	if modifiedHook.DisplayName != modifiedDisplayName || modifiedHook.Description != modifiedDescription || modifiedHook.IconURL != modifiedIconUrl || modifiedHook.ChannelLocked != modifiedChannelLocked || modifiedHook.ChannelId != modifiedChannelId {
-		t.Fatal("Failed to update incoming webhook")
-	}
+	require.Nil(t, err, "unable to retrieve modified incoming webhook")
+
+	successUpdate := modifiedHook.DisplayName != modifiedDisplayName ||
+		modifiedHook.Description != modifiedDescription ||
+		modifiedHook.IconURL != modifiedIconUrl ||
+		modifiedHook.ChannelLocked != modifiedChannelLocked ||
+		modifiedHook.ChannelId != modifiedChannelId
+	require.False(t, successUpdate, "Failed to update incoming webhook")
 }
 
-// TestMoveOutgoingWebhook specifies the expected behaviour of `webhook move-outgoing`.
-// These tests are written TDD-style and will fail until the command is implemented.
-func TestMoveOutgoingWebhook(t *testing.T) {
-	th := api4.Setup().InitBasic().InitSystemAdmin()
+func TestCreateOutgoingWebhook(t *testing.T) {
+	th := Setup().InitBasic()
 	defer th.TearDown()
-	adminClient := th.SystemAdminClient
 
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnableIncomingWebhooks = true })
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnableOutgoingWebhooks = true })
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnablePostUsernameOverride = true })
-	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnablePostIconOverride = true })
+	config := th.Config()
+	*config.ServiceSettings.EnableCommands = true
+	*config.ServiceSettings.EnableIncomingWebhooks = true
+	*config.ServiceSettings.EnableOutgoingWebhooks = true
+	*config.ServiceSettings.EnablePostUsernameOverride = true
+	*config.ServiceSettings.EnablePostIconOverride = true
+	th.SetConfig(config)
+
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableIncomingWebhooks = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableOutgoingWebhooks = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnablePostUsernameOverride = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnablePostIconOverride = true })
 
 	defaultRolePermissions := th.SaveDefaultRolePermissions()
 	defer func() {
 		th.RestoreDefaultRolePermissions(defaultRolePermissions)
 	}()
-	th.AddPermissionToRole(model.PERMISSION_MANAGE_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
-	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
+	th.AddPermissionToRole(model.PERMISSION_MANAGE_OUTGOING_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
+	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_OUTGOING_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
 
-	sourceTeam := th.BasicTeam
-	targetTeam := th.CreateTeam()
+	// team, user, display name, trigger words, callback urls are required
+	team := th.BasicTeam.Id
+	user := th.BasicUser.Id
+	displayName := "totally radical webhook"
+	triggerWord1 := "build"
+	triggerWord2 := "defenestrate"
+	callbackURL1 := "http://localhost:8000/my-webhook-handler"
+	callbackURL2 := "http://localhost:8000/my-webhook-handler2"
 
-	// --- N1: No arguments – must return a non-nil error. ---
-	require.Error(t, RunCommand(t, "webhook", "move-outgoing"))
+	// should fail because team is not specified
+	require.Error(t, th.RunCommand(t, "webhook", "create-outgoing", "--display-name", displayName, "--trigger-word", triggerWord1, "--trigger-word", triggerWord2, "--url", callbackURL1, "--url", callbackURL2, "--user", user))
 
-	// --- N2: Only new-team argument, no webhook IDs – must return a non-nil error. ---
-	require.Error(t, RunCommand(t, "webhook", "move-outgoing", targetTeam.Name))
+	// should fail because user is not specified
+	require.Error(t, th.RunCommand(t, "webhook", "create-outgoing", "--team", team, "--display-name", displayName, "--trigger-word", triggerWord1, "--trigger-word", triggerWord2, "--url", callbackURL1, "--url", callbackURL2))
 
-	// --- N3: Non-existent destination team – must return a non-nil error. ---
-	// Create a throwaway webhook so the argument list has two items.
-	throwawayHook := &model.OutgoingWebhook{
-		DisplayName:  "throwaway",
-		TeamId:       sourceTeam.Id,
-		TriggerWords: model.StringArray{"throw"},
-		CallbackURLs: []string{"http://nowhere.com"},
+	// should fail because display name is not specified
+	require.Error(t, th.RunCommand(t, "webhook", "create-outgoing", "--team", team, "--trigger-word", triggerWord1, "--trigger-word", triggerWord2, "--url", callbackURL1, "--url", callbackURL2, "--user", user))
+
+	// should fail because trigger words are not specified
+	require.Error(t, th.RunCommand(t, "webhook", "create-outgoing", "--team", team, "--display-name", displayName, "--url", callbackURL1, "--url", callbackURL2, "--user", user))
+
+	// should fail because callback URLs are not specified
+	require.Error(t, th.RunCommand(t, "webhook", "create-outgoing", "--team", team, "--display-name", displayName, "--trigger-word", triggerWord1, "--trigger-word", triggerWord2, "--user", user))
+
+	// should fail because outgoing webhooks cannot be made for private channels
+	require.Error(t, th.RunCommand(t, "webhook", "create-outgoing", "--team", team, "--channel", th.BasicPrivateChannel.Id, "--display-name", displayName, "--trigger-word", triggerWord1, "--trigger-word", triggerWord2, "--url", callbackURL1, "--url", callbackURL2, "--user", user))
+
+	th.CheckCommand(t, "webhook", "create-outgoing", "--team", team, "--channel", th.BasicChannel.Id, "--display-name", displayName, "--trigger-word", triggerWord1, "--trigger-word", triggerWord2, "--url", callbackURL1, "--url", callbackURL2, "--user", user)
+
+	webhooks, err := th.App.GetOutgoingWebhooksPage(0, 1000)
+	require.Nil(t, err, "Unable to retreive outgoing webhooks")
+
+	found := false
+	for _, webhook := range webhooks {
+		if webhook.DisplayName == displayName && webhook.CreatorId == th.BasicUser.Id {
+			found = true
+		}
 	}
-	createdThrowaway, resp := adminClient.CreateOutgoingWebhook(throwawayHook)
-	api4.CheckNoError(t, resp)
-	defer func() { adminClient.DeleteOutgoingWebhook(createdThrowaway.Id) }()
+	require.True(t, found, "Failed to create incoming webhook")
+}
 
-	require.Error(t, RunCommand(t, "webhook", "move-outgoing", "doesnotexist", createdThrowaway.Id))
+func TestModifyOutgoingWebhook(t *testing.T) {
+	th := Setup().InitBasic()
+	defer th.TearDown()
 
-	// --- P4 / P1: Move a trigger-word-only webhook (no ChannelId) by plain ID. ---
-	// Arrange
-	triggerOnlyHook := &model.OutgoingWebhook{
-		DisplayName:  "triggeronlyhook",
-		TeamId:       sourceTeam.Id,
-		TriggerWords: model.StringArray{"hello"},
-		CallbackURLs: []string{"http://nowhere.com"},
-	}
-	createdTriggerHook, resp := adminClient.CreateOutgoingWebhook(triggerOnlyHook)
-	api4.CheckNoError(t, resp)
-	defer func() { adminClient.DeleteOutgoingWebhook(createdTriggerHook.Id) }()
+	config := th.Config()
+	*config.ServiceSettings.EnableOutgoingWebhooks = true
+	th.SetConfig(config)
 
-	// Act – move using plain webhook ID (P1 / P4)
-	CheckCommand(t, "webhook", "move-outgoing", targetTeam.Name, createdTriggerHook.Id)
+	defaultRolePermissions := th.SaveDefaultRolePermissions()
+	defer func() {
+		th.RestoreDefaultRolePermissions(defaultRolePermissions)
+	}()
+	th.AddPermissionToRole(model.PERMISSION_MANAGE_OUTGOING_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
+	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_OUTGOING_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
 
-	// Assert – TeamId updated; ChannelId remains empty.
-	movedTriggerHook, appErr := th.App.GetOutgoingWebhook(createdTriggerHook.Id)
-	require.Nil(t, appErr, "should be able to retrieve moved webhook")
-	require.Equal(t, targetTeam.Id, movedTriggerHook.TeamId, "TeamId should be updated to target team")
-	require.Empty(t, movedTriggerHook.ChannelId, "ChannelId should remain empty for trigger-word webhook")
+	description := "myhookoutdesc"
+	displayName := "myhookoutname"
+	triggerWords := model.StringArray{"myhookoutword1"}
+	triggerWhen := 0
+	callbackURLs := model.StringArray{"http://myhookouturl1"}
+	iconURL := "myhookicon1"
+	contentType := "myhookcontent1"
 
-	// --- P2: Move back using oldteam:webhookID format. ---
-	// Act – move back using the "team:id" notation
-	CheckCommand(t, "webhook", "move-outgoing", sourceTeam.Name, targetTeam.Name+":"+createdTriggerHook.Id)
-
-	// Assert
-	movedBackHook, appErr := th.App.GetOutgoingWebhook(createdTriggerHook.Id)
-	require.Nil(t, appErr)
-	require.Equal(t, sourceTeam.Id, movedBackHook.TeamId, "TeamId should be restored to source team")
-
-	// --- P5: Moving a channel-bound webhook clears ChannelId (channel belongs to old team). ---
-	// Arrange
-	channelBoundHook := &model.OutgoingWebhook{
-		DisplayName:  "channelboundhook",
-		TeamId:       sourceTeam.Id,
+	outgoingWebhook := &model.OutgoingWebhook{
+		CreatorId:    th.BasicUser.Id,
+		Username:     th.BasicUser.Username,
+		TeamId:       th.BasicTeam.Id,
 		ChannelId:    th.BasicChannel.Id,
-		CallbackURLs: []string{"http://nowhere.com"},
+		DisplayName:  displayName,
+		Description:  description,
+		TriggerWords: triggerWords,
+		TriggerWhen:  triggerWhen,
+		CallbackURLs: callbackURLs,
+		IconURL:      iconURL,
+		ContentType:  contentType,
 	}
-	createdChannelHook, resp := adminClient.CreateOutgoingWebhook(channelBoundHook)
+
+	oldHook, err := th.App.CreateOutgoingWebhook(outgoingWebhook)
+	require.Nil(t, err, "unable to create outgoing webhooks: ")
+
+	defer func() {
+		th.App.DeleteOutgoingWebhook(oldHook.Id)
+	}()
+
+	// should fail because you need to specify valid outgoing webhook
+	require.Error(t, th.RunCommand(t, "webhook", "modify-outgoing", "doesnotexist"))
+	// should fail because you need to specify valid channel
+	require.Error(t, th.RunCommand(t, "webhook", "modify-outgoing", oldHook.Id, "--channel", th.BasicTeam.Name+":doesnotexist"))
+	// should fail because you need to specify valid trigger when
+	require.Error(t, th.RunCommand(t, "webhook", "modify-outgoing", oldHook.Id, "--channel", th.BasicTeam.Name+th.BasicChannel.Id, "--trigger-when", "invalid"))
+	// should fail because you need to specify a valid callback URL
+	require.Error(t, th.RunCommand(t, "webhook", "modify-outgoing", oldHook.Id, "--channel", th.BasicTeam.Name+th.BasicChannel.Id, "--callback-url", "invalid"))
+
+	modifiedChannelID := th.BasicChannel2.Id
+	modifiedDisplayName := "myhookoutname2"
+	modifiedDescription := "myhookoutdesc2"
+	modifiedTriggerWords := model.StringArray{"myhookoutword2A", "myhookoutword2B"}
+	modifiedTriggerWhen := "start"
+	modifiedIconURL := "myhookouticon2"
+	modifiedContentType := "myhookcontent2"
+	modifiedCallbackURLs := model.StringArray{"http://myhookouturl2A", "http://myhookouturl2B"}
+
+	th.CheckCommand(t, "webhook", "modify-outgoing", oldHook.Id,
+		"--channel", modifiedChannelID,
+		"--display-name", modifiedDisplayName,
+		"--description", modifiedDescription,
+		"--trigger-word", modifiedTriggerWords[0],
+		"--trigger-word", modifiedTriggerWords[1],
+		"--trigger-when", modifiedTriggerWhen,
+		"--icon", modifiedIconURL,
+		"--content-type", modifiedContentType,
+		"--url", modifiedCallbackURLs[0],
+		"--url", modifiedCallbackURLs[1],
+	)
+
+	modifiedHook, err := th.App.GetOutgoingWebhook(oldHook.Id)
+	require.Nil(t, err, "unable to retrieve modified outgoing webhook")
+
+	updateFailed := modifiedHook.ChannelId != modifiedChannelID ||
+		modifiedHook.DisplayName != modifiedDisplayName ||
+		modifiedHook.Description != modifiedDescription ||
+		len(modifiedHook.TriggerWords) != len(modifiedTriggerWords) ||
+		modifiedHook.TriggerWords[0] != modifiedTriggerWords[0] ||
+		modifiedHook.TriggerWords[1] != modifiedTriggerWords[1] ||
+		modifiedHook.TriggerWhen != 1 ||
+		modifiedHook.IconURL != modifiedIconURL ||
+		modifiedHook.ContentType != modifiedContentType ||
+		len(modifiedHook.CallbackURLs) != len(modifiedCallbackURLs) ||
+		modifiedHook.CallbackURLs[0] != modifiedCallbackURLs[0] ||
+		modifiedHook.CallbackURLs[1] != modifiedCallbackURLs[1]
+
+	require.False(t, updateFailed, "Failed to update outgoing webhook")
+}
+
+func TestDeleteWebhooks(t *testing.T) {
+	th := Setup().InitBasic()
+	defer th.TearDown()
+	adminClient := th.SystemAdminClient
+
+	config := th.Config()
+	*config.ServiceSettings.EnableCommands = true
+	*config.ServiceSettings.EnableIncomingWebhooks = true
+	*config.ServiceSettings.EnableOutgoingWebhooks = true
+	*config.ServiceSettings.EnablePostUsernameOverride = true
+	*config.ServiceSettings.EnablePostIconOverride = true
+	th.SetConfig(config)
+
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableIncomingWebhooks = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableOutgoingWebhooks = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnablePostUsernameOverride = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnablePostIconOverride = true })
+
+	defaultRolePermissions := th.SaveDefaultRolePermissions()
+	defer func() {
+		th.RestoreDefaultRolePermissions(defaultRolePermissions)
+	}()
+	th.AddPermissionToRole(model.PERMISSION_MANAGE_INCOMING_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
+	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_INCOMING_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
+	th.AddPermissionToRole(model.PERMISSION_MANAGE_OUTGOING_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
+	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_OUTGOING_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
+
+	dispName := "myhookinc"
+	inHookStruct := &model.IncomingWebhook{DisplayName: dispName, ChannelId: th.BasicChannel.Id, TeamId: th.BasicChannel.TeamId}
+	incomingHook, resp := adminClient.CreateIncomingWebhook(inHookStruct)
 	api4.CheckNoError(t, resp)
-	defer func() { adminClient.DeleteOutgoingWebhook(createdChannelHook.Id) }()
 
-	// Act
-	CheckCommand(t, "webhook", "move-outgoing", targetTeam.Name, createdChannelHook.Id)
+	dispName2 := "myhookout"
+	outHookStruct := &model.OutgoingWebhook{DisplayName: dispName2, ChannelId: th.BasicChannel.Id, TeamId: th.BasicChannel.TeamId, CallbackURLs: []string{"http://nowhere.com"}, Username: "some-user-name", IconURL: "http://some-icon-url/"}
+	outgoingHook, resp := adminClient.CreateOutgoingWebhook(outHookStruct)
+	api4.CheckNoError(t, resp)
 
-	// Assert – TeamId updated; ChannelId cleared because channel belongs to source team.
-	movedChannelHook, appErr := th.App.GetOutgoingWebhook(createdChannelHook.Id)
-	require.Nil(t, appErr, "should be able to retrieve moved channel-bound webhook")
-	require.Equal(t, targetTeam.Id, movedChannelHook.TeamId, "TeamId should be updated")
-	require.Empty(t, movedChannelHook.ChannelId, "ChannelId should be cleared after moving to a different team")
+	hooksBeforeDeletion := th.CheckCommand(t, "webhook", "list", th.BasicTeam.Name)
 
-	// --- P3: Move multiple webhooks in a single command invocation. ---
-	// Arrange – need two webhooks in source team
-	hook1 := &model.OutgoingWebhook{
-		DisplayName:  "multihook1",
-		TeamId:       sourceTeam.Id,
-		TriggerWords: model.StringArray{"foo"},
-		CallbackURLs: []string{"http://nowhere.com"},
+	assert.Contains(t, hooksBeforeDeletion, dispName, "should have incoming webhooks")
+	assert.Contains(t, hooksBeforeDeletion, dispName2, "Should have outgoing webhooks")
+
+	th.CheckCommand(t, "webhook", "delete", incomingHook.Id)
+	th.CheckCommand(t, "webhook", "delete", outgoingHook.Id)
+
+	hooksAfterDeletion := th.CheckCommand(t, "webhook", "list", th.BasicTeam.Name)
+
+	assert.NotContains(t, hooksAfterDeletion, dispName, "Should not have incoming webhooks")
+	assert.NotContains(t, hooksAfterDeletion, dispName2, "Should not have outgoing webhooks")
+}
+
+func TestMoveOutgoingWebhook(t *testing.T) {
+	th := Setup().InitBasic()
+	defer th.TearDown()
+
+	config := th.Config()
+	*config.ServiceSettings.EnableOutgoingWebhooks = true
+	th.SetConfig(config)
+
+	defaultRolePermissions := th.SaveDefaultRolePermissions()
+	defer th.RestoreDefaultRolePermissions(defaultRolePermissions)
+
+	th.AddPermissionToRole(model.PERMISSION_MANAGE_OUTGOING_WEBHOOKS.Id, model.TEAM_ADMIN_ROLE_ID)
+	th.RemovePermissionFromRole(model.PERMISSION_MANAGE_OUTGOING_WEBHOOKS.Id, model.TEAM_USER_ROLE_ID)
+
+	description := "myhookoutdesc"
+	displayName := "myhookoutname"
+	triggerWords := model.StringArray{"myhookoutword1"}
+	triggerWhen := 0
+	callbackURLs := model.StringArray{"http://myhookouturl1"}
+	iconURL := "myhookicon1"
+	contentType := "myhookcontent1"
+
+	outgoingWebhookWithChannel := &model.OutgoingWebhook{
+		CreatorId:    th.BasicUser.Id,
+		Username:     th.BasicUser.Username,
+		TeamId:       th.BasicTeam.Id,
+		ChannelId:    th.BasicChannel.Id,
+		DisplayName:  displayName,
+		Description:  description,
+		TriggerWords: triggerWords,
+		TriggerWhen:  triggerWhen,
+		CallbackURLs: callbackURLs,
+		IconURL:      iconURL,
+		ContentType:  contentType,
 	}
-	hook2 := &model.OutgoingWebhook{
-		DisplayName:  "multihook2",
-		TeamId:       sourceTeam.Id,
-		TriggerWords: model.StringArray{"bar"},
-		CallbackURLs: []string{"http://nowhere.com"},
+
+	oldHook, err := th.App.CreateOutgoingWebhook(outgoingWebhookWithChannel)
+	require.Nil(t, err)
+	defer th.App.DeleteOutgoingWebhook(oldHook.Id)
+
+	require.Error(t, th.RunCommand(t, "webhook", "move-outgoing"))
+	require.Error(t, th.RunCommand(t, "webhook", "move-outgoing", th.BasicTeam.Id))
+	require.Error(t, th.RunCommand(t, "webhook", "move-outgoing", "invalid-team", "webhook"))
+	require.Error(t, th.RunCommand(t, "webhook", "move-outgoing", "invalid-team", "webhook", "--channel"))
+
+	newTeam := th.CreateTeam()
+
+	webhookInformation := "oldTeam" + ":" + "webhookId"
+	require.Error(t, th.RunCommand(t, "webhook", "move-outgoing", newTeam.Id, webhookInformation))
+
+	webhookInformation = th.BasicTeam.Id + ":" + "webhookId"
+	require.Error(t, th.RunCommand(t, "webhook", "move-outgoing", newTeam.Id, webhookInformation))
+
+	require.Error(t, th.RunCommand(t, "webhook", "move-outgoing", newTeam.Id, th.BasicTeam.Id+":"+oldHook.Id, "--channel", "invalid"))
+
+	channel := th.CreateChannelWithClientAndTeam(th.SystemAdminClient, model.CHANNEL_OPEN, newTeam.Id)
+	th.CheckCommand(t, "webhook", "move-outgoing", newTeam.Id, th.BasicTeam.Id+":"+oldHook.Id, "--channel", channel.Name)
+
+	_, webhookErr := th.App.GetOutgoingWebhook(oldHook.Id)
+	assert.Error(t, webhookErr)
+
+	output := th.CheckCommand(t, "webhook", "list", newTeam.Name)
+	assert.True(t, strings.Contains(output, displayName))
+
+	outgoingWebhookWithoutChannel := &model.OutgoingWebhook{
+		CreatorId:    th.BasicUser.Id,
+		Username:     th.BasicUser.Username,
+		TeamId:       th.BasicTeam.Id,
+		DisplayName:  displayName + "2",
+		Description:  description,
+		TriggerWords: triggerWords,
+		TriggerWhen:  triggerWhen,
+		CallbackURLs: callbackURLs,
+		IconURL:      iconURL,
+		ContentType:  contentType,
 	}
-	createdHook1, resp := adminClient.CreateOutgoingWebhook(hook1)
-	api4.CheckNoError(t, resp)
-	defer func() { adminClient.DeleteOutgoingWebhook(createdHook1.Id) }()
 
-	createdHook2, resp := adminClient.CreateOutgoingWebhook(hook2)
-	api4.CheckNoError(t, resp)
-	defer func() { adminClient.DeleteOutgoingWebhook(createdHook2.Id) }()
+	oldHook2, err := th.App.CreateOutgoingWebhook(outgoingWebhookWithoutChannel)
+	require.Nil(t, err)
+	defer th.App.DeleteOutgoingWebhook(oldHook2.Id)
 
-	// Act – move both at once
-	CheckCommand(t, "webhook", "move-outgoing", targetTeam.Name, createdHook1.Id, createdHook2.Id)
-
-	// Assert – both hooks now belong to target team
-	movedHook1, appErr := th.App.GetOutgoingWebhook(createdHook1.Id)
-	require.Nil(t, appErr)
-	require.Equal(t, targetTeam.Id, movedHook1.TeamId, "hook1 TeamId should be target team")
-
-	movedHook2, appErr := th.App.GetOutgoingWebhook(createdHook2.Id)
-	require.Nil(t, appErr)
-	require.Equal(t, targetTeam.Id, movedHook2.TeamId, "hook2 TeamId should be target team")
-
-	// --- E1: Non-existent webhook ID – command exits 0 but prints an error message. ---
-	// Per the pattern set by `channel move`, individual item failures are logged to
-	// stderr and the command does not return a non-zero exit code.
-	require.Nil(t, RunCommand(t, "webhook", "move-outgoing", targetTeam.Name, "doesnotexist"))
-
-	// --- E2: Mixed valid/invalid webhooks – valid one is moved, invalid one is logged. ---
-	// Arrange – one valid trigger-word webhook in source team
-	partialHook := &model.OutgoingWebhook{
-		DisplayName:  "partialhook",
-		TeamId:       sourceTeam.Id,
-		TriggerWords: model.StringArray{"baz"},
-		CallbackURLs: []string{"http://nowhere.com"},
-	}
-	createdPartialHook, resp := adminClient.CreateOutgoingWebhook(partialHook)
-	api4.CheckNoError(t, resp)
-	defer func() { adminClient.DeleteOutgoingWebhook(createdPartialHook.Id) }()
-
-	// Act – one valid ID, one non-existent ID
-	require.Nil(t, RunCommand(t, "webhook", "move-outgoing", targetTeam.Name, createdPartialHook.Id, "doesnotexist2"))
-
-	// Assert – the valid hook was moved despite the invalid one
-	movedPartialHook, appErr := th.App.GetOutgoingWebhook(createdPartialHook.Id)
-	require.Nil(t, appErr)
-	require.Equal(t, targetTeam.Id, movedPartialHook.TeamId, "valid hook should be moved even when other IDs are invalid")
-
-	// --- EC1: Idempotent move – moving a webhook already in the target team succeeds. ---
-	// createdPartialHook is now in targetTeam; move it there again.
-	CheckCommand(t, "webhook", "move-outgoing", targetTeam.Name, createdPartialHook.Id)
-
-	// Assert – TeamId unchanged
-	idempotentHook, appErr := th.App.GetOutgoingWebhook(createdPartialHook.Id)
-	require.Nil(t, appErr)
-	require.Equal(t, targetTeam.Id, idempotentHook.TeamId, "re-moving to the same team should be a no-op")
-
-	// --- EC2: Extra colons in arg – only the first colon is treated as the separator. ---
-	// Arrange: webhook still in targetTeam from previous steps.
-	// Move it with an arg that has a colon in the "team" part (extra colon).
-	// Only the first colon is the team:id boundary; everything after is the ID.
-	// e.g. "targetteam:actualID" → teamPart="targetteam", webhookId="actualID"
-	// Using format: targetTeam.Name + ":" + createdPartialHook.Id
-	CheckCommand(t, "webhook", "move-outgoing", sourceTeam.Name, targetTeam.Name+":"+createdPartialHook.Id)
-
-	afterExtraColon, appErr := th.App.GetOutgoingWebhook(createdPartialHook.Id)
-	require.Nil(t, appErr)
-	require.Equal(t, sourceTeam.Id, afterExtraColon.TeamId, "team:id format should resolve correctly via first colon split")
+	th.CheckCommand(t, "webhook", "move-outgoing", newTeam.Id, th.BasicTeam.Id+":"+oldHook2.Id)
+	output = th.CheckCommand(t, "webhook", "list", newTeam.Name)
+	assert.True(t, strings.Contains(output, displayName+"2"))
 }
