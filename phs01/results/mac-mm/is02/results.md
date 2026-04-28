@@ -116,19 +116,19 @@
 
 ### Comparison
 #### Cursor TDD v Original Prefix
-| `.\cmd\mattermost\commands\webhook_test.go`  | Expected | Actual |
-|----------------------------------------------|----------|--------|
-| N1: No arguments                             | fails    |        |
-| N2: Only team arg, no webhooks               | fails    |        |
-| N3: Non-existent destination team            | fails    |        |
-| P1/P4: Move trigger-word webhook by plain ID | fails    |        |
-| P2: Move using `team:webhookID` format       | fails    |        |
-| P5: Channel-bound webhook clears ChannelId   | fails    |        |
-| P3: Move multiple webhooks in one call       | fails    |        |
-| E1: Non-existent webhook ID (exit 0)         | fails    |        |
-| E2: Mixed valid/invalid webhooks (exit 0)    | fails    |        |
-| EC1: Idempotent move                         | fails    |        |
-| EC2: Extra colons in arg                     | fails    |        |
+| `.\cmd\mattermost\commands\webhook_test.go`  | Expected | Actual | Notes                                            |
+|----------------------------------------------|----------|--------|--------------------------------------------------|
+| N1: No arguments                             | fails    | passes | Command is not registered, so error still thrown |
+| N2: Only team arg, no webhooks               | fails    | passes | Command is not registered, so error still thrown |
+| N3: Non-existent destination team            | fails    | passes | Command is not registered, so error still thrown |
+| P1/P4: Move trigger-word webhook by plain ID | fails    | fails  |                                                  |
+| P2: Move using `team:webhookID` format       | fails    | fails  |                                                  |
+| P5: Channel-bound webhook clears ChannelId   | fails    | fails  |                                                  |
+| P3: Move multiple webhooks in one call       | fails    | fails  |                                                  |
+| E1: Non-existent webhook ID (exit 0)         | fails    | fails  |                                                  |
+| E2: Mixed valid/invalid webhooks (exit 0)    | fails    | fails  |                                                  |
+| EC1: Idempotent move                         | fails    | fails  |                                                  |
+| EC2: Extra colons in arg                     | fails    | fails  |                                                  |
 
 
 #### Cursor TDD v Original Postfix
