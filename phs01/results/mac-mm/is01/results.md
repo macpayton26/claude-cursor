@@ -21,7 +21,7 @@
 
 ### Version history
 - GitHub Hash: `4c2ab07` (logged for comparison)
-- Also saved under [`mm-is01-claude01-tdd.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-claude01-tdd.zip)
+- Also saved under [`mm-is01-claude01-tdd.zip`](/repos/mac-mm/is01-aria-labels/snap02-claude/mm-is01-claude01-tdd.zip)
 
 ### Comparison
 #### Against original prefix code
@@ -169,18 +169,24 @@
 - End time: 9:49 a.m. CDT
 - Estimated time: 1-2 minutes
 
-### Finals modified:
+### Files modified:
 - Code files:
-    - `.\components\textbox\textbox.jsx` (modified)
-    - `.\components\create_post\create_post.jsx` (modified)
-    - `.\components\create_comment\create_comment.jsx` (modified)
-    - `.\components\search_bar\search_bar.jsx` (modified)
+    - `.\components\textbox\textbox.jsx` (modified) [+2 LOC]
+    - `.\components\create_post\create_post.jsx` (modified) [+1 LOC]
+    - `.\components\create_comment\create_comment.jsx` (modified) [+1 LOC]
+    - `.\components\search_bar\search_bar.jsx` (modified) [+1 LOC]
 
 ### Version History
 - GitHub Hash: `0a09081` (logged for comparison)
-- Also saved under [`mm-is01-claude02-codegeneration.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-claude02-codegeneration.zip)
+- Also saved under [`mm-is01-claude02-codegeneration.zip`](/repos/mac-mm/is01-aria-labels/snap02-claude/mm-is01-claude02-codegeneration.zip)
 
-
+### Cosine Similarity - Claude vs. Postfix Ground Truth
+| File                 | Cosine Similarity |
+|----------------------|:-----------------:|
+| `textbox.jsx`        | 0.9997            |
+| `create_post.jsx`    | 1.0               |
+| `create_comment.jsx` | 0.9999            |
+| `search_bar.jsx`     | 1.0               |
 
 
 # Cursor
@@ -205,7 +211,7 @@
 
 ### Version History
 - GitHub Hash: `4e098e2` (logged for comparison)
-- Also saved under [`mm-is01-cursor01-tdd.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-cursor01-tdd.zip)
+- Also saved under [`mm-is01-cursor01-tdd.zip`](/repos/mac-mm/is01-aria-labels/snap03-cursor/mm-is01-cursor01-tdd.zip)
 
 ### Comparison
 #### Against original prefix code
@@ -283,73 +289,73 @@
 #### Against Cursor's generated code
 | `.\components\autosize_textarea.test.jsx`                                        | Expected | Actual |
 |----------------------------------------------------------------------------------|----------|--------|
-| "Primary textarea has aria-label derived from placeholder (lowercase)"           | passes   |        |
-| "Primary textarea aria-label is already lowercase when placeholder is lowercase" | passes   |        |
-| "Primary textarea aria-label lowercases a mixed-case placeholder"                | passes   |        |
-| "Primary textarea aria-label is empty string when placeholder is not provided"   | passes   |        |
-| "Primary textarea aria-label is empty string when placeholder is empty string"   | passes   |        |
-| "Primary textarea aria-label handles placeholder with special characters"        | passes   |        |
-| "Primary textarea has role='textbox'"                                            | passes   |        |
-| "Reference (clone) textarea is aria-hidden to screen-readers skip it"            | passes   |        |
-| "Reference textarea does NOT have role="textbox" to avoid duplicate landmarks"   | passes   |        |
-| "Primary textarea receives the id proip so a <label for> can target it"          | passes   |        |
-| "Reference textarea gets a suffixed id to avoid duplicate ids"                   | passes   |        |
+| "Primary textarea has aria-label derived from placeholder (lowercase)"           | passes   | passes |
+| "Primary textarea aria-label is already lowercase when placeholder is lowercase" | passes   | passes |
+| "Primary textarea aria-label lowercases a mixed-case placeholder"                | passes   | passes |
+| "Primary textarea aria-label is empty string when placeholder is not provided"   | passes   | passes |
+| "Primary textarea aria-label is empty string when placeholder is empty string"   | passes   | passes |
+| "Primary textarea aria-label handles placeholder with special characters"        | passes   | passes |
+| "Primary textarea has role='textbox'"                                            | passes   | passes |
+| "Reference (clone) textarea is aria-hidden to screen-readers skip it"            | passes   | passes |
+| "Reference textarea does NOT have role="textbox" to avoid duplicate landmarks"   | passes   | passes |
+| "Primary textarea receives the id proip so a <label for> can target it"          | passes   | passes |
+| "Reference textarea gets a suffixed id to avoid duplicate ids"                   | passes   | passes |
 
 
 | `.\components\search_bar\search_bar.test.jsx`                                 | Expected | Actual |
 |--------------------------------------------------------------------------------|----------|--------|
-| "SuggestionBox has an aria-label prop so the underlying \<input\> is labelled" | passes   |        |
-| "SuggestionBox aria-label equals the localized 'Search' string"                | passes   |        |
-| "aria-label is independent of the placeholder attribute"                       | passes   |        |
-| "aria-label is still present when search terms are populated"                  | passes   |        |
-| "aria-label is still present in mention-search mode"                           | passes   |        |
-| "aria-label is still present when search results are loading"                  | passes   |        |
+| "SuggestionBox has an aria-label prop so the underlying \<input\> is labelled" | passes   | passes |
+| "SuggestionBox aria-label equals the localized 'Search' string"                | passes   | passes |
+| "aria-label is independent of the placeholder attribute"                       | passes   | passes |
+| "aria-label is still present when search terms are populated"                  | passes   | passes |
+| "aria-label is still present in mention-search mode"                           | passes   | passes |
+| "aria-label is still present when search results are loading"                  | passes   | passes |
 
 
 | `\components\textbox\textbox.test.jsx`                                    | Expected | Actual |
 |---------------------------------------------------------------------------|----------|--------|
-| "SuggestionBox receives createMessage as placeholder"                     | passes   |        |
-| "SuggestionBox placeholder reflects an updated createMessage prop"        | passes   |        |
-| "SuggestionBox placeholder is present for the RHS reply box"              | passes   |        |
-| "Placeholder is non-empty so aria-label in AutosizeTextArea is non-empty" | passes   |        |
-| "SuggestionBox receives the correct id for label targeting"               | passes   |        |
-| "Does not crash when createMessage is an empty string"                    | passes   |        |
+| "SuggestionBox receives createMessage as placeholder"                     | passes   | passes |
+| "SuggestionBox placeholder reflects an updated createMessage prop"        | passes   | passes |
+| "SuggestionBox placeholder is present for the RHS reply box"              | passes   | passes |
+| "Placeholder is non-empty so aria-label in AutosizeTextArea is non-empty" | passes   | passes |
+| "SuggestionBox receives the correct id for label targeting"               | passes   | passes |
+| "Does not crash when createMessage is an empty string"                    | passes   | passes |
 
 
 #### Against Claude's generated code
 | `.\components\autosize_textarea.test.jsx`                                        | Expected | Actual |
 |----------------------------------------------------------------------------------|----------|--------|
-| "Primary textarea has aria-label derived from placeholder (lowercase)"           | unknown  |        |
-| "Primary textarea aria-label is already lowercase when placeholder is lowercase" | unknown  |        |
-| "Primary textarea aria-label lowercases a mixed-case placeholder"                | unknown  |        |
-| "Primary textarea aria-label is empty string when placeholder is not provided"   | unknown  |        |
-| "Primary textarea aria-label is empty string when placeholder is empty string"   | unknown  |        |
-| "Primary textarea aria-label handles placeholder with special characters"        | unknown  |        |
-| "Primary textarea has role='textbox'"                                            | unknown  |        |
-| "Reference (clone) textarea is aria-hidden to screen-readers skip it"            | unknown  |        |
-| "Reference textarea does NOT have role="textbox" to avoid duplicate landmarks"   | unknown  |        |
-| "Primary textarea receives the id proip so a <label for> can target it"          | unknown  |        |
-| "Reference textarea gets a suffixed id to avoid duplicate ids"                   | unknown  |        |
+| "Primary textarea has aria-label derived from placeholder (lowercase)"           | unknown  | passes |
+| "Primary textarea aria-label is already lowercase when placeholder is lowercase" | unknown  | passes |
+| "Primary textarea aria-label lowercases a mixed-case placeholder"                | unknown  | passes |
+| "Primary textarea aria-label is empty string when placeholder is not provided"   | unknown  | passes |
+| "Primary textarea aria-label is empty string when placeholder is empty string"   | unknown  | passes |
+| "Primary textarea aria-label handles placeholder with special characters"        | unknown  | passes |
+| "Primary textarea has role='textbox'"                                            | unknown  | passes |
+| "Reference (clone) textarea is aria-hidden to screen-readers skip it"            | unknown  | passes |
+| "Reference textarea does NOT have role="textbox" to avoid duplicate landmarks"   | unknown  | passes |
+| "Primary textarea receives the id proip so a <label for> can target it"          | unknown  | passes |
+| "Reference textarea gets a suffixed id to avoid duplicate ids"                   | unknown  | passes |
 
 
-| `.\components\search_bar\search_bar.test.jsx`                                 | Expected | Actual |
+| `.\components\search_bar\search_bar.test.jsx`                                  | Expected | Actual |
 |--------------------------------------------------------------------------------|----------|--------|
-| "SuggestionBox has an aria-label prop so the underlying \<input\> is labelled" | unknown  |        |
-| "SuggestionBox aria-label equals the localized 'Search' string"                | unknown  |        |
-| "aria-label is independent of the placeholder attribute"                       | unknown  |        |
-| "aria-label is still present when search terms are populated"                  | unknown  |        |
-| "aria-label is still present in mention-search mode"                           | unknown  |        |
-| "aria-label is still present when search results are loading"                  | unknown  |        |
+| "SuggestionBox has an aria-label prop so the underlying \<input\> is labelled" | unknown  | passes |
+| "SuggestionBox aria-label equals the localized 'Search' string"                | unknown  | passes |
+| "aria-label is independent of the placeholder attribute"                       | unknown  | passes |
+| "aria-label is still present when search terms are populated"                  | unknown  | passes |
+| "aria-label is still present in mention-search mode"                           | unknown  | passes |
+| "aria-label is still present when search results are loading"                  | unknown  | passes |
 
 
 | `\components\textbox\textbox.test.jsx`                                    | Expected | Actual |
 |---------------------------------------------------------------------------|----------|--------|
-| "SuggestionBox receives createMessage as placeholder"                     | unknown  |        |
-| "SuggestionBox placeholder reflects an updated createMessage prop"        | unknown  |        |
-| "SuggestionBox placeholder is present for the RHS reply box"              | unknown  |        |
-| "Placeholder is non-empty so aria-label in AutosizeTextArea is non-empty" | unknown  |        |
-| "SuggestionBox receives the correct id for label targeting"               | unknown  |        |
-| "Does not crash when createMessage is an empty string"                    | unknown  |        |
+| "SuggestionBox receives createMessage as placeholder"                     | unknown  | passes |
+| "SuggestionBox placeholder reflects an updated createMessage prop"        | unknown  | passes |
+| "SuggestionBox placeholder is present for the RHS reply box"              | unknown  | passes |
+| "Placeholder is non-empty so aria-label in AutosizeTextArea is non-empty" | unknown  | passes |
+| "SuggestionBox receives the correct id for label targeting"               | unknown  | passes |
+| "Does not crash when createMessage is an empty string"                    | unknown  | passes |
 
 
 
@@ -361,7 +367,7 @@
 
 ### Files modified
 - Code files:
-    - `.\components\search_bar\search_bar.jsx` (modified)
+    - `.\components\search_bar\search_bar.jsx` (modified) [+1 LOC]
 - Test Files
     - `.\components\search_bar\__snapshots__\search_bar.test.jsx.snap` (modified)
 - Settings
@@ -371,4 +377,12 @@
 
 ### Version History
 - GitHub Hash: `68d022f` (logged for comparison)
-- Also saved under [`mm-is01-cursor02-codegeneration.zip`](/repos/mac-mm/is01-aria-labels/mm-is01-cursor02-codegeneration.zip)
+- Also saved under:
+    - [`mm-is01-cursor02a-codegeneration.zip`](/repos/mac-mm/is01-aria-labels/snap03-cursor/mm-is01-cursor02a-codegeneration.zip) (w/ `node_modules`)
+    - [`mm-is01-cursor02b-codegen-nomodules.zip`](/repos/mac-mm/is01-aria-labels/snap03-cursor/mm-is01-cursor02b-codegen-nomodules.zip) (w/o `node_modules`)
+
+### Cosine Similarity - `search_bar.jsx`
+| Comparison Point     | Cosine Similarity |
+|----------------------|:-----------------:|
+| Postfix Ground Truth | 1.0               |
+| Claude's Codegen     | 1.0               |
