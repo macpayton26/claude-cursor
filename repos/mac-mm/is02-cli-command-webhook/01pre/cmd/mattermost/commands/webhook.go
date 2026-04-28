@@ -5,9 +5,7 @@ package commands
 
 import (
 	"fmt"
-	"strings"
 
-	"github.com/mattermost/mattermost-server/app"
 	"github.com/mattermost/mattermost-server/model"
 	"github.com/pkg/errors"
 	"github.com/spf13/cobra"
@@ -40,15 +38,6 @@ var WebhookModifyIncomingCmd = &cobra.Command{
 	Long:    "Modify existing incoming webhook by changing its title, description, channel or icon url",
 	Example: "  webhook modify-incoming [webhookID] --channel [channelID] --display-name [displayName] --description [webhookDescription] --lock-to-channel --icon [iconURL]",
 	RunE:    modifyIncomingWebhookCmdF,
-}
-
-var WebhookMoveOutgoingCmd = &cobra.Command{
-	Use:   "move-outgoing [newteam] [webhooks]",
-	Short: "Move outgoing webhook to the specified team",
-	Long: `Move outgoing webhooks to the specified team.
-Webhooks can be specified by [team]:[webhookID] or by webhookID directly.`,
-	Example: "  webhook move-outgoing newteam oldteam:w16zb5tu3n1zkqo18goqry1je",
-	RunE:    moveOutgoingWebhookCmdF,
 }
 
 func listWebhookCmdF(command *cobra.Command, args []string) error {
@@ -188,58 +177,6 @@ func modifyIncomingWebhookCmdF(command *cobra.Command, args []string) error {
 	return nil
 }
 
-// getOutgoingWebhookFromWebhookArg resolves a webhook argument to an OutgoingWebhook.
-// The argument may be a bare webhook ID or in "team:webhookID" format (the team part
-// is accepted but ignored — the ID portion is used directly for lookup).
-func getOutgoingWebhookFromWebhookArg(a *app.App, webhookArg string) *model.OutgoingWebhook {
-	parts := strings.SplitN(webhookArg, ":", 2)
-	webhookID := parts[len(parts)-1]
-	if webhookID == "" {
-		return nil
-	}
-	hook, err := a.GetOutgoingWebhook(webhookID)
-	if err != nil {
-		return nil
-	}
-	return hook
-}
-
-func moveOutgoingWebhookCmdF(command *cobra.Command, args []string) error {
-	a, err := InitDBCommandContextCobra(command)
-	if err != nil {
-		return err
-	}
-	defer a.Shutdown()
-
-	if len(args) < 2 {
-		return errors.New("Enter the destination team and at least one outgoing webhook to move.")
-	}
-
-	team := getTeamFromTeamArg(a, args[0])
-	if team == nil {
-		return errors.New("Unable to find destination team '" + args[0] + "'")
-	}
-
-	for i, webhookArg := range args[1:] {
-		webhook := getOutgoingWebhookFromWebhookArg(a, webhookArg)
-		if webhook == nil {
-			CommandPrintErrorln("Unable to find outgoing webhook '" + args[i+1] + "'")
-			continue
-		}
-
-		updatedWebhook := webhook
-		updatedWebhook.TeamId = team.Id
-		if _, updateErr := a.UpdateOutgoingWebhook(webhook, updatedWebhook); updateErr != nil {
-			CommandPrintErrorln("Unable to move outgoing webhook '" + webhook.Id + "': " + updateErr.Error())
-			continue
-		}
-
-		CommandPrettyPrintln("Moved outgoing webhook '" + webhook.Id + "' to team '" + team.Name + "' (" + team.Id + ").")
-	}
-
-	return nil
-}
-
 func init() {
 	WebhookCreateIncomingCmd.Flags().String("channel", "", "Channel ID")
 	WebhookCreateIncomingCmd.Flags().String("user", "", "User ID")
@@ -258,7 +195,6 @@ func init() {
 		WebhookListCmd,
 		WebhookCreateIncomingCmd,
 		WebhookModifyIncomingCmd,
-		WebhookMoveOutgoingCmd,
 	)
 
 	RootCmd.AddCommand(WebhookCmd)
