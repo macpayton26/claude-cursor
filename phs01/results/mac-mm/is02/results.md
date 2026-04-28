@@ -164,19 +164,19 @@
 
 
 #### Cursor TDD v Claude's CodeGen
-| `.\cmd\mattermost\commands\webhook_test.go`  | Expected | Actual |
-|----------------------------------------------|----------|--------|
-| N1: No arguments                             | unknown  |        |
-| N2: Only team arg, no webhooks               | unknown  |        |
-| N3: Non-existent destination team            | unknown  |        |
-| P1/P4: Move trigger-word webhook by plain ID | unknown  |        |
-| P2: Move using `team:webhookID` format       | unknown  |        |
-| P5: Channel-bound webhook clears ChannelId   | unknown  |        |
-| P3: Move multiple webhooks in one call       | unknown  |        |
-| E1: Non-existent webhook ID (exit 0)         | unknown  |        |
-| E2: Mixed valid/invalid webhooks (exit 0)    | unknown  |        |
-| EC1: Idempotent move                         | unknown  |        |
-| EC2: Extra colons in arg                     | unknown  |        |
+| `.\cmd\mattermost\commands\webhook_test.go`  | Expected | Actual | Notes                                                         |
+|----------------------------------------------|----------|--------|---------------------------------------------------------------|
+| N1: No arguments                             | unknown  | passes |                                                               |
+| N2: Only team arg, no webhooks               | unknown  | passes |                                                               |
+| N3: Non-existent destination team            | unknown  | passes |                                                               |
+| P1/P4: Move trigger-word webhook by plain ID | unknown  | passes |                                                               |
+| P2: Move using `team:webhookID` format       | unknown  | passes |                                                               |
+| P5: Channel-bound webhook clears ChannelId   | unknown  | fails  | Implementation changes `TeamID` but doesn't clear `ChannelId` |
+| P3: Move multiple webhooks in one call       | unknown  | fails  | Would pass, but test function short-circuits when P5 fails    |
+| E1: Non-existent webhook ID (exit 0)         | unknown  | fails  | Would pass, but test function short-circuits when P5 fails    |
+| E2: Mixed valid/invalid webhooks (exit 0)    | unknown  | fails  | Would pass, but test function short-circuits when P5 fails    |
+| EC1: Idempotent move                         | unknown  | fails  | Would pass, but test function short-circuits when P5 fails    |
+| EC2: Extra colons in arg                     | unknown  | fails  | Would pass, but test function short-circuits when P5 fails    |
 
 
 
