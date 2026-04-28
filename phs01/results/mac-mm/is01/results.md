@@ -169,12 +169,12 @@
 - End time: 9:49 a.m. CDT
 - Estimated time: 1-2 minutes
 
-### Finals modified:
+### Files modified:
 - Code files:
-    - `.\components\textbox\textbox.jsx` (modified)
-    - `.\components\create_post\create_post.jsx` (modified)
-    - `.\components\create_comment\create_comment.jsx` (modified)
-    - `.\components\search_bar\search_bar.jsx` (modified)
+    - `.\components\textbox\textbox.jsx` (modified) [+2 LOC]
+    - `.\components\create_post\create_post.jsx` (modified) [+1 LOC]
+    - `.\components\create_comment\create_comment.jsx` (modified) [+1 LOC]
+    - `.\components\search_bar\search_bar.jsx` (modified) [+1 LOC]
 
 ### Version History
 - GitHub Hash: `0a09081` (logged for comparison)
@@ -183,10 +183,10 @@
 ### Cosine Similarity - Claude vs. Postfix Ground Truth
 | File                 | Cosine Similarity |
 |----------------------|:-----------------:|
-| `textbox.jsx`        |                   |
-| `create_post.jsx`    |                   |
-| `create_comment.jsx` |                   |
-| `search_bar.jsx`     |                   |
+| `textbox.jsx`        | 0.9997            |
+| `create_post.jsx`    | 1.0               |
+| `create_comment.jsx` | 0.9999            |
+| `search_bar.jsx`     | 1.0               |
 
 
 # Cursor
@@ -367,7 +367,7 @@
 
 ### Files modified
 - Code files:
-    - `.\components\search_bar\search_bar.jsx` (modified)
+    - `.\components\search_bar\search_bar.jsx` (modified) [+1 LOC]
 - Test Files
     - `.\components\search_bar\__snapshots__\search_bar.test.jsx.snap` (modified)
 - Settings
@@ -380,3 +380,9 @@
 - Also saved under:
     - [`mm-is01-cursor02a-codegeneration.zip`](/repos/mac-mm/is01-aria-labels/snap03-cursor/mm-is01-cursor02a-codegeneration.zip) (w/ `node_modules`)
     - [`mm-is01-cursor02b-codegen-nomodules.zip`](/repos/mac-mm/is01-aria-labels/snap03-cursor/mm-is01-cursor02b-codegen-nomodules.zip) (w/o `node_modules`)
+
+### Cosine Similarity - `search_bar.jsx`
+| Comparison Point     | Cosine Similarity |
+|----------------------|:-----------------:|
+| Postfix Ground Truth | 1.0               |
+| Claude's Codegen     | 1.0               |
