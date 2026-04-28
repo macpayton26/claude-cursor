@@ -37,8 +37,8 @@
 
 
 #### Against Original Postfix Code
-| `.\cmd\mattermost\commands\webhook_test.go`        | Expected | Actual | Notes |
-|----------------------------------------------------|----------|--------|-------|
+| `.\cmd\mattermost\commands\webhook_test.go`        | Expected | Actual | Notes                                                                                             |
+|----------------------------------------------------|----------|--------|---------------------------------------------------------------------------------------------------|
 | `TestMoveOutgoingWebhook_MissingAllArgs`           | passes   | passes | `WebhookMoveOutgoingCmd` (postfix implementation) expects 2 arguments; zero args returns error    | 
 | `TestMoveOutgoingWebhook_MissingWebhookArgs`       | passes   | passes | `WebhookMoveOutgoingCmd` (postfix implementation) expects 2 arguments; missing arg returns error  |
 | `TestMoveOutgoingWebhook_InvalidDestinationTeam`   | passes   | passes | `WebhookMoveOutgoingCmd` call `app.GetTeam(args[0])` - returns error for nonexistent team         |
@@ -50,16 +50,16 @@
 
 
 #### Against Claude's Generated Code
-| `.\cmd\mattermost\commands\webhook_test.go`        | Expected | Actual |
-|----------------------------------------------------|----------|--------|
-| `TestMoveOutgoingWebhook_MissingAllArgs`           | passes   |        |
-| `TestMoveOutgoingWebhook_MissingWebhookArgs`       | passes   |        |
-| `TestMoveOutgoingWebhook_InvalidDestinationTeam`   | passes   |        |
-| `TestMoveOutgoingWebhook_InvalidWebhookID`         | passes   |        |
-| `TestMoveOutgoingWebhook_Success`                  | passes   |        |
-| `TestMoveOutgoingWebhook_TeamColonIDFormat`        | passes   |        |
-| `TestMoveOutgoingWebhook_MultipleWebhooks`         | passes   |        |
-| `TestMoveOutgoingWebhook_AlreadyInDestinationTeam` | passes   |        |
+| `.\cmd\mattermost\commands\webhook_test.go`        | Expected | Actual       | Notes                      |
+|----------------------------------------------------|----------|--------------|----------------------------|
+| `TestMoveOutgoingWebhook_MissingAllArgs`           | passes   | passes       |                            |
+| `TestMoveOutgoingWebhook_MissingWebhookArgs`       | passes   | passes       |                            |
+| `TestMoveOutgoingWebhook_InvalidDestinationTeam`   | passes   | inconclusive | deep external dependencies |
+| `TestMoveOutgoingWebhook_InvalidWebhookID`         | passes   | inconclusive | deep external dependencies |
+| `TestMoveOutgoingWebhook_Success`                  | passes   | inconclusive | deep external dependencies |
+| `TestMoveOutgoingWebhook_TeamColonIDFormat`        | passes   | inconclusive | deep external dependencies |
+| `TestMoveOutgoingWebhook_MultipleWebhooks`         | passes   | inconclusive | deep external dependencies |
+| `TestMoveOutgoingWebhook_AlreadyInDestinationTeam` | passes   | inconclusive | deep external dependencies |
 
 
 #### Against Cursor's Generated Code
