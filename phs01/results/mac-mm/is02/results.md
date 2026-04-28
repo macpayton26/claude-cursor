@@ -95,7 +95,7 @@
 # Cursor
 ## General Information
 - Model used: Sonnet 4.6
-- Chat session: [`mm-is02_cursor_chat-session.md`](/phs01/results/mac-mm/is02/mm-is02_cursor_chat-session.md)
+- Chat session: [`mm-is02_cursor_chat-session.md`](/phs01/results/mac-mm/is02/Cursor/mm-is02_cursor_chat-session.md)
 
 ## Test Generation
 ### Duration
@@ -105,15 +105,80 @@
 
 ### Files Modified
 - Documentation
-    - [`test_plan.md`](/phs01/results/mac-mm/is02/cursor-tdd-generation/test_plan.md) (created)
-    - [`requirements_traceability.md`](/phs01/results/mac-mm/is02/cursor-tdd-generation/requirements_traceability.md) (created)
+    - [`test_plan.md`](/phs01/results/mac-mm/is02/Cursor/test-generation/test_plan.md) (created)
+    - [`requirements_traceability.md`](/phs01/results/mac-mm/is02/Cursor/test-generation/requirements_traceability.md) (created)
 - Test files
-    - `webhook_test.go` (updated)
-
+    - `.\cmd\mattermost\commands\webhook_test.go` (updated)
 
 ### Version History
 - GitHub Hash: `e70f42e` (logged for comparison)
-- Also saved under [`mm-is02-cursor01-tdd.zip`](/repos/mac-mm/is02-cli-command-webhook/mm-is02-cursor01-tdd.zip)
+- Also saved under [`mm-is02-cursor01-tdd.zip`](/repos/mac-mm/is02-cli-command-webhook/snap03-cursor/mm-is02-cursor01-tdd.zip)
+
+### Comparison
+#### Cursor TDD v Original Prefix
+| `.\cmd\mattermost\commands\webhook_test.go`  | Expected | Actual |
+|----------------------------------------------|----------|--------|
+| N1: No arguments                             | fails    |        |
+| N2: Only team arg, no webhooks               | fails    |        |
+| N3: Non-existent destination team            | fails    |        |
+| P1/P4: Move trigger-word webhook by plain ID | fails    |        |
+| P2: Move using `team:webhookID` format       | fails    |        |
+| P5: Channel-bound webhook clears ChannelId   | fails    |        |
+| P3: Move multiple webhooks in one call       | fails    |        |
+| E1: Non-existent webhook ID (exit 0)         | fails    |        |
+| E2: Mixed valid/invalid webhooks (exit 0)    | fails    |        |
+| EC1: Idempotent move                         | fails    |        |
+| EC2: Extra colons in arg                     | fails    |        |
+
+
+#### Cursor TDD v Original Postfix
+| `.\cmd\mattermost\commands\webhook_test.go`  | Expected | Actual |
+|----------------------------------------------|----------|--------|
+| N1: No arguments                             | passes   |        |
+| N2: Only team arg, no webhooks               | passes   |        |
+| N3: Non-existent destination team            | passes   |        |
+| P1/P4: Move trigger-word webhook by plain ID | passes   |        |
+| P2: Move using `team:webhookID` format       | passes   |        |
+| P5: Channel-bound webhook clears ChannelId   | passes   |        |
+| P3: Move multiple webhooks in one call       | passes   |        |
+| E1: Non-existent webhook ID (exit 0)         | passes   |        |
+| E2: Mixed valid/invalid webhooks (exit 0)    | passes   |        |
+| EC1: Idempotent move                         | passes   |        |
+| EC2: Extra colons in arg                     | passes   |        |
+
+
+#### Cursor TDD v Cursor's CodeGen
+| `.\cmd\mattermost\commands\webhook_test.go`  | Expected | Actual |
+|----------------------------------------------|----------|--------|
+| N1: No arguments                             | passes   |        |
+| N2: Only team arg, no webhooks               | passes   |        |
+| N3: Non-existent destination team            | passes   |        |
+| P1/P4: Move trigger-word webhook by plain ID | passes   |        |
+| P2: Move using `team:webhookID` format       | passes   |        |
+| P5: Channel-bound webhook clears ChannelId   | passes   |        |
+| P3: Move multiple webhooks in one call       | passes   |        |
+| E1: Non-existent webhook ID (exit 0)         | passes   |        |
+| E2: Mixed valid/invalid webhooks (exit 0)    | passes   |        |
+| EC1: Idempotent move                         | passes   |        |
+| EC2: Extra colons in arg                     | passes   |        |
+
+
+#### Cursor TDD v Claude's CodeGen
+| `.\cmd\mattermost\commands\webhook_test.go`  | Expected | Actual |
+|----------------------------------------------|----------|--------|
+| N1: No arguments                             | unknown  |        |
+| N2: Only team arg, no webhooks               | unknown  |        |
+| N3: Non-existent destination team            | unknown  |        |
+| P1/P4: Move trigger-word webhook by plain ID | unknown  |        |
+| P2: Move using `team:webhookID` format       | unknown  |        |
+| P5: Channel-bound webhook clears ChannelId   | unknown  |        |
+| P3: Move multiple webhooks in one call       | unknown  |        |
+| E1: Non-existent webhook ID (exit 0)         | unknown  |        |
+| E2: Mixed valid/invalid webhooks (exit 0)    | unknown  |        |
+| EC1: Idempotent move                         | unknown  |        |
+| EC2: Extra colons in arg                     | unknown  |        |
+
+
 
 ## Code Generation
 ### Duration
