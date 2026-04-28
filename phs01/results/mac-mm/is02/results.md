@@ -24,16 +24,16 @@
 
 ### Comparison
 #### Against Original Prefix Code
-| `.\cmd\mattermost\commands\webhook_test.go`        | Expected | Actual |
-|----------------------------------------------------|----------|--------|
-| `TestMoveOutgoingWebhook_MissingAllArgs`           | fails    |        |
-| `TestMoveOutgoingWebhook_MissingWebhookArgs`       | fails    |        |
-| `TestMoveOutgoingWebhook_InvalidDestinationTeam`   | fails    |        |
-| `TestMoveOutgoingWebhook_InvalidWebhookID`         | fails    |        |
-| `TestMoveOutgoingWebhook_Success`                  | fails    |        |
-| `TestMoveOutgoingWebhook_TeamColonIDFormat`        | fails    |        |
-| `TestMoveOutgoingWebhook_MultipleWebhooks`         | fails    |        |
-| `TestMoveOutgoingWebhook_AlreadyInDestinationTeam` | fails    |        |
+| `.\cmd\mattermost\commands\webhook_test.go`        | Expected | Actual | Notes                                                                 |
+|----------------------------------------------------|----------|--------|-----------------------------------------------------------------------|
+| `TestMoveOutgoingWebhook_MissingAllArgs`           | fails    | passes | `move-outgoing` not registered, returns an error as test case expects |
+| `TestMoveOutgoingWebhook_MissingWebhookArgs`       | fails    | passes | `move-outgoing` not registered, returns an error as test case expects |
+| `TestMoveOutgoingWebhook_InvalidDestinationTeam`   | fails    | passes | `move-outgoing` not registered, returns an error as test case expects |
+| `TestMoveOutgoingWebhook_InvalidWebhookID`         | fails    | fails  |                                                                       |
+| `TestMoveOutgoingWebhook_Success`                  | fails    | fails  |                                                                       |
+| `TestMoveOutgoingWebhook_TeamColonIDFormat`        | fails    | fails  |                                                                       |
+| `TestMoveOutgoingWebhook_MultipleWebhooks`         | fails    | fails  |                                                                       |
+| `TestMoveOutgoingWebhook_AlreadyInDestinationTeam` | fails    | fails  |                                                                       |
 
 
 #### Against Original Postfix Code
