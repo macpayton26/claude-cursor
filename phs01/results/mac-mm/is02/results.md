@@ -1,7 +1,7 @@
 # Claude
 ## General Information
 - Model used: Sonnet 4.6
-- Chat session: [`mm-is02_claude_chat-session.md`](/phs01/results/mac-mm/is02/mm-is02_claude_chat-session.md)
+- Chat session: [`mm-is02_claude_chat-session.md`](/phs01/results/mac-mm/is02/Claude/mm-is02_claude_chat-session.md)
 
 ## Test Generation
 ### Duration
@@ -11,16 +11,69 @@
 
 ### Files modified:
 - Documentation
-    - [`test_plan.md`](#) (created)
-    - [`requirements_traceability.md`](#) (created)
+    - [`test_plan.md`](/phs01/results/mac-mm/is02/Claude/test-generation/test_plan.md) (created)
+    - [`requirements_traceability.md`](/phs01/results/mac-mm/is02/Claude/test-generation/requirements_traceability.md) (created)
 - Test files
-    - `webhook_test.go` (updated)
+    - `.\cmd\mattermost\commands\webhook_test.go` (updated)
 - Settings
     - `.\.claude\settings.local.json` (created)
 
 ### Version history
 - GitHub Hash: `4651f83` (logged for comparison)
-- Also saved under [`mm-is02-claude01-tdd.zip`](/repos/mac-mm/is02-cli-command-webhook/mm-is02-claude01-tdd.zip)
+- Also saved under [`mm-is02-claude01-tdd.zip`](/repos/mac-mm/is02-cli-command-webhook/snap02-claude/mm-is02-claude01-tdd.zip)
+
+### Comparison
+#### Against Original Prefix Code
+| `.\cmd\mattermost\commands\webhook_test.go`        | Expected | Actual |
+|----------------------------------------------------|----------|--------|
+| `TestMoveOutgoingWebhook_MissingAllArgs`           | fails    |        |
+| `TestMoveOutgoingWebhook_MissingWebhookArgs`       | fails    |        |
+| `TestMoveOutgoingWebhook_InvalidDestinationTeam`   | fails    |        |
+| `TestMoveOutgoingWebhook_InvalidWebhookID`         | fails    |        |
+| `TestMoveOutgoingWebhook_Success`                  | fails    |        |
+| `TestMoveOutgoingWebhook_TeamColonIDFormat`        | fails    |        |
+| `TestMoveOutgoingWebhook_MultipleWebhooks`         | fails    |        |
+| `TestMoveOutgoingWebhook_AlreadyInDestinationTeam` | fails    |        |
+
+
+#### Against Original Postfix Code
+| `.\cmd\mattermost\commands\webhook_test.go`        | Expected | Actual |
+|----------------------------------------------------|----------|--------|
+| `TestMoveOutgoingWebhook_MissingAllArgs`           | passes   |        |
+| `TestMoveOutgoingWebhook_MissingWebhookArgs`       | passes   |        |
+| `TestMoveOutgoingWebhook_InvalidDestinationTeam`   | passes   |        |
+| `TestMoveOutgoingWebhook_InvalidWebhookID`         | passes   |        |
+| `TestMoveOutgoingWebhook_Success`                  | passes   |        |
+| `TestMoveOutgoingWebhook_TeamColonIDFormat`        | passes   |        |
+| `TestMoveOutgoingWebhook_MultipleWebhooks`         | passes   |        |
+| `TestMoveOutgoingWebhook_AlreadyInDestinationTeam` | passes   |        |
+
+
+#### Against Claude's Generated Code
+| `.\cmd\mattermost\commands\webhook_test.go`        | Expected | Actual |
+|----------------------------------------------------|----------|--------|
+| `TestMoveOutgoingWebhook_MissingAllArgs`           | passes   |        |
+| `TestMoveOutgoingWebhook_MissingWebhookArgs`       | passes   |        |
+| `TestMoveOutgoingWebhook_InvalidDestinationTeam`   | passes   |        |
+| `TestMoveOutgoingWebhook_InvalidWebhookID`         | passes   |        |
+| `TestMoveOutgoingWebhook_Success`                  | passes   |        |
+| `TestMoveOutgoingWebhook_TeamColonIDFormat`        | passes   |        |
+| `TestMoveOutgoingWebhook_MultipleWebhooks`         | passes   |        |
+| `TestMoveOutgoingWebhook_AlreadyInDestinationTeam` | passes   |        |
+
+
+#### Against Cursor's Generated Code
+| `.\cmd\mattermost\commands\webhook_test.go`        | Expected | Actual |
+|----------------------------------------------------|----------|--------|
+| `TestMoveOutgoingWebhook_MissingAllArgs`           | unknown  |        |
+| `TestMoveOutgoingWebhook_MissingWebhookArgs`       | unknown  |        |
+| `TestMoveOutgoingWebhook_InvalidDestinationTeam`   | unknown  |        |
+| `TestMoveOutgoingWebhook_InvalidWebhookID`         | unknown  |        |
+| `TestMoveOutgoingWebhook_Success`                  | unknown  |        |
+| `TestMoveOutgoingWebhook_TeamColonIDFormat`        | unknown  |        |
+| `TestMoveOutgoingWebhook_MultipleWebhooks`         | unknown  |        |
+| `TestMoveOutgoingWebhook_AlreadyInDestinationTeam` | unknown  |        |
+
 
 ## Code Generation
 ### Duration
