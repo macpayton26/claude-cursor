@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/mattermost/mattermost-server/app"
 	"github.com/mattermost/mattermost-server/model"
 	"github.com/pkg/errors"
 	"github.com/spf13/cobra"
@@ -42,12 +43,12 @@ var WebhookModifyIncomingCmd = &cobra.Command{
 }
 
 var WebhookMoveOutgoingCmd = &cobra.Command{
-	Use:   "move-outgoing",
-	Short: "Move outgoing webhook",
-	Long:  "Move outgoing webhook to a different team. Each webhook may be specified as a plain webhook ID or in the form oldTeam:webhookID.",
-	Example: `  webhook move-outgoing newteam w16zb5tu3n1zkqo18goqry1je
-  webhook move-outgoing newteam oldteam:w16zb5tu3n1zkqo18goqry1je`,
-	RunE: moveOutgoingWebhookCmdF,
+	Use:   "move-outgoing [newteam] [webhooks]",
+	Short: "Move outgoing webhook to the specified team",
+	Long: `Move outgoing webhooks to the specified team.
+Webhooks can be specified by [team]:[webhookID] or by webhookID directly.`,
+	Example: "  webhook move-outgoing newteam oldteam:w16zb5tu3n1zkqo18goqry1je",
+	RunE:    moveOutgoingWebhookCmdF,
 }
 
 func listWebhookCmdF(command *cobra.Command, args []string) error {
@@ -187,47 +188,53 @@ func modifyIncomingWebhookCmdF(command *cobra.Command, args []string) error {
 	return nil
 }
 
+// getOutgoingWebhookFromWebhookArg resolves a webhook argument to an OutgoingWebhook.
+// The argument may be a bare webhook ID or in "team:webhookID" format (the team part
+// is accepted but ignored — the ID portion is used directly for lookup).
+func getOutgoingWebhookFromWebhookArg(a *app.App, webhookArg string) *model.OutgoingWebhook {
+	parts := strings.SplitN(webhookArg, ":", 2)
+	webhookID := parts[len(parts)-1]
+	if webhookID == "" {
+		return nil
+	}
+	hook, err := a.GetOutgoingWebhook(webhookID)
+	if err != nil {
+		return nil
+	}
+	return hook
+}
+
 func moveOutgoingWebhookCmdF(command *cobra.Command, args []string) error {
-	app, err := InitDBCommandContextCobra(command)
+	a, err := InitDBCommandContextCobra(command)
 	if err != nil {
 		return err
 	}
-	defer app.Shutdown()
+	defer a.Shutdown()
 
 	if len(args) < 2 {
-		return errors.New("Not enough arguments. Expected: webhook move-outgoing <newTeam> [<oldTeam>:]<webhookID> ...")
+		return errors.New("Enter the destination team and at least one outgoing webhook to move.")
 	}
 
-	newTeam := getTeamFromTeamArg(app, args[0])
-	if newTeam == nil {
-		return errors.New("Unable to find team '" + args[0] + "'")
+	team := getTeamFromTeamArg(a, args[0])
+	if team == nil {
+		return errors.New("Unable to find destination team '" + args[0] + "'")
 	}
 
-	for _, webhookArg := range args[1:] {
-		// Support optional "oldteam:webhookID" notation; only the first colon is
-		// the separator — everything after it is the webhook ID.
-		webhookId := webhookArg
-		if parts := strings.SplitN(webhookArg, ":", 2); len(parts) == 2 {
-			webhookId = parts[1]
-		}
-
-		hook, getErr := app.GetOutgoingWebhook(webhookId)
-		if getErr != nil {
-			CommandPrintErrorln("Unable to find outgoing webhook '" + webhookArg + "'")
+	for i, webhookArg := range args[1:] {
+		webhook := getOutgoingWebhookFromWebhookArg(a, webhookArg)
+		if webhook == nil {
+			CommandPrintErrorln("Unable to find outgoing webhook '" + args[i+1] + "'")
 			continue
 		}
 
-		hook.TeamId = newTeam.Id
-
-		// The channel belongs to the source team; clear it so the webhook is not
-		// bound to a channel that no longer exists in the destination team.
-		if hook.ChannelId != "" {
-			hook.ChannelId = ""
+		updatedWebhook := webhook
+		updatedWebhook.TeamId = team.Id
+		if _, updateErr := a.UpdateOutgoingWebhook(webhook, updatedWebhook); updateErr != nil {
+			CommandPrintErrorln("Unable to move outgoing webhook '" + webhook.Id + "': " + updateErr.Error())
+			continue
 		}
 
-		if result := <-app.Srv.Store.Webhook().UpdateOutgoing(hook); result.Err != nil {
-			CommandPrintErrorln("Failed to move outgoing webhook '" + webhookArg + "' to team '" + args[0] + "'")
-		}
+		CommandPrettyPrintln("Moved outgoing webhook '" + webhook.Id + "' to team '" + team.Name + "' (" + team.Id + ").")
 	}
 
 	return nil
