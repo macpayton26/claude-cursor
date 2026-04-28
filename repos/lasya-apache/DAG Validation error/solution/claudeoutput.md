@@ -1,4 +1,5 @@
 Fix: Update _validate_input_values to accept timedelta:
+```
 from datetime import timedelta
 
 def _validate_input_values(self) -> None:
@@ -11,4 +12,5 @@ def _validate_input_values(self) -> None:
         self.timeout = self.timeout.total_seconds()
     if not isinstance(self.timeout, (int, float)) or self.timeout < 0:
         raise AirflowException("The timeout must be a non-negative number")
+```
 This normalizes timedelta → float (seconds) before the existing type/range check, so both poke_interval=timedelta(seconds=10) and poke_interval=10.0 work correctly.
