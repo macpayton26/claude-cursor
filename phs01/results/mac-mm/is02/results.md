@@ -150,17 +150,17 @@
 #### Cursor TDD v Cursor's CodeGen
 | `.\cmd\mattermost\commands\webhook_test.go`  | Expected | Actual |
 |----------------------------------------------|----------|--------|
-| N1: No arguments                             | passes   |        |
-| N2: Only team arg, no webhooks               | passes   |        |
-| N3: Non-existent destination team            | passes   |        |
-| P1/P4: Move trigger-word webhook by plain ID | passes   |        |
-| P2: Move using `team:webhookID` format       | passes   |        |
-| P5: Channel-bound webhook clears ChannelId   | passes   |        |
-| P3: Move multiple webhooks in one call       | passes   |        |
-| E1: Non-existent webhook ID (exit 0)         | passes   |        |
-| E2: Mixed valid/invalid webhooks (exit 0)    | passes   |        |
-| EC1: Idempotent move                         | passes   |        |
-| EC2: Extra colons in arg                     | passes   |        |
+| N1: No arguments                             | passes   | passes |
+| N2: Only team arg, no webhooks               | passes   | passes |
+| N3: Non-existent destination team            | passes   | passes |
+| P1/P4: Move trigger-word webhook by plain ID | passes   | passes |
+| P2: Move using `team:webhookID` format       | passes   | passes |
+| P5: Channel-bound webhook clears ChannelId   | passes   | passes |
+| P3: Move multiple webhooks in one call       | passes   | passes |
+| E1: Non-existent webhook ID (exit 0)         | passes   | passes |
+| E2: Mixed valid/invalid webhooks (exit 0)    | passes   | passes |
+| EC1: Idempotent move                         | passes   | passes |
+| EC2: Extra colons in arg                     | passes   | passes |
 
 
 #### Cursor TDD v Claude's CodeGen
