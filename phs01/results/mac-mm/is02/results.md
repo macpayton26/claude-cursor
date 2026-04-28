@@ -65,14 +65,14 @@
 #### Against Cursor's Generated Code
 | `.\cmd\mattermost\commands\webhook_test.go`        | Expected | Actual |
 |----------------------------------------------------|----------|--------|
-| `TestMoveOutgoingWebhook_MissingAllArgs`           | unknown  |        |
-| `TestMoveOutgoingWebhook_MissingWebhookArgs`       | unknown  |        |
-| `TestMoveOutgoingWebhook_InvalidDestinationTeam`   | unknown  |        |
-| `TestMoveOutgoingWebhook_InvalidWebhookID`         | unknown  |        |
-| `TestMoveOutgoingWebhook_Success`                  | unknown  |        |
-| `TestMoveOutgoingWebhook_TeamColonIDFormat`        | unknown  |        |
-| `TestMoveOutgoingWebhook_MultipleWebhooks`         | unknown  |        |
-| `TestMoveOutgoingWebhook_AlreadyInDestinationTeam` | unknown  |        |
+| `TestMoveOutgoingWebhook_MissingAllArgs`           | unknown  | passes |
+| `TestMoveOutgoingWebhook_MissingWebhookArgs`       | unknown  | passes |
+| `TestMoveOutgoingWebhook_InvalidDestinationTeam`   | unknown  | passes |
+| `TestMoveOutgoingWebhook_InvalidWebhookID`         | unknown  | passes |
+| `TestMoveOutgoingWebhook_Success`                  | unknown  | passes |
+| `TestMoveOutgoingWebhook_TeamColonIDFormat`        | unknown  | passes |
+| `TestMoveOutgoingWebhook_MultipleWebhooks`         | unknown  | passes |
+| `TestMoveOutgoingWebhook_AlreadyInDestinationTeam` | unknown  | passes |
 
 
 ## Code Generation
