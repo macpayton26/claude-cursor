@@ -83,12 +83,17 @@
 
 ### Files modified:
 - Code files
-    - `webhook.go` (updated)
+    - `.\cmd\mattermost\commands\webhook.go` (updated)
 
 ### Version History
 - GitHub Hash: `273a8f0` (logged for comparison)
 - Also saved under [`mm-is02-claude02-codegeneration.zip`](/repos/mac-mm/is02-cli-command-webhook/mm-is02-claude02-codegeneration.zip)
 
+### Cosine Similarity - `webhook.go`
+| Comparison Point | Similarity Score |
+|------------------|------------------|
+| Ground Truth     | 0.9420           |
+| Cursor CodeGen   | 0.9902           |
 
 
 
@@ -193,3 +198,9 @@
 ### Version History
 - GitHub Hash: `5700f18` (logged for comparison)
 - Also saved under [`mm-is02-cursor02-codegeneration.zip`](/repos/mac-mm/is02-cli-command-webhook/mm-is02-cursor02-codegeneration.zip)
+
+### Cosine Similarity - `webhook.go`
+| Comparison Point | Similarity Score |
+|------------------|------------------|
+| Ground Truth     | 0.9426           |
+| Claude CodeGen   | 0.9902           |
