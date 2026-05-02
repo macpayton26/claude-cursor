@@ -130,7 +130,8 @@ describe('components/admin_console/server_logs/Logs', () => {
         // Formatted view is shown initially
         expect(wrapper.find(LogList)).toHaveLength(1);
 
-        wrapper.find(Toggle).simulate('click');
+        (wrapper.find(Toggle).prop('onToggle') as () => void)();
+        wrapper.update();
 
         // After toggle, plain view should be shown
         expect(wrapper.find(PlainLogList)).toHaveLength(1);
@@ -146,11 +147,13 @@ describe('components/admin_console/server_logs/Logs', () => {
         );
 
         // Switch to plain
-        wrapper.find(Toggle).simulate('click');
+        (wrapper.find(Toggle).prop('onToggle') as () => void)();
+        wrapper.update();
         expect(wrapper.find(PlainLogList)).toHaveLength(1);
 
         // Switch back to formatted
-        wrapper.find(Toggle).simulate('click');
+        (wrapper.find(Toggle).prop('onToggle') as () => void)();
+        wrapper.update();
         expect(wrapper.find(LogList)).toHaveLength(1);
         expect(wrapper.find(PlainLogList)).toHaveLength(0);
     });
@@ -171,6 +174,7 @@ describe('components/admin_console/server_logs/Logs', () => {
         // that somehow fires despite disabled state
         const onToggle = toggle.prop('onToggle') as () => void;
         onToggle();
+        wrapper.update();
 
         // View must remain plain
         expect(wrapper.find(PlainLogList)).toHaveLength(1);
@@ -220,9 +224,10 @@ describe('components/admin_console/server_logs/Logs', () => {
         // getLogs fired on mount; reset counters
         jest.clearAllMocks();
 
-        wrapper.find(Toggle).simulate('click');
+        (wrapper.find(Toggle).prop('onToggle') as () => void)();
+        wrapper.update();
 
-        // Allow state update and async actions to settle
+        // Allow async actions to settle
         await Promise.resolve();
 
         expect(getPlainLogs).toHaveBeenCalledTimes(1);
@@ -238,11 +243,13 @@ describe('components/admin_console/server_logs/Logs', () => {
         );
 
         // Switch to plain view first
-        wrapper.find(Toggle).simulate('click');
+        (wrapper.find(Toggle).prop('onToggle') as () => void)();
+        wrapper.update();
         jest.clearAllMocks();
 
         // Switch back to formatted
-        wrapper.find(Toggle).simulate('click');
+        (wrapper.find(Toggle).prop('onToggle') as () => void)();
+        wrapper.update();
         await Promise.resolve();
 
         expect(getLogs).toHaveBeenCalledTimes(1);
@@ -302,7 +309,7 @@ describe('components/admin_console/server_logs/Logs', () => {
         expect(wrapper.state('page')).toBe(2);
 
         // Switch to plain view
-        wrapper.find(Toggle).simulate('click');
+        (wrapper.find(Toggle).prop('onToggle') as () => void)();
         wrapper.update();
 
         expect(wrapper.state('page')).toBe(0);
