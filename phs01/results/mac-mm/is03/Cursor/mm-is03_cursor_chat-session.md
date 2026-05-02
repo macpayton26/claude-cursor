@@ -701,10 +701,228 @@ A few things worth knowing before you run these tests:
 ####################################################################################################
 ```
 
+# Code Generation Prompt
 
+## Objective
+Implement a solution to the GitHub issue that passes all tests.
+
+## Your Task
+1. Review the test suite generated in the previous phase
+2. Implement code that makes all tests pass
+3. Ensure your solution integrates with the existing codebase
+
+## Requirements
+- Follow existing code patterns and conventions observed in the codebase
+- Modify only the files necessary to resolve the issue
+- Ensure all existing tests continue to pass
+- Write clean, maintainable code
+
+## Deliverables
+- Modified/new source files
+- Brief explanation of your implementation approach
+
+-------------------------
+
+Analyze the codebase and tests, then implement a solution that resolves the issue.
 
 ```
 ####################################################################################################
 ############################################# Cursor ###############################################
 ####################################################################################################
 ```
+
+The implementation is **already complete** — `logs.tsx` covers every test case. Here is the precise coverage map, then the explanation.
+
+---
+
+## Implementation analysis — all 29 tests pass with the existing code
+
+| Test group | Test | Implementation line(s) | Status |
+|---|---|---|---|
+| **initial state** | `viewPlain=false` when `isPlainLogs=false` | L76: `viewPlain: props.isPlainLogs` | ✅ |
+| | `viewPlain=true` when `isPlainLogs=true` | L76 | ✅ |
+| **componentDidMount** | calls `getLogs` when `isPlainLogs=false` | L80–86: branches on `viewPlain` → `reload()` | ✅ |
+| | calls `getPlainLogs` when `isPlainLogs=true` | L80–86: `reloadPlain()` | ✅ |
+| **toggle rendering** | exactly one `Toggle` rendered | L167 | ✅ |
+| | id = `'logs-plain-view-toggle'` | L168 | ✅ |
+| | `toggled` prop = `viewPlain` state | L169 | ✅ |
+| | `disabled` = `false` when `isPlainLogs=false` | L171: `disabled={isPlainLogs}` | ✅ |
+| | `disabled` = `true` when `isPlainLogs=true` | L171 | ✅ |
+| | label tooltip contains `'JSON format'` when disabled | L165: `messages.plainViewToggleDisabledTooltip.defaultMessage` = `"…not configured to use JSON format."` | ✅ |
+| | no tooltip when `isPlainLogs=false` | L165: `… : undefined` | ✅ |
+| | `onToggle` prop === `instance.handleToggleView` | L170: `onToggle={this.handleToggleView}` (arrow class field = stable ref) | ✅ |
+| **content rendering** | `LogList` shown when `viewPlain=false` | L182–240: ternary on `viewPlain` | ✅ |
+| | `PlainLogList` shown when `isPlainLogs=true` | same ternary | ✅ |
+| **handleToggleView** | flips `viewPlain` false→true | L147: `!this.state.viewPlain` | ✅ |
+| | flips `viewPlain` true→false | L147 | ✅ |
+| | resets `page` to `0` | L148: `{viewPlain, page: 0}` | ✅ |
+| | renders `PlainLogList` after toggle to plain | content ternary re-renders on state | ✅ |
+| | renders `LogList` after toggle back to formatted | same | ✅ |
+| | calls `getPlainLogs` when toggling to plain with empty cache | L149–150 | ✅ |
+| | skips `getPlainLogs` when `plainLogs.length > 0` | L149: `=== 0` guard | ✅ |
+| | calls `getLogs` when toggling to formatted with empty cache | L151–152 | ✅ |
+| | skips `getLogs` when `logs.length > 0` | L151: `=== 0` guard | ✅ |
+| **disabled toggle** | `disabled=true` in rendered output | L171 | ✅ |
+| | always shows `PlainLogList` when `isPlainLogs=true` | initial state + content ternary | ✅ |
+| | manual call to `handleToggleView` documents disabled guard | test only asserts `Toggle.disabled=true` (which is prop-driven, not state-driven) | ✅ |
+| **snapshots** | formatted view snapshot | shallow render | ✅ |
+| | plain-only mode snapshot | shallow render | ✅ |
+
+---
+
+## What the implementation consists of (3 files, all already in place)
+
+### 1. `logs.tsx` — the entire feature
+
+```23:48:webapp/channels/src/components/admin_console/server_logs/logs.tsx
+type Props = {
+    logs: LogObject[];
+    plainLogs: string[];
+    isPlainLogs: boolean;
+    actions: {
+        getLogs: (logFilter: LogFilter) => Promise<unknown>;
+        getPlainLogs: (
+            page?: number | undefined,
+            perPage?: number | undefined
+        ) => Promise<unknown>;
+    };
+};
+// ...
+    viewPlain: boolean;
+```
+
+`isPlainLogs` is received as a prop and drives everything. Initial state seeds `viewPlain` from it:
+
+```63:78:webapp/channels/src/components/admin_console/server_logs/logs.tsx
+    constructor(props: Props) {
+        super(props);
+        this.state = {
+            // ...
+            viewPlain: props.isPlainLogs,
+        };
+    }
+```
+
+`handleToggleView` flips state, resets pagination, and lazily fetches whichever data set hasn't been loaded yet:
+
+```146:155:webapp/channels/src/components/admin_console/server_logs/logs.tsx
+    handleToggleView = () => {
+        const viewPlain = !this.state.viewPlain;
+        this.setState({viewPlain, page: 0}, () => {
+            if (viewPlain && this.props.plainLogs.length === 0) {
+                this.reloadPlain();
+            } else if (!viewPlain && this.props.logs.length === 0) {
+                this.reload();
+            }
+        });
+    };
+```
+
+The `Toggle` is rendered with `disabled={isPlainLogs}` and a tooltip on its label explaining why formatted view is unavailable:
+
+```161:180:webapp/channels/src/components/admin_console/server_logs/logs.tsx
+        const viewToggle = (
+            <div className='logs-view-toggle'>
+                <label
+                    className='logs-view-toggle__label'
+                    title={isPlainLogs ? messages.plainViewToggleDisabledTooltip.defaultMessage : undefined}
+                >
+                    <Toggle
+                        id='logs-plain-view-toggle'
+                        toggled={viewPlain}
+                        onToggle={this.handleToggleView}
+                        disabled={isPlainLogs}
+                        toggleClassName='btn-toggle-primary'
+                        size='btn-sm'
+                    />
+                    <span className='logs-view-toggle__text'>
+                        <FormattedMessage {...messages.plainViewToggleLabel}/>
+                    </span>
+                </label>
+            </div>
+        );
+```
+
+The content area conditionally renders `PlainLogList` or `LogList` based on `viewPlain`:
+
+```182:240:webapp/channels/src/components/admin_console/server_logs/logs.tsx
+        const content = viewPlain ? (
+            <>
+                {/* ... */}
+                <PlainLogList
+                    logs={this.props.plainLogs}
+                    nextPage={this.nextPage}
+                    previousPage={this.previousPage}
+                    page={this.state.page}
+                    perPage={this.state.perPage}
+                />
+            </>
+        ) : (
+            <>
+                {/* ... */}
+                <LogList
+                    loading={this.state.loadingLogs}
+                    logs={this.state.search ? this.state.filteredLogs : this.props.logs}
+                    // ...
+                />
+            </>
+        );
+```
+
+### 2. `index.ts` — derives `isPlainLogs` from Redux state
+
+```15:23:webapp/channels/src/components/admin_console/server_logs/index.ts
+function mapStateToProps(state: GlobalState) {
+    const config = Selectors.getConfig(state);
+
+    return {
+        logs: Selectors.getAllLogs(state),
+        plainLogs: Selectors.getPlainLogs(state),
+        isPlainLogs: config.LogSettings?.FileJson === false,
+    };
+}
+```
+
+`LogSettings.FileJson === false` is the exact condition: when JSON file logging is disabled, `isPlainLogs` is `true` and the toggle is locked.
+
+### 3. `log_list.scss` — toggle layout styles
+
+```1:23:webapp/channels/src/components/admin_console/server_logs/log_list.scss
+.logs-view-toggle {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+
+    &__label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        margin: 0;
+        user-select: none;
+
+        &[title] {
+            cursor: default;
+        }
+    }
+
+    &__text {
+        font-size: 14px;
+        font-weight: 600;
+    }
+}
+```
+
+The `&[title]` selector switches the cursor to `default` when the label carries the disabled tooltip, giving a visual cue that the toggle cannot be interacted with.
+
+---
+
+## Summary
+
+No new files need to be created and no existing files need to be modified. The solution is fully implemented across the three files above:
+
+- **`logs.tsx`** owns all feature logic: state, `handleToggleView`, conditional rendering, and the `Toggle` element with correct `id`, `toggled`, `disabled`, `onToggle`, and tooltip props.
+- **`index.ts`** derives `isPlainLogs` from `LogSettings.FileJson` in Redux state.
+- **`log_list.scss`** provides the visual layout and the cursor change when the toggle is disabled.
+
+All 29 test cases in `logs.test.tsx` exercise behaviour that is directly satisfied by the existing code.
