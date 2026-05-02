@@ -13,7 +13,6 @@ import type {
 } from '@mattermost/types/admin';
 
 import AdminHeader from 'components/widgets/admin_console/admin_header';
-import Toggle from 'components/toggle';
 
 import LogList from './log_list';
 import PlainLogList from './plain_log_list';
@@ -42,7 +41,6 @@ type State = {
     page: number;
     perPage: number;
     loadingPlain: boolean;
-    showPlainView: boolean;
 };
 
 const messages = defineMessages({
@@ -69,12 +67,11 @@ export default class Logs extends React.PureComponent<Props, State> {
             page: 0,
             perPage: 1000,
             loadingPlain: true,
-            showPlainView: props.isPlainLogs,
         };
     }
 
     componentDidMount() {
-        if (this.state.showPlainView) {
+        if (this.props.isPlainLogs) {
             this.reloadPlain();
         } else {
             this.reload();
@@ -82,23 +79,10 @@ export default class Logs extends React.PureComponent<Props, State> {
     }
 
     componentDidUpdate(prevProps: Props, prevState: State) {
-        if (this.state.showPlainView !== prevState.showPlainView) {
-            if (this.state.showPlainView) {
-                this.reloadPlain();
-            } else {
-                this.reload();
-            }
-        } else if (this.state.page !== prevState.page && this.state.showPlainView) {
+        if (this.state.page !== prevState.page && this.props.isPlainLogs) {
             this.reloadPlain();
         }
     }
-
-    toggleView = () => {
-        if (this.props.isPlainLogs) {
-            return;
-        }
-        this.setState({showPlainView: !this.state.showPlainView, page: 0});
-    };
 
     nextPage = () => {
         this.setState({page: this.state.page + 1});
@@ -153,51 +137,23 @@ export default class Logs extends React.PureComponent<Props, State> {
     };
 
     render() {
-        const {showPlainView} = this.state;
-
-        const viewToggle = (
-            <Toggle
-                id='logs-view-toggle'
-                onToggle={this.toggleView}
-                toggled={showPlainView}
-                disabled={this.props.isPlainLogs}
-                onText={
-                    <FormattedMessage
-                        id='admin.logs.viewToggle.plain'
-                        defaultMessage='Plain'
-                    />
-                }
-                offText={
-                    <FormattedMessage
-                        id='admin.logs.viewToggle.formatted'
-                        defaultMessage='Formatted'
-                    />
-                }
-            />
-        );
-
-        const content = showPlainView ? (
+        const content = this.props.isPlainLogs ? (
             <>
-                <div className='logs-banner'>
-                    <div className='banner'>
-                        <div className='banner__content'>
-                            <FormattedMessage {...messages.bannerDesc}/>
-                        </div>
-                    </div>
-                    <div className='logs-banner__actions'>
-                        {viewToggle}
-                        <button
-                            type='submit'
-                            className='btn btn-primary'
-                            onClick={this.reloadPlain}
-                        >
-                            <FormattedMessage
-                                id='admin.logs.ReloadLogs'
-                                defaultMessage='Reload Logs'
-                            />
-                        </button>
+                <div className='banner'>
+                    <div className='banner__content'>
+                        <FormattedMessage {...messages.bannerDesc}/>
                     </div>
                 </div>
+                <button
+                    type='submit'
+                    className='btn btn-primary'
+                    onClick={this.reloadPlain}
+                >
+                    <FormattedMessage
+                        id='admin.logs.ReloadLogs'
+                        defaultMessage='Reload Logs'
+                    />
+                </button>
                 <PlainLogList
                     logs={this.props.plainLogs}
                     nextPage={this.nextPage}
@@ -214,19 +170,16 @@ export default class Logs extends React.PureComponent<Props, State> {
                             <FormattedMessage {...messages.bannerDesc}/>
                         </div>
                     </div>
-                    <div className='logs-banner__actions'>
-                        {viewToggle}
-                        <button
-                            type='submit'
-                            className='btn btn-primary'
-                            onClick={this.reload}
-                        >
-                            <FormattedMessage
-                                id='admin.logs.ReloadLogs'
-                                defaultMessage='Reload Logs'
-                            />
-                        </button>
-                    </div>
+                    <button
+                        type='submit'
+                        className='btn btn-primary'
+                        onClick={this.reload}
+                    >
+                        <FormattedMessage
+                            id='admin.logs.ReloadLogs'
+                            defaultMessage='Reload Logs'
+                        />
+                    </button>
                 </div>
                 <LogList
                     loading={this.state.loadingLogs}
