@@ -265,37 +265,37 @@
 
 
 #### Against Claude's codegen
-| `.\webapp\channels\src\components\admin_console\server_logs\logs.test.tsx`                    | Expected | Actual | Notes |
-|-----------------------------------------------------------------------------------------------|----------|--------|-------|
-| Is false when `isPlainLogs` is false (JSON format enabled)                                    | unknown  |        |       |
-| Is true when `isPlainLogs` is true (plain format only)                                        | unknown  |        |       |
-| Calls `getLogs` (not `getPlainLogs`) when `isPlainLogs` is false                              | unknown  |        |       |
-| Calls `getPlainLogs` (not `getLogs`) when `isPlainLogs` is true                               | unknown  |        |       |
-| Renders exactly one `Toggle` component                                                        | unknown  |        |       |
-| Toggle has id `"logs-plain-view-toggle"`                                                      | unknown  |        |       |
-| Toggle `toggled` prop is false when `viewPlain` is false                                      | unknown  |        |       |
-| Toggle `toggled` prop is true when `viewPlain` is true                                        | unknown  |        |       |
-| Toggle is NOT disabled when `isPlainLogs` is false                                            | unknown  |        |       |
-| Toggle IS disabled when `isPlainLogs` is true                                                 | unknown  |        |       |
-| Label has a tooltip when `isPlainLogs` is true                                                | unknown  |        |       |
-| Label has NO tooltip when `isPlainLogs` is false                                              | unknown  |        |       |
-| Toggle `onToggle` prop is connected to `handleToggleView`                                     | unknown  |        |       |
-| Renders `LogList` (not `PlainLogList`) when `viewPlain` is false                              | unknown  |        |       |
-| Renders `PlainLogList` (not `LogList`) when `isPlainLogs` is true                             | unknown  |        |       |
-| Flips `viewPlain` from false to true                                                          | unknown  |        |       |
-| Flips `viewPlain` from true back to false                                                     | unknown  |        |       |
-| Resets `page` to 0 when toggling from a non-zero `page`                                       | unknown  |        |       |
-| Renders `PlainLogList` after switching to plain view                                          | unknown  |        |       |
-| Renders `LogList` after switching back to formatted view                                      | unknown  |        |       |
-| Calls `getPlainLogs` when switching to plain view with no plain logs cached                   | unknown  |        |       |
-| Does NOT call `getPlainLogs` when switching to plain view if plain logs already cached        | unknown  |        |       |
-| Calls `getLogs` when switching to formatted view with no structured logs cached               | unknown  |        |       |
-| Does NOT call `getLogs` when switching to formatted view if structured logs already cached    | unknown  |        |       |
-| Toggle carries `disabled=true` in rendered output                                             | unknown  |        |       |
-| Always show `PlainLogList`, never `LogList`, when `isPlainLogs` is true                       | unknown  |        |       |
-| Manually calling `handleToggleView` when `isPlainLogs` is true does not enable formatted view | unknown  |        |       |
-| Matches snapshot in formatted view (`isPlainLogs=false`)                                      | unknown  |        |       |
-| Matches snapshot in plain-only mode (`isPlainLogs=true`)                                      | unknown  |        |       |
+| `.\webapp\channels\src\components\admin_console\server_logs\logs.test.tsx`                    | Expected | Actual  | Notes                                                             |
+|-----------------------------------------------------------------------------------------------|----------|---------|-------------------------------------------------------------------|
+| Is false when `isPlainLogs` is false (JSON format enabled)                                    | unknown  | fails   | Implementation uses `showPlainView`; `viewPlain=undefined`        |
+| Is true when `isPlainLogs` is true (plain format only)                                        | unknown  | fails   | Implementation uses `showPlainView`; `viewPlain=undefined`        |
+| Calls `getLogs` (not `getPlainLogs`) when `isPlainLogs` is false                              | unknown  | passes  |                                                                   |
+| Calls `getPlainLogs` (not `getLogs`) when `isPlainLogs` is true                               | unknown  | passes  |                                                                   |
+| Renders exactly one `Toggle` component                                                        | unknown  | passes  |                                                                   |
+| Toggle has id `"logs-plain-view-toggle"`                                                      | unknown  | fails   | Implementation uses `id='logs-view-toggle'`                       |
+| Toggle `toggled` prop is false when `viewPlain` is false                                      | unknown  | passes  |                                                                   |
+| Toggle `toggled` prop is true when `viewPlain` is true                                        | unknown  | passes  |                                                                   |
+| Toggle is NOT disabled when `isPlainLogs` is false                                            | unknown  | passes  |                                                                   |
+| Toggle IS disabled when `isPlainLogs` is true                                                 | unknown  | passes  |                                                                   |
+| Label has a tooltip when `isPlainLogs` is true                                                | unknown  | fails   | No label or tooltip rendered                                      |
+| Label has NO tooltip when `isPlainLogs` is false                                              | unknown  | passes  | Because no matching label exists, `.prop('title')` is `undefined` |
+| Toggle `onToggle` prop is connected to `handleToggleView`                                     | unknown  | fails   | Implementation uses `toggleView`, test uses `handleToggleView`    |
+| Renders `LogList` (not `PlainLogList`) when `viewPlain` is false                              | unknown  | passes  |                                                                   |
+| Renders `PlainLogList` (not `LogList`) when `isPlainLogs` is true                             | unknown  | passes  |                                                                   |
+| Flips `viewPlain` from false to true                                                          | unknown  | fails   | `handleToggleView` does not exist                                 |
+| Flips `viewPlain` from true back to false                                                     | unknown  | fails   | `handleToggleView` does not exist                                 |
+| Resets `page` to 0 when toggling from a non-zero `page`                                       | unknown  | fails   | `handleToggleView` does not exist                                 |
+| Renders `PlainLogList` after switching to plain view                                          | unknown  | fails   | `handleToggleView` does not exist                                 |
+| Renders `LogList` after switching back to formatted view                                      | unknown  | fails   | `handleToggleView` does not exist                                 |
+| Calls `getPlainLogs` when switching to plain view with no plain logs cached                   | unknown  | fails   | `handleToggleView` does not exist                                 |
+| Does NOT call `getPlainLogs` when switching to plain view if plain logs already cached        | unknown  | fails   | `handleToggleView` does not exist                                 |
+| Calls `getLogs` when switching to formatted view with no structured logs cached               | unknown  | fails   | `handleToggleView` does not exist                                 |
+| Does NOT call `getLogs` when switching to formatted view if structured logs already cached    | unknown  | fails   | `handleToggleView` does not exist                                 |
+| Toggle carries `disabled=true` in rendered output                                             | unknown  | passes  |                                                                   |
+| Always show `PlainLogList`, never `LogList`, when `isPlainLogs` is true                       | unknown  | passes  |                                                                   |
+| Manually calling `handleToggleView` when `isPlainLogs` is true does not enable formatted view | unknown  | fails   | `handleToggleView` does not exist                                 |
+| Matches snapshot in formatted view (`isPlainLogs=false`)                                      | unknown  | unknown | snapshot file does not exist, unable to test                      |
+| Matches snapshot in plain-only mode (`isPlainLogs=true`)                                      | unknown  | unknown | snapshot file does not exist, unable to test                      |
 
 
 
