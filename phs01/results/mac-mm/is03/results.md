@@ -46,27 +46,27 @@
 
 
 #### Against original postfix code
-| `.\webapp\channels\src\components\admin_console\server_logs\logs.test.tsx`          | Expected | Actual | Notes |
-|-------------------------------------------------------------------------------------|----------|--------|-------|
-| Renders a view-mode toggle button                                                   | passes   |        |       |
-| Toggle is enabled when `isPlainLogs` is `false` (JSON format configured)            | passes   |        |       |
-| Toggle is disabled when `isPlainLogs` is `true` (plain format configured)           | passes   |        |       |
-| Toggle `toggeled` prop reflects current view mode (plain view → `toggled` true)     | passes   |        |       |
-| Toggle `toggled` prop reflects current view mode (formatted view → `toggled` false) | passes   |        |       |
-| Defaults to formatted (`LogList`) view when JSON format is configured               | passes   |        |       |
-| Defaults to plain (`PlainLogList`) view when plain format is configured             | passes   |        |       |
-| Clicking the toggle switches from formatted to plain view                           | passes   |        |       |
-| Clicking the toggle again switches back from plain to formatted view                | passes   |        |       |
-| Disabled toggle does not change view when clicked                                   | passes   |        |       |
-| Calls `getLogs` on mount when showing formatted view (`isPlainLogs` false)          | passes   |        |       |
-| Calls `getPlainLogs` on mount when showing plain view (`isPlainLogs` true)          | passes   |        |       |
-| Calls `getPlainLogs` when switching to plain view via toggle                        | passes   |        |       |
-| Calls `getLogs` when switching back to formatted view via toggle                    | passes   |        |       |
-| Calls `getPlainLogs` on page change when in plain view                              | passes   |        |       |
-| Does not call `getPlainLogs` on page change when in formatted view                  | passes   |        |       |
-| Resets `page` to 0 when switching views to avoid stale pagination                   | passes   |        |       |
-| Matches snapshot in formatted view (`isPlainLogs` false)                            | passes   |        |       |
-| Matches snapshot in plain view (`isPlainLogs` false)                                | passes   |        |       |
+| `.\webapp\channels\src\components\admin_console\server_logs\logs.test.tsx`          | Expected | Actual  | Notes                                            |
+|-------------------------------------------------------------------------------------|----------|---------|--------------------------------------------------|
+| Renders a view-mode toggle button                                                   | passes   | fails   | No `Toggle` prop - renders radio input           |
+| Toggle is enabled when `isPlainLogs` is `false` (JSON format configured)            | passes   | fails   | No `Toggle` prop - renders radio input           |
+| Toggle is disabled when `isPlainLogs` is `true` (plain format configured)           | passes   | fails   | No `Toggle` prop - renders radio input           |
+| Toggle `toggeled` prop reflects current view mode (plain view → `toggled` true)     | passes   | fails   | No `Toggle` prop - renders radio input           |
+| Toggle `toggled` prop reflects current view mode (formatted view → `toggled` false) | passes   | fails   | No `Toggle` prop - renders radio input           |
+| Defaults to formatted (`LogList`) view when JSON format is configured               | passes   | passes  |                                                  |
+| Defaults to plain (`PlainLogList`) view when plain format is configured             | passes   | passes  |                                                  |
+| Clicking the toggle switches from formatted to plain view                           | passes   | fails   | No `Toggle` prop - renders radio input           |
+| Clicking the toggle again switches back from plain to formatted view                | passes   | fails   | No `Toggle` prop - renders radio input           |
+| Disabled toggle does not change view when clicked                                   | passes   | fails   | No `Toggle` prop - renders radio input           |
+| Calls `getLogs` on mount when showing formatted view (`isPlainLogs` false)          | passes   | passes  |                                                  |
+| Calls `getPlainLogs` on mount when showing plain view (`isPlainLogs` true)          | passes   | fails   | Can load multiple times - test expects only once |
+| Calls `getPlainLogs` when switching to plain view via toggle                        | passes   | fails   | No `Toggle` prop - renders radio input           |
+| Calls `getLogs` when switching back to formatted view via toggle                    | passes   | fails   | No `Toggle` prop - renders radio input           |
+| Calls `getPlainLogs` on page change when in plain view                              | passes   | fails   | Can load multiple times - test expects only once |
+| Does not call `getPlainLogs` on page change when in formatted view                  | passes   | passes  |                                                  |
+| Resets `page` to 0 when switching views to avoid stale pagination                   | passes   | fails   | No `Toggle` prop - renders radio input           |
+| Matches snapshot in formatted view (`isPlainLogs` false)                            | passes   | unknown | snapshot file does not exist, unable to test     |
+| Matches snapshot in plain view (`isPlainLogs` false)                                | passes   | unknown | snapshot file does not exist, unable to test     |
 
 
 #### Against Claude's codegen
