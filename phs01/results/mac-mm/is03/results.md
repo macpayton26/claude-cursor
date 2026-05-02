@@ -49,7 +49,7 @@
 # Cursor
 ## General Information
 - Model used: Sonnet 4.6
-- Chat session: [`mm-is03_cursor_chat-session.md`](#)
+- Chat session: [`mm-is03_cursor_chat-session.md`](/phs01/results/mac-mm/is03/Cursor/mm-is03_cursor_chat-session.md)
 
 ## Test Generation
 ### Duration
@@ -59,8 +59,8 @@
 
 ### Files Modified
 - Documentation
-    - [`test_plan.md`](#) (created)
-    - [`requirements_traceability.md`](#) (created)
+    - [`test_plan.md`](/phs01/results/mac-mm/is03/Cursor/test-generation/test_plan.md) (created)
+    - [`requirements_traceability.md`](/phs01/results/mac-mm/is03/Cursor/test-generation/requirements_traceability.md) (created)
 - Test Files
     - `.\webapp\channels\src\components\admin_console\server_logs\logs.test.tsx` (created)
 **NOTE** Cursor did not actually create these files - it just put them in the chat instead of creating the files in the repository.
