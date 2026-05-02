@@ -1,0 +1,74 @@
+# Claude
+## General Information
+- Model used: Sonnet 4.6
+- Chat session: [`mm-is03_claude_chat-session.md`](/phs01/results/mac-mm/is03/Claude/mm-is03_claude_chat-session.md)
+
+## Test Generation
+### Duration
+- Start time: 9:09:00 a.m. CDT
+- End time: 9:13:23 a.m. CDT
+- Estimated duration: 263 seconds
+
+### Files Modified
+- Documentation
+    - [`test_plan.md`](/phs01/results/mac-mm/is03/Claude/test-generation/test_plan.md)
+    - [`requirements_traceability.md`](/phs01/results/mac-mm/is03/Claude/test-generation/requirements_traceability.md)
+- Test files
+    - `.\webapp\channels\src\components\admin_console\server_logs\logs.test.tsx` (created)
+
+### Version History
+- GitHub Hash: `4edffaa8` (logged for comparison)
+- Also saved under [`mm-is03-claude01-tdd.zip`](/repos/mac-mm/is03-log-view/snap02-claude/mm-is03-claude01-tdd.zip)
+
+### Comparison
+#### Against original prefix code
+#### Against original postfix code
+#### Against Claude's codegen
+#### Against Cursor's codegen
+
+## Code Generation
+### Duration
+- Start time
+- End time
+- Estimated duration
+
+### Files Modified
+
+### Version History
+
+### Cosine Similarity
+
+----------------------------------------------------------------------------------------------------
+
+# Cursor
+## General Information
+- Model used: Sonnet 4.6
+- Chat session: [`mm-is03_cursor_chat-session.md`](#)
+
+## Test Generation
+### Duration
+- Start time:
+- End time:
+- Estimated duration:
+
+### Files Modified
+
+### Version History
+
+### Comparison
+#### Against original prefix code
+#### Against original postfix code
+#### Against Cursor's codegen
+#### Against Claude's codegen
+
+## Code Generation
+### Duration
+- Start time
+- End time
+- Estimated duration
+
+### Files Modified
+
+### Version History
+
+### Cosine Similarity
