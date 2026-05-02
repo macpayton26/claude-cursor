@@ -66,6 +66,8 @@
 **NOTE** Cursor did not actually create these files - it just put them in the chat instead of creating the files in the repository.
 
 ### Version History
+- GitHub Hash: `8ff2b088` (logged for comparison)
+- Also saved under [`mm-is03-cursor01-tdd.zip`](/repos/mac-mm/is03-log-view/snap03-cursor/mm-is03-cursor01-tdd.zip)
 
 ### Comparison
 #### Against original prefix code
