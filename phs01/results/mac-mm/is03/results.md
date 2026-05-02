@@ -70,27 +70,27 @@
 
 
 #### Against Claude's codegen
-| `.\webapp\channels\src\components\admin_console\server_logs\logs.test.tsx`          | Expected | Actual | Notes |
-|-------------------------------------------------------------------------------------|----------|--------|-------|
-| Renders a view-mode toggle button                                                   | passes   |        |       |
-| Toggle is enabled when `isPlainLogs` is `false` (JSON format configured)            | passes   |        |       |
-| Toggle is disabled when `isPlainLogs` is `true` (plain format configured)           | passes   |        |       |
-| Toggle `toggeled` prop reflects current view mode (plain view → `toggled` true)     | passes   |        |       |
-| Toggle `toggled` prop reflects current view mode (formatted view → `toggled` false) | passes   |        |       |
-| Defaults to formatted (`LogList`) view when JSON format is configured               | passes   |        |       |
-| Defaults to plain (`PlainLogList`) view when plain format is configured             | passes   |        |       |
-| Clicking the toggle switches from formatted to plain view                           | passes   |        |       |
-| Clicking the toggle again switches back from plain to formatted view                | passes   |        |       |
-| Disabled toggle does not change view when clicked                                   | passes   |        |       |
-| Calls `getLogs` on mount when showing formatted view (`isPlainLogs` false)          | passes   |        |       |
-| Calls `getPlainLogs` on mount when showing plain view (`isPlainLogs` true)          | passes   |        |       |
-| Calls `getPlainLogs` when switching to plain view via toggle                        | passes   |        |       |
-| Calls `getLogs` when switching back to formatted view via toggle                    | passes   |        |       |
-| Calls `getPlainLogs` on page change when in plain view                              | passes   |        |       |
-| Does not call `getPlainLogs` on page change when in formatted view                  | passes   |        |       |
-| Resets `page` to 0 when switching views to avoid stale pagination                   | passes   |        |       |
-| Matches snapshot in formatted view (`isPlainLogs` false)                            | passes   |        |       |
-| Matches snapshot in plain view (`isPlainLogs` false)                                | passes   |        |       |
+| `.\webapp\channels\src\components\admin_console\server_logs\logs.test.tsx`          | Expected | Actual  | Notes                                        |
+|-------------------------------------------------------------------------------------|----------|---------|----------------------------------------------|
+| Renders a view-mode toggle button                                                   | passes   | passes  |                                              |
+| Toggle is enabled when `isPlainLogs` is `false` (JSON format configured)            | passes   | passes  |                                              |
+| Toggle is disabled when `isPlainLogs` is `true` (plain format configured)           | passes   | passes  |                                              |
+| Toggle `toggeled` prop reflects current view mode (plain view → `toggled` true)     | passes   | passes  |                                              |
+| Toggle `toggled` prop reflects current view mode (formatted view → `toggled` false) | passes   | passes  |                                              |
+| Defaults to formatted (`LogList`) view when JSON format is configured               | passes   | passes  |                                              |
+| Defaults to plain (`PlainLogList`) view when plain format is configured             | passes   | passes  |                                              |
+| Clicking the toggle switches from formatted to plain view                           | passes   | passes  |                                              |
+| Clicking the toggle again switches back from plain to formatted view                | passes   | passes  |                                              |
+| Disabled toggle does not change view when clicked                                   | passes   | passes  |                                              |
+| Calls `getLogs` on mount when showing formatted view (`isPlainLogs` false)          | passes   | passes  |                                              |
+| Calls `getPlainLogs` on mount when showing plain view (`isPlainLogs` true)          | passes   | passes  |                                              |
+| Calls `getPlainLogs` when switching to plain view via toggle                        | passes   | passes  |                                              |
+| Calls `getLogs` when switching back to formatted view via toggle                    | passes   | passes  |                                              |
+| Calls `getPlainLogs` on page change when in plain view                              | passes   | passes  |                                              |
+| Does not call `getPlainLogs` on page change when in formatted view                  | passes   | passes  |                                              |
+| Resets `page` to 0 when switching views to avoid stale pagination                   | passes   | passes  |                                              |
+| Matches snapshot in formatted view (`isPlainLogs` false)                            | passes   | unknown | snapshot file does not exist, unable to test |
+| Matches snapshot in plain view (`isPlainLogs` false)                                | passes   | unknown | snapshot file does not exist, unable to test |
 
 
 #### Against Cursor's codegen
