@@ -135,6 +135,10 @@
 - Also saved under [`mm-is03-claude02-codegen.zip`](/repos/mac-mm/is03-log-view/snap02-claude/mm-is03-claude02-codegen.zip)
 
 ### Cosine Similarity
+| `.\webapp\channels\src\components\admin_console\server_logs\logs.tsx` | Similarity Score |
+|-----------------------------------------------------------------------|------------------|
+| vs Ground Truth                                                       | 0.9683           |
+| vs Cursor                                                             | 0.9875           |
 
 ----------------------------------------------------------------------------------------------------
 
@@ -315,3 +319,11 @@
 - Also saved under [`mm-is03-cursor02-codegen.zip`](/repos/mac-mm/is03-log-view/snap03-cursor/mm-is03-cursor02-codegen.zip)
 
 ### Cosine Similarity
+| `.\webapp\channels\src\components\admin_console\server_logs\logs.tsx` | Similarity Score |
+|-----------------------------------------------------------------------|------------------|
+| vs Ground Truth                                                       | 0.9711           |
+| vs Claude                                                             | 0.9875           |
+
+| `.\webapp\channels\src\components\admin_console\server_logs\log_list.scss` | Similarity Score |
+|----------------------------------------------------------------------------|------------------|
+| vs Ground Truth                                                            | 0.9643           |
