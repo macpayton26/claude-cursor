@@ -10,3 +10,10 @@
 - [Related Pull Request](https://github.com/mattermost/mattermost/pull/12538)
     - [Pre Repo](https://github.com/mattermost/mattermost/tree/5d6c686d80ff4539e41f71abcfcd8469822f5d3b) (hash `5d6c686` - 10/30/2018, 10:57 a.m. CDT)
     - [Post Repo](https://github.com/mattermost/mattermost/tree/e27969adbc98e0fbe57eaf7cfd830c53c7116cce) (hash `e27969a` - 1/6/2020, 3:58 a.m. CST)
+
+
+## Requirement Set 3: Mattermost
+[GitHub Issue #26401](https://github.com/mattermost/mattermost/issues/26401): Add toggle to switch between plain view and formatted view in system logs page
+- [Related Pull Request](https://github.com/mattermost/mattermost/pull/28806)
+    - [Pre Repo](https://github.com/mattermost/mattermost/tree/c82352c90c95812c8dfba0ca7342b082744d3abe) (hash [`c82352c`](https://github.com/mattermost/mattermost/commit/c82352c90c95812c8dfba0ca7342b082744d3abe) - 3/6/2024, 2:01 a.m. CST)
+    - [Post Repo](https://github.com/mattermost/mattermost/tree/f7976254bb8403b7e875dd8d310132a84da20b9b) (hash [`f797625`](https://github.com/mattermost/mattermost/commit/f7976254bb8403b7e875dd8d310132a84da20b9b) - 4/14/2025, 4:38 a.m. CDT)
